@@ -1,33 +1,222 @@
-export function validate(s) {
-  const finite = Number.isFinite;
-  if (s.version !== 1 || typeof s.title !== 'string' || !finite(s.duration) ||
-      s.duration <= 0 || !Array.isArray(s.cues) || s.cues[0]?.at !== 0 ||
-      s.cues.some(({at,label,text},i) => !finite(at) || at >= s.duration ||
-        (i && at <= s.cues[i-1].at) || typeof label !== 'string' || typeof text !== 'string'))
+const V1_TRACKS = ['glow', 'rise', 'turn', 'sky', 'light'];
+const V2_ANIMATABLE_PROPS = ['x', 'y', 'opacity', 'scale'];
+
+export const KNOWN_ENTITY_TYPES = [
+  'sun',
+  'cloud',
+  'mountain',
+  'path',
+  'house',
+  'tree',
+  'person',
+  'arrow',
+  'label',
+  'symbol',
+];
+
+function isFiniteNum(v) {
+  return typeof v === 'number' && Number.isFinite(v);
+}
+
+function validateCues(s) {
+  if (
+    typeof s?.title !== 'string' ||
+    !s.title.trim() ||
+    !isFiniteNum(s.duration) ||
+    s.duration <= 0 ||
+    !Array.isArray(s.cues) ||
+    s.cues.length === 0 ||
+    s.cues[0]?.at !== 0 ||
+    s.cues.some(
+      ({ at, label, text }, i) =>
+        !isFiniteNum(at) ||
+        at >= s.duration ||
+        (i && at <= s.cues[i - 1].at) ||
+        typeof label !== 'string' ||
+        typeof text !== 'string'
+    )
+  ) {
     throw Error('Revisá la duración y el orden de los fragmentos del guion.');
-  for (const key of ['glow','rise','turn','sky','light']) {
-    const a = s.tracks?.[key];
-    if (!Array.isArray(a) || a[0]?.[0] !== 0 || a.some(([t,v],i) =>
-      !finite(t) || !finite(v) || v < 0 || v > 1 || t > s.duration || (i && t <= a[i-1][0])))
-      throw Error('Pista inválida: ' + key);
+  }
+}
+
+function validateTrackPoints(points, duration, name, { requireZeroStart = false, min = -Infinity, max = Infinity } = {}) {
+  if (!Array.isArray(points) || points.length === 0) {
+    throw Error('Pista inválida: ' + name);
+  }
+  if (requireZeroStart && points[0]?.[0] !== 0) {
+    throw Error('Pista inválida: ' + name);
+  }
+  for (let i = 0; i < points.length; i++) {
+    const pair = points[i];
+    if (!Array.isArray(pair) || pair.length !== 2) {
+      throw Error('Pista inválida: ' + name);
+    }
+    const [t, v] = pair;
+    if (
+      !isFiniteNum(t) ||
+      !isFiniteNum(v) ||
+      t < 0 ||
+      t > duration ||
+      v < min ||
+      v > max ||
+      (i > 0 && t <= points[i - 1][0])
+    ) {
+      throw Error('Pista inválida: ' + name);
+    }
+  }
+}
+
+function validateV1(s) {
+  validateCues(s);
+  for (const key of V1_TRACKS) {
+    validateTrackPoints(s.tracks?.[key], s.duration, key, {
+      requireZeroStart: true,
+      min: 0,
+      max: 1,
+    });
   }
   return s;
 }
 
-export function sample(keys,t) {
-  for (let i=1;i<keys.length;i++) {
-    const [b,y] = keys[i], [a,x] = keys[i-1];
+function validateV2(s) {
+  validateCues(s);
+  if (!Array.isArray(s.entities) || s.entities.length === 0) {
+    throw Error('El guion v2 necesita al menos una entidad en "entities".');
+  }
+
+  const seenIds = new Set();
+  for (const ent of s.entities) {
+    if (!ent || typeof ent !== 'object') {
+      throw Error('Entidad inválida en el guion.');
+    }
+    if (typeof ent.id !== 'string' || !ent.id.trim()) {
+      throw Error('Cada entidad debe tener un "id" de texto no vacío.');
+    }
+    if (seenIds.has(ent.id)) {
+      throw Error('Identificador de entidad repetido: ' + ent.id);
+    }
+    seenIds.add(ent.id);
+
+    if (typeof ent.type !== 'string' || !ent.type.trim()) {
+      throw Error('Entidad sin tipo válido: ' + ent.id);
+    }
+
+    for (const numField of ['x', 'y', 'toX', 'toY', 'scale', 'opacity', 'z', 'width', 'height']) {
+      if (ent[numField] !== undefined && !isFiniteNum(ent[numField])) {
+        throw Error(`Propiedad numérica inválida "${numField}" en entidad "${ent.id}".`);
+      }
+    }
+    if (ent.opacity !== undefined && (ent.opacity < 0 || ent.opacity > 1)) {
+      throw Error(`Opacidad fuera de rango en entidad "${ent.id}".`);
+    }
+    if (ent.scale !== undefined && ent.scale < 0) {
+      throw Error(`Escala negativa en entidad "${ent.id}".`);
+    }
+
+    if (ent.tracks !== undefined) {
+      if (!ent.tracks || typeof ent.tracks !== 'object') {
+        throw Error(`Pistas inválidas en entidad "${ent.id}".`);
+      }
+      for (const [prop, pts] of Object.entries(ent.tracks)) {
+        if (!V2_ANIMATABLE_PROPS.includes(prop)) {
+          throw Error(`Propiedad animable no permitida "${prop}" en entidad "${ent.id}".`);
+        }
+        const bounds =
+          prop === 'opacity'
+            ? { min: 0, max: 1 }
+            : prop === 'scale'
+              ? { min: 0, max: 10 }
+              : {};
+        validateTrackPoints(pts, s.duration, `${ent.id}.${prop}`, bounds);
+      }
+    }
+  }
+
+  if (s.backdropTracks !== undefined) {
+    if (!s.backdropTracks || typeof s.backdropTracks !== 'object') {
+      throw Error('Pistas de fondo inválidas.');
+    }
+    for (const [key, pts] of Object.entries(s.backdropTracks)) {
+      if (!['warmth', 'dusk'].includes(key)) {
+        throw Error('Pista de fondo no permitida: ' + key);
+      }
+      validateTrackPoints(pts, s.duration, `backdrop.${key}`, { min: 0, max: 1 });
+    }
+  }
+
+  return s;
+}
+
+export function validate(s) {
+  if (!s || typeof s !== 'object') {
+    throw Error('El guion JSON debe ser un objeto.');
+  }
+  if (s.version === 1) return validateV1(s);
+  if (s.version === 2) return validateV2(s);
+  throw Error('Versión de guion no soportada (se espera version 1 o 2).');
+}
+
+export function sample(keys, t) {
+  if (!keys || keys.length === 0) return 0;
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [b, y] = keys[i];
+    const [a, x] = keys[i - 1];
     if (t <= b) {
-      const k = Math.max(0,(t-a)/(b-a));
-      return x+(y-x)*k*k*(3-2*k);
+      const k = Math.max(0, (t - a) / (b - a));
+      return x + (y - x) * k * k * (3 - 2 * k);
     }
   }
   return keys.at(-1)[1];
 }
 
-export function frame(s,t) {
-  const time = Math.max(0,Math.min(t,s.duration));
-  const index = s.cues.findLastIndex(c=>c.at<=time);
-  const pose = Object.fromEntries(['glow','rise','turn','sky','light'].map(k=>[k,sample(s.tracks[k],time)]));
-  return {time,index,...pose};
+export function frame(s, t) {
+  const time = Math.max(0, Math.min(t, s.duration));
+  const index = s.cues.findLastIndex((c) => c.at <= time);
+
+  if (s.version === 1) {
+    const pose = Object.fromEntries(V1_TRACKS.map((k) => [k, sample(s.tracks[k], time)]));
+    return { time, index, ...pose };
+  }
+
+  const entities = s.entities
+    .map((ent, order) => {
+      const tracks = ent.tracks || {};
+      const x = tracks.x ? sample(tracks.x, time) : (ent.x ?? 640);
+      const y = tracks.y ? sample(tracks.y, time) : (ent.y ?? 360);
+      const opacity = tracks.opacity ? sample(tracks.opacity, time) : (ent.opacity ?? 1);
+      const scale = tracks.scale ? sample(tracks.scale, time) : (ent.scale ?? 1);
+
+      // Compute velocity hint (dx) deterministically from a small lookbehind so walking figures animate only while moving
+      const prevX = tracks.x ? sample(tracks.x, Math.max(0, time - 0.12)) : x;
+      const prevY = tracks.y ? sample(tracks.y, Math.max(0, time - 0.12)) : y;
+      const speed = Math.hypot(x - prevX, y - prevY) / 0.12;
+
+      return {
+        ...ent,
+        order,
+        z: ent.z ?? 0,
+        x,
+        y,
+        opacity,
+        scale,
+        speed,
+        facing: x - prevX < -0.2 ? -1 : 1,
+      };
+    })
+    .sort((a, b) => a.z - b.z || a.order - b.order);
+
+  const warmth = s.backdropTracks?.warmth ? sample(s.backdropTracks.warmth, time) : 0;
+  const dusk = s.backdropTracks?.dusk ? sample(s.backdropTracks.dusk, time) : 0;
+
+  return {
+    time,
+    index,
+    entities,
+    backdrop: {
+      warmth,
+      dusk,
+    },
+  };
 }

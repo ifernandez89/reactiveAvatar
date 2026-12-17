@@ -1,0 +1,274 @@
+{
+  "version": 2,
+  "series": "CAMINO",
+  "title": "El camino a la montaña",
+  "note": "Ejemplo declarativo v2 (casa → camino → montaña). Toda la escena se genera desde JSON sin código específico por frase.",
+  "duration": 72,
+  "backdrop": {
+    "sky": ["#0f203d", "#335c85", "#d99d7a"],
+    "ground": "#1a302d",
+    "groundY": 448,
+    "stars": false
+  },
+  "backdropTracks": {
+    "warmth": [
+      [0, 0.08],
+      [18, 0.2],
+      [50, 0.55],
+      [66, 0.72],
+      [72, 0.5]
+    ],
+    "dusk": [
+      [0, 0.25],
+      [16, 0.04],
+      [54, 0.0],
+      [72, 0.16]
+    ]
+  },
+  "cues": [
+    {
+      "at": 0,
+      "label": "La casa",
+      "text": "Todo viaje comienza en un lugar conocido. Antes del amanecer, una casa pequeña guarda el silencio de la partida."
+    },
+    {
+      "at": 10,
+      "label": "El umbral",
+      "text": "La puerta se abre y una figura sale al exterior. Durante unos segundos observa el horizonte antes de dar el primer paso."
+    },
+    {
+      "at": 19,
+      "label": "El camino",
+      "text": "Delante se extiende un sendero sencillo. No hace falta ver la meta completa para empezar a caminar."
+    },
+    {
+      "at": 31,
+      "label": "El recorrido",
+      "text": "Paso a paso, deja atrás la casa y cruza entre los árboles. Lo que parecía lejano comienza a tomar forma."
+    },
+    {
+      "at": 44,
+      "label": "La montaña",
+      "text": "En el extremo del paisaje se alza la montaña. Cada tramo recorrido vuelve más nítida su silueta."
+    },
+    {
+      "at": 55,
+      "label": "La llegada",
+      "text": "Al alcanzar la ladera, el ritmo se detiene. El esfuerzo del trayecto se transforma en perspectiva."
+    },
+    {
+      "at": 64,
+      "label": "Perspectiva",
+      "text": "Desde aquí se entiende todo el recorrido: la casa en el origen, el sendero trazado y la cima que invitó a salir."
+    }
+  ],
+  "entities": [
+    {
+      "id": "sol",
+      "type": "sun",
+      "z": -4,
+      "width": 96,
+      "color": "#ffe9ae",
+      "accent": "#ffd07b",
+      "tracks": {
+        "x": [[0, 1020], [72, 930]],
+        "y": [[0, 290], [36, 150], [72, 178]],
+        "opacity": [[0, 0.25], [14, 0.95], [72, 1]]
+      }
+    },
+    {
+      "id": "nube-1",
+      "type": "cloud",
+      "z": -3,
+      "width": 170,
+      "height": 34,
+      "tracks": {
+        "x": [[0, 260], [72, 540]],
+        "y": [[0, 130], [72, 118]],
+        "opacity": [[0, 0], [8, 0.85], [72, 0.7]]
+      }
+    },
+    {
+      "id": "nube-2",
+      "type": "cloud",
+      "z": -3,
+      "width": 140,
+      "height": 28,
+      "tracks": {
+        "x": [[0, 740], [72, 920]],
+        "y": [[0, 175], [72, 165]],
+        "opacity": [[0, 0], [16, 0.7], [72, 0.6]]
+      }
+    },
+    {
+      "id": "montana-fondo",
+      "type": "mountain",
+      "z": -2,
+      "x": 920,
+      "y": 452,
+      "width": 440,
+      "height": 255,
+      "color": "#263b59",
+      "accent": "#1a2a42",
+      "tracks": {
+        "opacity": [[0, 0.15], [32, 0.45], [46, 0.92], [72, 0.95]],
+        "scale": [[0, 0.88], [46, 1.0], [72, 1.0]]
+      }
+    },
+    {
+      "id": "montana-principal",
+      "type": "mountain",
+      "z": -1,
+      "x": 1065,
+      "y": 462,
+      "width": 490,
+      "height": 345,
+      "color": "#2d4666",
+      "accent": "#1b2e47",
+      "tracks": {
+        "opacity": [[0, 0.18], [34, 0.55], [48, 1], [72, 1]],
+        "scale": [[0, 0.85], [48, 1.03], [72, 1.03]]
+      }
+    },
+    {
+      "id": "sendero",
+      "type": "path",
+      "z": 1,
+      "x": 200,
+      "y": 488,
+      "toX": 965,
+      "toY": 462,
+      "width": 30,
+      "color": "#6e695c",
+      "accent": "rgba(255, 241, 206, 0.42)",
+      "tracks": {
+        "opacity": [[0, 0], [17, 0], [23, 1], [72, 1]]
+      }
+    },
+    {
+      "id": "casa",
+      "type": "house",
+      "z": 2,
+      "x": 168,
+      "y": 472,
+      "width": 152,
+      "height": 102,
+      "color": "#2d3f5e",
+      "accent": "#914e5a",
+      "tracks": {
+        "opacity": [[0, 0], [3.5, 1], [44, 1], [58, 0.55], [64, 0.88], [72, 0.9]]
+      }
+    },
+    {
+      "id": "arbol-izq",
+      "type": "tree",
+      "z": 2,
+      "x": 340,
+      "y": 456,
+      "width": 58,
+      "height": 116,
+      "color": "#1e4a44",
+      "tracks": {
+        "opacity": [[0, 0], [6, 1], [72, 0.92]]
+      }
+    },
+    {
+      "id": "arbol-centro",
+      "type": "tree",
+      "z": 2,
+      "x": 545,
+      "y": 450,
+      "width": 66,
+      "height": 132,
+      "color": "#1c433e",
+      "tracks": {
+        "opacity": [[0, 0], [26, 0], [32, 1], [72, 0.95]]
+      }
+    },
+    {
+      "id": "arbol-der",
+      "type": "tree",
+      "z": 2,
+      "x": 740,
+      "y": 454,
+      "width": 54,
+      "height": 108,
+      "color": "#22504a",
+      "tracks": {
+        "opacity": [[0, 0], [30, 0], [36, 1], [72, 0.95]]
+      }
+    },
+    {
+      "id": "flecha-ruta",
+      "type": "arrow",
+      "z": 3,
+      "x": 300,
+      "y": 410,
+      "toX": 430,
+      "toY": 392,
+      "color": "#85e9d9",
+      "width": 5,
+      "tracks": {
+        "opacity": [[0, 0], [19, 0], [22, 0.9], [29, 0.9], [33, 0]]
+      }
+    },
+    {
+      "id": "viajera",
+      "type": "person",
+      "z": 5,
+      "color": "#f3f7ff",
+      "accent": "#85e9d9",
+      "tracks": {
+        "x": [
+          [0, 198],
+          [10, 198],
+          [18, 224],
+          [56, 948],
+          [72, 948]
+        ],
+        "y": [
+          [0, 488],
+          [18, 492],
+          [32, 502],
+          [45, 486],
+          [56, 466],
+          [72, 466]
+        ],
+        "opacity": [
+          [0, 0],
+          [9.5, 0],
+          [12, 1],
+          [72, 1]
+        ],
+        "scale": [
+          [0, 1.05],
+          [45, 1.0],
+          [56, 0.92],
+          [72, 0.92]
+        ]
+      }
+    },
+    {
+      "id": "rotulo-origen",
+      "type": "label",
+      "z": 6,
+      "x": 168,
+      "y": 304,
+      "text": "Origen",
+      "tracks": {
+        "opacity": [[0, 0], [2, 1], [11, 1], [15, 0], [64, 0], [67, 0.95], [72, 0.95]]
+      }
+    },
+    {
+      "id": "rotulo-meta",
+      "type": "label",
+      "z": 6,
+      "x": 965,
+      "y": 330,
+      "text": "La cima",
+      "tracks": {
+        "opacity": [[0, 0], [54, 0], [57, 1], [72, 1]]
+      }
+    }
+  ]
+}

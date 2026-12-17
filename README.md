@@ -5,15 +5,17 @@
 La primera aplicación será producir episodios para YouTube de 15 a 30 minutos. Ignacio elige las ideas que quiere compartir, JarBees propone un guion y, al pulsar **Reproducir**, las ilustraciones representan los acontecimientos al ritmo de la narración. La meta es poder revisar y exportar ese mismo episodio para publicarlo.
 
 **[Visión del proyecto y guía para retomarlo con JarBees](docs/VISION_Y_JARBEES.md)** · Objetivo editorial, estado actual, integración local y próxima prueba.
+**[Formato de guion declarativo v2 (para JarBees)](docs/FORMATO_GUION_V2.md)** · Esquema JSON y primitivas visuales soportadas para generar relatos sin tocar código.
 
-## Vislumbre · La segunda silueta
+## Relato ilustrado (v1 + motor declarativo v2)
 
 Con `npm ci` y `npm run dev`, abrí [el relato local](http://localhost:5173/relato/index.html) o entrá por Modo Relato. Esta página Canvas 2D funciona también sin Three.js, JarBees ni GPU dedicada. Volvé a la pantalla principal para probar la radio.
 
-- Reproducí el ensayo original de 75 segundos, saltá entre ocho escenas o arrastrá la barra. La voz del navegador depende de las voces instaladas y vuelve a empezar la frase al retomar. Una voz lenta puede cortarse al cambiar de escena.
-- En **Usar narración propia y exportar** cargá un WAV completo del mismo texto. El audio manda y los tiempos se escalan proporcionalmente. Para sincronía exacta ajustá los cortes a los tiempos de la grabación.
-- **Exportar WebM** vuelve al inicio y graba el lienzo a 1280 × 720 con audio en tiempo real, hasta 30 fps. Dejá la pestaña visible. Si se oculta se cancela la toma. No se captura la voz de speechSynthesis. El navegador acumula la toma en memoria. Para episodios largos exportá por secciones.
-- Pruebas independientes con `node --test scripts/check-timeline.mjs`. El código de public se sirve directamente, sin transpilar.
+- **Selector de relatos integrado**: elegí sin editar código entre **01 · La segunda silueta (escena v1)** ([guion.json](public/relato/guion.json)) y **02 · El camino a la montaña (declarativo v2)** ([viaje-montana.json](public/relato/viaje-montana.json)), o cargá cualquier `.json` propio generado por JarBees con **Cargar guion JSON**.
+- Reproducí los ensayos, saltá entre escenas o arrastrá la barra (retroceder reconstruye exactamente cada entidad). La voz del navegador depende de las voces instaladas y vuelve a empezar la frase al retomar.
+- En **Usar narración propia y exportar WebM** cargá un audio completo del mismo texto. El audio manda y los tiempos se escalan proporcionalmente.
+- **Exportar WebM** vuelve al inicio y graba el lienzo a 1280 × 720 con audio en tiempo real, hasta 30 fps (el archivo toma el nombre del título del relato). Dejá la pestaña visible. Si se oculta se cancela la toma. No se captura la voz de speechSynthesis.
+- Pruebas independientes con `node --test scripts/check-timeline.mjs`. El código de `public` se sirve directamente, sin transpilar.
 
 ### Contrato para JarBees
 

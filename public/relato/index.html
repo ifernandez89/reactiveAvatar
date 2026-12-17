@@ -1,29 +1,45 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vislumbre · Relato ilustrado</title>
+<title>Relato ilustrado · ReactiveAvatar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080f1c;color:#eef3f7;font:16px system-ui}
-main{width:min(1160px,94%);margin:24px auto}header,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header{justify-content:space-between}a,small{color:#89e7d4}small{letter-spacing:.16em}h1{font:normal clamp(26px,4vw,44px) Georgia;margin:12px 0 20px}
+main{width:min(1160px,94%);margin:24px auto}header,section,.story-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}a,small{color:#89e7d4}small{letter-spacing:.16em}h1{font:normal clamp(26px,4vw,44px) Georgia;margin:10px 0 14px}
+.story-bar{margin-bottom:14px}
+select{color:inherit;border:1px solid #39506b;background:#172741;border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+select:hover,select:focus{border-color:#8ce7d3;outline:none}
 canvas{display:block;width:100%;border-radius:14px 14px 0 0}section{background:#132039;padding:16px;border-radius:0 0 14px 14px}
 button,label{color:inherit;border:1px solid #39506b;background:#172741;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
-button:hover,label:hover,button[aria-current=true]{border-color:#8ce7d3;color:#8ce7d3}button:disabled{opacity:.5}
+button:hover,label:hover,button[aria-current=true]{border-color:#8ce7d3;color:#8ce7d3}button:disabled,select:disabled{opacity:.5;cursor:not-allowed}
 #play{background:#88e5d2;color:#08182a;font-weight:600}input{accent-color:#89e7d4}#seek{flex:1;min-width:110px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}nav button{font-size:14px}
 p,time{color:#bacadc;font-size:14px}time{font-variant-numeric:tabular-nums}label{display:inline-flex;gap:6px;align-items:center}
 input[type=file]{max-width:100%}footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+details{margin-top:8px;background:#0e192d;border:1px solid #243652;border-radius:10px;padding:12px 14px}
+summary{cursor:pointer;color:#dff6f1;font-weight:600}
 </style></head><body><main>
-<header><small>VISLUMBRE &nbsp; / &nbsp; 01</small><a href="../">Avatar y emisoras ↗</a></header>
+<header><small id="series-badge">RELATO &nbsp; / &nbsp; 01</small><a href="../">Avatar y emisoras ↗</a></header>
 <h1 id="title">Relato ilustrado</h1>
+<div class="story-bar">
+  <label for="story">Relato:
+    <select id="story" aria-label="Elegir relato">
+      <option value="./guion.json">01 · La segunda silueta (escena v1)</option>
+      <option value="./viaje-montana.json">02 · El camino a la montaña (declarativo v2)</option>
+    </select>
+  </label>
+  <label for="script-file">Cargar guion JSON
+    <input id="script-file" type="file" accept=".json,application/json" style="display:none">
+  </label>
+</div>
 <canvas width="1280" height="720" aria-label="Relato ilustrado con subtítulos"></canvas>
 <section><button id="play">▶ Reproducir</button><button id="reset">Inicio</button>
 <input type="range" id="seek" aria-label="Posición" min="0" value="0" step="0.01">
 <time></time><label><input type="checkbox" id="voice" checked>Voz del navegador</label></section>
 <nav aria-label="Escenas"></nav>
 <p id="status" role="status">Preparando la escena…</p>
-<details><summary>Usar narración propia y exportar</summary>
-<p>Elegí un audio completo. La escena se ajusta a su duración. La exportación en tiempo real incluye el audio cargado y los subtítulos. Mantené esta pestaña visible hasta el final.</p>
+<details><summary>Usar narración propia y exportar WebM</summary>
+<p>Elegí un audio completo (por ejemplo, el generado por JarBees). La escena se ajusta a su duración. La exportación en tiempo real incluye el audio cargado y los subtítulos. Mantené esta pestaña visible hasta el final.</p>
 <footer><input aria-label="Narración" id="file" type="file" accept="audio/*"><button id="export" disabled>Exportar WebM</button><button id="clear">Volver a voz del navegador</button></footer>
 </details>
-<p>Ejercicio de ficción inspirado en la tradición teosófica. El texto es original y no reproduce un pasaje del libro.</p>
+<p id="story-note">Ejercicio de ficción inspirado en la tradición teosófica. El texto es original y no reproduce un pasaje del libro.</p>
 </main><script type="module" src="./player.mjs"></script></body></html>

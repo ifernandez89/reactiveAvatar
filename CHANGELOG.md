@@ -5,6 +5,12 @@ Todos los cambios relevantes de **Avatar Reactivo** se documentan en este archiv
 ## Sin publicar · 2026-12-17
 
 ### Agregado
+- **Motor declarativo v2 para relatos ilustrados**:
+  - Esquema JSON `version: 2` en `public/relato/timeline.mjs` con `backdrop`, `backdropTracks`, entidades ordenadas por capa (`z`) y pistas animables (`x`, `y`, `opacity`, `scale`) evaluadas de forma determinista al buscar hacia adelante o atrás.
+  - Catálogo de primitivas reutilizables en `public/relato/scene.mjs` (`sun`, `cloud`, `mountain`, `path`, `house`, `tree`, `person`, `arrow`, `label`, `symbol`) con fallback automático a símbolo rotulado ante tipos desconocidos, manteniendo compatibilidad total con escenas `version: 1`.
+  - Segundo relato de prueba 100 % declarativo: **«El camino a la montaña»** (`public/relato/viaje-montana.json`, 72 s, *casa → camino → montaña*) sin código específico por frase.
+  - Selector de relatos y carga de guiones `.json` externos (pensado para importar directamente guiones de JarBees) en `public/relato/index.html` y `public/relato/player.mjs`, con nombre automático de descarga WebM según el título.
+  - Documentación del contrato para JarBees en `docs/FORMATO_GUION_V2.md` y pruebas de validación/seek v1 + v2 en `scripts/check-timeline.mjs`.
 - Guía de visión e integración con JarBees para producir animaciones reactivas en tiempo real a partir de contenido resumido y guionado para redes sociales.
 - Relato ilustrado «La segunda silueta» con ocho fragmentos, guion JSON, pistas interpoladas, subtítulos, voz opcional, pausa y navegación temporal.
 - Carga de audio completo y exportación WebM con audio local desde Canvas. Pruebas de validación y búsqueda temporal con Node.
