@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avatar Reactivo — v1</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <main class="stage-panel" aria-label="Escena 3D del avatar">
+        <div id="canvas-container" class="canvas-container"></div>
+
+        <header class="stage-overlay-top">
+          <div class="brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <div>
+              <h1>Avatar Reactivo</h1>
+              <p class="subtitle">Prototipo v1 · Three.js + Web Audio</p>
+            </div>
+          </div>
+
+          <div class="avatar-telemetry" aria-live="polite">
+            <span class="pill" id="pill-state">Estado: idle</span>
+            <span class="pill pill-muted" id="pill-emotion">Emoción: calm</span>
+            <span class="pill pill-muted" id="pill-tier" hidden>Nivel baile: b0</span>
+          </div>
+        </header>
+
+        <div id="status-banner" class="status-banner status-idle" role="status" aria-live="polite">
+          En reposo. Selecciona un modo y pulsa reproducir.
+        </div>
+      </main>
+
+      <aside class="control-panel" aria-label="Controles de interacción">
+        <div class="mode-tabs" role="tablist" aria-label="Modo de entrada">
+          <button
+            id="tab-narration"
+            class="mode-tab is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-narration"
+            type="button"
+          >
+            Modo Relato
+          </button>
+          <button
+            id="tab-music"
+            class="mode-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-music"
+            type="button"
+          >
+            Modo Música
+          </button>
+        </div>
+
+        <!-- MODO RELATO -->
+        <section id="panel-narration" class="mode-section" role="tabpanel" aria-labelledby="tab-narration">
+          <h2>Prueba de relato</h2>
+          <blockquote id="narration-text" class="narration-quote"></blockquote>
+
+          <div class="button-row">
+            <button id="btn-narration-toggle" class="btn btn-primary" type="button">
+              ▶ Reproducir relato
+            </button>
+            <button id="btn-narration-stop" class="btn btn-secondary" type="button" disabled>
+              ⏹ Detener
+            </button>
+          </div>
+
+          <div class="progress-wrap" aria-label="Progreso del relato">
+            <div class="progress-track">
+              <div id="narration-progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="narration-cue-label">Postura inicial: reposo</span>
+              <span id="narration-time">0:00 / 0:11</span>
+            </div>
+          </div>
+
+          <div class="narration-extras">
+            <label class="checkbox-row">
+              <input id="chk-tts-companion" type="checkbox" />
+              <span>Acompañar con voz del navegador (alternativa; el analizador sigue usando el clip de audio)</span>
+            </label>
+
+            <label class="file-upload-row">
+              <span>Cargar otro clip de voz (.wav / .mp3):</span>
+              <input id="input-custom-narration" type="file" accept="audio/*" />
+            </label>
+          </div>
+
+          <details class="contract-details">
+            <summary>Dirección actoral activa (contrato JSON)</summary>
+            <pre id="acting-json-preview" class="code-box"></pre>
+          </details>
+        </section>
+
+        <!-- MODO MÚSICA -->
+        <section id="panel-music" class="mode-section" role="tabpanel" aria-labelledby="tab-music" hidden>
+          <h2>Emisoras de prueba</h2>
+          <p class="helper-text">
+            Selecciona una emisora y pulsa <strong>Reproducir</strong>. La selección no inicia audio automáticamente.
+          </p>
+
+          <div id="station-list" class="station-list" role="radiogroup" aria-label="Emisoras disponibles"></div>
+
+          <div id="station-url-box" class="station-url-box">
+            <label for="input-station-url">URL de stream (WorldRadio / verificada)</label>
+            <div class="url-input-row">
+              <input
+                id="input-station-url"
+                type="url"
+                placeholder="https://... (pegar URL del catálogo de WorldRadio)"
+                autocomplete="off"
+              />
+              <button id="btn-resolve-station" class="btn btn-secondary btn-small" type="button">
+                Buscar catálogo
+              </button>
+            </div>
+            <p id="station-source-note" class="source-note"></p>
+          </div>
+
+          <div class="button-row">
+            <button id="btn-music-play" class="btn btn-primary" type="button">
+              ▶ Reproducir emisora
+            </button>
+            <button id="btn-music-pause" class="btn btn-secondary" type="button" disabled>
+              ⏸ Pausar
+            </button>
+            <button id="btn-music-stop" class="btn btn-secondary" type="button" disabled>
+              ⏹ Detener
+            </button>
+          </div>
+        </section>
+
+        <!-- MEDIDORES DE AUDIO EN TIEMPO REAL -->
+        <section class="meters-section" aria-label="Análisis de audio en tiempo real">
+          <div class="meters-header">
+            <h3>Análisis Web Audio</h3>
+            <span id="analysis-badge" class="analysis-badge">Inactivo</span>
+          </div>
+
+          <div class="meter-row">
+            <span>Envolvente</span>
+            <div class="meter-track"><div id="meter-envelope" class="meter-bar bar-env"></div></div>
+          </div>
+          <div class="meter-row">
+            <span>Graves</span>
+            <div class="meter-track"><div id="meter-bass" class="meter-bar bar-bass"></div></div>
+          </div>
+          <div class="meter-row">
+            <span>Medios</span>
+            <div class="meter-track"><div id="meter-mid" class="meter-bar bar-mid"></div></div>
+          </div>
+          <div class="meter-row">
+            <span>Agudos</span>
+            <div class="meter-track"><div id="meter-treble" class="meter-bar bar-treble"></div></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

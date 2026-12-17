@@ -1,0 +1,23 @@
+{
+  "name": "reactive-avatar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Avatar 3D minimalista reactivo a relato y música en tiempo real con Three.js y Web Audio API",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "generate:audio": "node scripts/generate-narration-clip.mjs"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}
