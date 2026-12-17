@@ -1,4 +1,20 @@
-# Avatar Reactivo (v1)
+# Avatar Reactivo
+
+## Vislumbre · La segunda silueta
+
+Con `npm ci` y `npm run dev`, abrí [el relato local](http://localhost:5173/relato/index.html) o entrá por Modo Relato. Esta página Canvas 2D funciona también sin Three.js, JarBees ni GPU dedicada. Volvé a la pantalla principal para probar la radio.
+
+- Reproducí el ensayo original de 75 segundos, saltá entre ocho escenas o arrastrá la barra. La voz del navegador depende de las voces instaladas y vuelve a empezar la frase al retomar. Una voz lenta puede cortarse al cambiar de escena.
+- En **Usar narración propia y exportar** cargá un WAV completo del mismo texto. El audio manda y los tiempos se escalan proporcionalmente. Para sincronía exacta ajustá los cortes a los tiempos de la grabación.
+- **Exportar WebM** vuelve al inicio y graba el lienzo a 1280 × 720 con audio en tiempo real, hasta 30 fps. Dejá la pestaña visible. Si se oculta se cancela la toma. No se captura la voz de speechSynthesis. El navegador acumula la toma en memoria. Para episodios largos exportá por secciones.
+- Pruebas independientes con `node --test scripts/check-timeline.mjs`. El código de public se sirve directamente, sin transpilar.
+
+### Contrato para JarBees
+
+[guion.json](public/relato/guion.json) es la entrada editable. La versión 1 admite un título, una duración en segundos, fragmentos ordenados desde cero con at, label y text, y cinco pistas de pares [segundo, valor entre 0 y 1]. glow controla la aparición del doble, rise la altura, turn la postura, sky la transición a la ciudad y light el amanecer. El dibujo se calcula para cualquier instante con draw(ctx, script, segundos). Los subtítulos están pensados para frases cortas de dos líneas.
+
+El próximo paso en el backend es proponer un resumen original de 15 a 30 minutos por capítulos, revisar el guion, sintetizar el texto definitivo y derivar los tiempos de cada WAV válido. Conservar la referencia a los bloques del libro por separado. Para la maqueta se puede concatenar la voz externamente y cargar el archivo resultante. Aún no hay llamadas al lector ni generación automática de escenarios. Este primer dibujo está especializado en la habitación y el vuelo.
+
 
 Avatar humanoide 3D minimalista que reacciona en tiempo real a **relato/voz** y **música** usando **TypeScript**, **Three.js** y **Web Audio API**.
 

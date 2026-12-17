@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes de **Avatar Reactivo** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/lang/es/).
 
+## Sin publicar · 2026-12-17
+
+### Agregado
+- Relato ilustrado «La segunda silueta» con ocho fragmentos, guion JSON, pistas interpoladas, subtítulos, voz opcional, pausa y navegación temporal.
+- Carga de audio completo y exportación WebM con audio local desde Canvas. Pruebas de validación y búsqueda temporal con Node.
+
+### Corregido
+- La voz anima la boca independientemente de la postura. Los archivos locales ya no heredan las acciones ni la síntesis del relato de la viajera.
+
 ## [0.1.0] - 2026-12-17
 
 ### Agregado

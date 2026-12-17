@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "title": "La segunda silueta",
+  "cues": [
+    {
+      "at": 0,
+      "label": "Vigilia",
+      "text": "¿Alguna vez soñaste que flotabas por encima de tu cama? Imaginá por un momento esta escena."
+    },
+    {
+      "at": 8,
+      "label": "El sueño",
+      "text": "La ciudad se apaga. En una habitación, alguien duerme. Apenas se distingue el movimiento de su respiración."
+    },
+    {
+      "at": 17,
+      "label": "El doble",
+      "text": "Sobre el cuerpo dormido aparece otra silueta. Al principio, sus contornos coinciden casi a la perfección."
+    },
+    {
+      "at": 26,
+      "label": "La separación",
+      "text": "Muy despacio, la figura luminosa se eleva. Abajo, el cuerpo sigue quieto, bajo la luz de la luna."
+    },
+    {
+      "at": 35,
+      "label": "La mirada",
+      "text": "La figura se incorpora y mira hacia abajo. ¿Desde cuál de los dos cuerpos estamos viendo la habitación?"
+    },
+    {
+      "at": 44,
+      "label": "El vuelo",
+      "text": "La habitación se desvanece. Los tejados parecen cada vez más pequeños y, por un instante, todo es cielo."
+    },
+    {
+      "at": 54,
+      "label": "Dos lecturas",
+      "text": "La tradición teosófica habla de un cuerpo astral. También podemos explorar esta imagen como una experiencia del sueño."
+    },
+    {
+      "at": 64,
+      "label": "Al despertar",
+      "text": "Al despertar queda una pregunta. Cuando recordamos que volábamos, ¿qué vuelve primero, la imagen o la sensación de libertad?"
+    }
+  ],
+  "duration": 75,
+  "tracks": {
+    "glow": [
+      [
+        0,
+        0
+      ],
+      [
+        17,
+        0
+      ],
+      [
+        24,
+        1
+      ],
+      [
+        65,
+        1
+      ],
+      [
+        73,
+        0
+      ]
+    ],
+    "rise": [
+      [
+        0,
+        0
+      ],
+      [
+        26,
+        0
+      ],
+      [
+        35,
+        1
+      ],
+      [
+        65,
+        1
+      ],
+      [
+        72,
+        0
+      ]
+    ],
+    "turn": [
+      [
+        0,
+        0
+      ],
+      [
+        35,
+        0
+      ],
+      [
+        41,
+        1
+      ],
+      [
+        46,
+        1
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        75,
+        0
+      ]
+    ],
+    "sky": [
+      [
+        0,
+        0
+      ],
+      [
+        44,
+        0
+      ],
+      [
+        54,
+        1
+      ],
+      [
+        64,
+        1
+      ],
+      [
+        72,
+        0
+      ]
+    ],
+    "light": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        75,
+        1
+      ]
+    ]
+  }
+}
