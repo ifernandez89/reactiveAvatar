@@ -5,6 +5,7 @@ Todos los cambios relevantes de **Avatar Reactivo** se documentan en este archiv
 ## Sin publicar · 2026-12-17
 
 ### Agregado
+- Guía de visión e integración con JarBees para producir animaciones reactivas en tiempo real a partir de contenido resumido y guionado para redes sociales.
 - Relato ilustrado «La segunda silueta» con ocho fragmentos, guion JSON, pistas interpoladas, subtítulos, voz opcional, pausa y navegación temporal.
 - Carga de audio completo y exportación WebM con audio local desde Canvas. Pruebas de validación y búsqueda temporal con Node.
 

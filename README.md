@@ -1,5 +1,11 @@
 # Avatar Reactivo
 
+**El objetivo final de ReactiveAvatar es crear animaciones reactivas en tiempo real para videos de redes sociales a partir de contenido resumido y guionado.**
+
+La primera aplicación será producir episodios para YouTube de 15 a 30 minutos. Ignacio elige las ideas que quiere compartir, JarBees propone un guion y, al pulsar **Reproducir**, las ilustraciones representan los acontecimientos al ritmo de la narración. La meta es poder revisar y exportar ese mismo episodio para publicarlo.
+
+**[Visión del proyecto y guía para retomarlo con JarBees](docs/VISION_Y_JARBEES.md)** · Objetivo editorial, estado actual, integración local y próxima prueba.
+
 ## Vislumbre · La segunda silueta
 
 Con `npm ci` y `npm run dev`, abrí [el relato local](http://localhost:5173/relato/index.html) o entrá por Modo Relato. Esta página Canvas 2D funciona también sin Three.js, JarBees ni GPU dedicada. Volvé a la pantalla principal para probar la radio.
@@ -15,6 +21,7 @@ Con `npm ci` y `npm run dev`, abrí [el relato local](http://localhost:5173/rela
 
 El próximo paso en el backend es proponer un resumen original de 15 a 30 minutos por capítulos, revisar el guion, sintetizar el texto definitivo y derivar los tiempos de cada WAV válido. Conservar la referencia a los bloques del libro por separado. Para la maqueta se puede concatenar la voz externamente y cargar el archivo resultante. Aún no hay llamadas al lector ni generación automática de escenarios. Este primer dibujo está especializado en la habitación y el vuelo.
 
+## Laboratorio de avatar y música
 
 Avatar humanoide 3D minimalista que reacciona en tiempo real a **relato/voz** y **música** usando **TypeScript**, **Three.js** y **Web Audio API**.
 
