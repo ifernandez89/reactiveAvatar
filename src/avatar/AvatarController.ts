@@ -93,7 +93,7 @@ export class AvatarController {
     }
   }
 
-  public update(dt: number, audio: AudioAnalysisFrame = EMPTY_AUDIO_FRAME): void {
+  public update(dt: number, audio: AudioAnalysisFrame = EMPTY_AUDIO_FRAME, narrating = false): void {
     const safeDt = Math.min(0.05, Math.max(0.001, dt));
     this.elapsedSec += safeDt;
 
@@ -272,12 +272,12 @@ export class AvatarController {
     leftBrow.position.y = THREE.MathUtils.lerp(leftBrow.position.y, targetBrowY, blend);
     rightBrow.position.y = THREE.MathUtils.lerp(rightBrow.position.y, targetBrowY, blend);
 
-    // Subtle mouth cadence modulation in speaking mode (not phoneme lipsync — simple envelope cue)
-    const mouthVoiceBoost = effectiveState === 'speaking' ? envelope * 1.35 : 0;
+    // Subtle mouth cadence modulation independent of body pose (not phoneme lipsync — simple envelope cue)
+    const mouthVoiceBoost = narrating ? envelope * 1.35 : 0;
     const targetMouthScaleX = emotionVisual.mouthScaleX;
     const targetMouthScaleY = emotionVisual.mouthScaleY + mouthVoiceBoost;
-    mouth.scale.x = THREE.MathUtils.lerp(mouth.scale.x, targetMouthScaleY, blend * 1.4);
-    mouth.scale.y = THREE.MathUtils.lerp(mouth.scale.y, targetMouthScaleX, blend * 1.4);
+    mouth.scale.x = THREE.MathUtils.lerp(mouth.scale.x, targetMouthScaleY, Math.min(1, blend * 1.4));
+    mouth.scale.y = THREE.MathUtils.lerp(mouth.scale.y, targetMouthScaleX, Math.min(1, blend * 1.4));
 
     // Smooth accent color transition
     this.currentColor.lerp(new THREE.Color(emotionVisual.accentHex), blend);

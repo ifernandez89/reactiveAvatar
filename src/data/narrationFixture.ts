@@ -51,3 +51,14 @@ export const NARRATION_CUES: NarrationCue[] = [
     },
   },
 ];
+
+const localVoice: NarrationCue = {
+  id: 'local-voice', startSec: 0, endSec: Infinity, label: 'Voz local sin guion',
+  direction: { emotion: 'calm', action: 'talk', energy: 0.35 },
+};
+
+export function narrationCueAt(seconds: number, isDemo: boolean): NarrationCue {
+  if (!isDemo) return localVoice;
+  return NARRATION_CUES.find(c => seconds >= c.startSec && seconds < c.endSec)
+    ?? NARRATION_CUES[NARRATION_CUES.length - 1];
+}

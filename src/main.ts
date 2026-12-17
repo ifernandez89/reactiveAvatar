@@ -2,7 +2,7 @@ import './style.css';
 import { AudioEngine, type AudioStatusEvent } from './audio/AudioEngine';
 import { lookupStationInRadioBrowser } from './audio/radioCatalog';
 import { AvatarController } from './avatar/AvatarController';
-import { NARRATION_AUDIO_URL, NARRATION_CUES, NARRATION_TEST_TEXT } from './data/narrationFixture';
+import { NARRATION_AUDIO_URL, narrationCueAt, NARRATION_TEST_TEXT } from './data/narrationFixture';
 import { RADIO_STATIONS } from './data/radioStations';
 import { AvatarScene } from './scene/AvatarScene';
 import type { ActingDirection } from './types/acting';
@@ -270,7 +270,7 @@ function bootstrap(): void {
     avatar.resetToIdle();
     lastCueId = null;
     narrationProgressFill.style.width = '0%';
-    narrationTime.textContent = '0:00 / 0:11';
+    narrationTime.textContent = customObjectUrl ? '0:00 / --:--' : '0:00 / 0:11';
     narrationCueLabel.textContent = 'Postura inicial: reposo';
     updateActingPreview(avatar.getSnapshot().direction);
     syncNarrationControls();
@@ -287,6 +287,13 @@ function bootstrap(): void {
     }
     customObjectUrl = URL.createObjectURL(file);
     narrationSourceUrl = customObjectUrl;
+    lastCueId = null;
+    chkTtsCompanion.checked = false;
+    chkTtsCompanion.disabled = true;
+    narrationQuote.textContent = file.name;
+    narrationCueLabel.textContent = 'Voz local sin guion';
+    narrationProgressFill.style.width = '0%';
+    narrationTime.textContent = '0:00 / --:--';
     narrationSourceLabel = `Clip local: ${file.name}`;
     setStatusBanner(`Clip cargado: ${file.name}. Pulsa Reproducir relato para iniciar.`, 'idle');
     syncNarrationControls();
@@ -393,14 +400,12 @@ function bootstrap(): void {
     // Update acting direction cue during narration playback
     if (activeMode === 'narration' && audioEngine.getStatus() === 'playing') {
       const currentSec = audioEngine.getCurrentTime();
-      const durationSec = audioEngine.getDuration() || 10.8;
-      const pct = Math.min(100, (currentSec / durationSec) * 100);
+      const durationSec = audioEngine.getDuration();
+      const pct = durationSec > 0 ? Math.min(100, (currentSec / durationSec) * 100) : 0;
       narrationProgressFill.style.width = `${pct.toFixed(1)}%`;
       narrationTime.textContent = `${formatSeconds(currentSec)} / ${formatSeconds(durationSec)}`;
 
-      const cue =
-        NARRATION_CUES.find((c) => currentSec >= c.startSec && currentSec < c.endSec) ??
-        NARRATION_CUES[NARRATION_CUES.length - 1];
+      const cue = narrationCueAt(currentSec, narrationSourceUrl === NARRATION_AUDIO_URL);
 
       if (cue && cue.id !== lastCueId) {
         lastCueId = cue.id;
@@ -418,7 +423,7 @@ function bootstrap(): void {
       }
     }
 
-    avatar.update(dt, frame);
+    avatar.update(dt, frame, activeMode === 'narration' && audioEngine.isSameSource(narrationSourceUrl));
     scene.updateAmbiance(dt, frame, activeMode === 'music');
     scene.render();
 
