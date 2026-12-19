@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { frame, validate } from '../public/relato/timeline.mjs';
+import { frame, prepareSpokenText, validate } from '../public/relato/timeline.mjs';
 import {
   POSES,
   SHAPES,
@@ -116,18 +116,33 @@ test('pulso: siluetas humanoides cerradas, simétricas y con pies en el suelo', 
 });
 
 test('libro 1: El Ser Uno valida completo y reconstruye cualquier instante al retroceder', () => {
-  assert.equal(libro1.duration, 424);
-  assert.equal(libro1.cues.length, 29);
+  assert.equal(libro1.duration, 438);
+  assert.equal(libro1.cues.length, 30);
+  assert.equal(libro1.cues[0].label, 'Introducción');
   libro1.cues.forEach((c, i) => assert.equal(frame(libro1, c.at).index, i));
-  const fTera = frame(libro1, 212);
-  const fDist = frame(libro1, 244);
-  const fEvo = frame(libro1, 334);
+  const fIntro = frame(libro1, 4);
+  const fTera = frame(libro1, 226);
+  const fDist = frame(libro1, 258);
+  const fEvo = frame(libro1, 348);
+  assert.ok(fIntro.entities.some((e) => e.id === 'open-nave' && e.shape === 'nave' && e.opacity > 0.9));
   assert.ok(fTera.entities.some((e) => e.id === 'p5-tera' && e.shape === 'planeta' && e.opacity > 0.9));
   assert.ok(fTera.entities.some((e) => e.id === 'p5-t' && e.shape === 'nave' && e.opacity > 0.9));
   assert.ok(fDist.entities.some((e) => e.id === 'p6-grav' && e.shape === 'gravedad' && e.opacity > 0.8));
   assert.ok(fDist.entities.some((e) => e.id === 'p6-mag' && e.shape === 'magnetismo' && e.opacity > 0.8));
   assert.ok(fEvo.entities.some((e) => e.id === 'p8-evo' && e.shape === 'adn' && e.opacity > 0.9));
-  assert.deepEqual(frame(libro1, 212), fTera);
+  assert.deepEqual(frame(libro1, 226), fTera);
+});
+
+test('tts: normaliza numerales romanos, rayas y nombres para evitar errores de pronunciación', () => {
+  assert.equal(prepareSpokenText('Libro I — El Ser Uno'), 'Libro primero, El Ser Uno');
+  assert.equal(prepareSpokenText('energías-pensamientos de Thoth y Jung'), 'energías pensamientos de Tot y Yung');
+  assert.equal(prepareSpokenText('la sombra junguiana en TERA'), 'la sombra yunguiana en Tera');
+  assert.equal(prepareSpokenText({ text: 'Texto escrito', spoken: 'Pronunciación exacta' }), 'Pronunciación exacta');
+  // Ningún fragmento del Episodio 01 debe contener "Libro I" que suene como "Libro y"
+  for (const cue of libro1.cues) {
+    assert.ok(!/\bLibro\s+I\b/.test(prepareSpokenText(cue)));
+    assert.ok(!/—/.test(prepareSpokenText(cue)));
+  }
 });
 
 test('pulso: morphing suave entre formas y carga de contornos SVG', () => {

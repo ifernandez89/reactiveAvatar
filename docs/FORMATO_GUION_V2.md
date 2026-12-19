@@ -24,8 +24,13 @@ El lienzo lógico es siempre **`1280 × 720`**. La franja inferior (`y: 578..720
     "dusk": [[0, 0.2], [60, 0.0], [300, 0.15]]
   },
   "cues": [
-    { "at": 0, "label": "Apertura", "text": "Primer fragmento narrado..." },
-    { "at": 15, "label": "Idea 1", "text": "Segundo fragmento..." }
+    {
+      "at": 0,
+      "label": "Introducción",
+      "text": "El primer libro que trataremos narra...",
+      "spoken": "Opcional: texto fonético para la voz sin cambiar el subtítulo en pantalla."
+    },
+    { "at": 14, "label": "Idea 1", "text": "Segundo fragmento narrado..." }
   ],
   "entities": [
     {

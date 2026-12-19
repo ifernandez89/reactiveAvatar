@@ -11,6 +11,9 @@ Todos los cambios relevantes de **Avatar Reactivo** se documentan en este archiv
   - Selector en vivo de silueta (**Hombre** / **Mujer**) y paleta (**Austral** / **Chakras**), conservando el anillo de 6 nodos luminosos reactivos y el manejo estricto de CORS.
 
 ### Corregido
+- **Pronunciación en español, acentos y apertura introductoria (`public/relato/timeline.mjs`, `player.mjs`, `el-ser-uno-libro-1.json`)**:
+  - Agregado normalizador `prepareSpokenText()` y campo opcional `cue.spoken`: evita que `Libro I` se pronuncie «Libro y», reemplaza rayas/guiones por pausas suaves, normaliza nombres propios extranjeros (`Thoth` → `Tot`, `Jung` → `Yung`, `Kryon` → `Krión`, `Cyrius` → `Sirius`, `Ein Sof` → `Ain Sof`, `TERA` → `Tera`) manteniendo la grafía fiel en subtítulos, y escucha `voiceschanged` conservando intacta la voz femenina predeterminada (`es-AR` / `es`).
+  - Agregada una introducción narrativa al inicio del Episodio 01 (`00:00`, 30 fragmentos / 438 s) presentando de qué trata el primer libro antes de nombrar el título, revisados todos los acentos/tildes del guion y encuadrados los 7 mundos aislados dentro de la barrera de cuarentena.
 - **Sincronización fluida de la voz del navegador (`public/relato/player.mjs`)**: mantiene intacta la voz femenina predeterminada (`es-AR` / `es`), pero espera el evento `onend` + una pausa respiratoria de 380 ms antes de cruzar al siguiente fragmento para que nunca se corte la última palabra al final de cada oración.
 - **Caminata y coordinación entre siluetas (`public/relato/pulso.mjs`)**: `walk` y `run` ajustan la inclinación a la dirección de desplazamiento (`facing`), amplifican la elevación alternada de pasos y se detienen al reposo cuando la entidad llega a su destino.
 

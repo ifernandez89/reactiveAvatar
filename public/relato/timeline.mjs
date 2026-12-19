@@ -45,12 +45,13 @@ function validateCues(s) {
     s.cues.length === 0 ||
     s.cues[0]?.at !== 0 ||
     s.cues.some(
-      ({ at, label, text }, i) =>
+      ({ at, label, text, spoken }, i) =>
         !isFiniteNum(at) ||
         at >= s.duration ||
         (i && at <= s.cues[i - 1].at) ||
         typeof label !== 'string' ||
-        typeof text !== 'string'
+        typeof text !== 'string' ||
+        (spoken !== undefined && typeof spoken !== 'string')
     )
   ) {
     throw Error('Revisá la duración y el orden de los fragmentos del guion.');
@@ -172,6 +173,43 @@ export function validate(s) {
   if (s.version === 1) return validateV1(s);
   if (s.version === 2) return validateV2(s);
   throw Error('Versión de guion no soportada (se espera version 1 o 2).');
+}
+
+const ROMAN_ORDINALS = [
+  ['VI', 'sexto'],
+  ['V', 'quinto'],
+  ['IV', 'cuarto'],
+  ['III', 'tercero'],
+  ['II', 'segundo'],
+  ['I', 'primero'],
+];
+
+/**
+ * Normaliza un fragmento para síntesis de voz en español sin alterar los subtítulos:
+ * evita que «Libro I» se pronuncie «Libro y», reemplaza rayas por pausas suaves
+ * y ajusta nombres extranjeros o siglas para una locución natural con acentos claros.
+ */
+export function prepareSpokenText(cue) {
+  const raw = typeof cue === 'string' ? cue : cue?.spoken || cue?.text || '';
+  let text = String(raw);
+  for (const [roman, ord] of ROMAN_ORDINALS) {
+    text = text.replace(new RegExp(`\\b(Libro|Volumen|Tomo|Capítulo|Capitulo)\\s+${roman}\\b`, 'g'), `$1 ${ord}`);
+  }
+  return text
+    .replace(/\s*[—–]\s*/g, ', ')
+    .replace(/\s*·\s*/g, ', ')
+    .replace(/([A-Za-zÁÉÍÓÚáéíóúÑñ])-([A-Za-zÁÉÍÓÚáéíóúÑñ])/g, '$1 $2')
+    .replace(/\bTERA\b/g, 'Tera')
+    .replace(/\bThoth\b/g, 'Tot')
+    .replace(/\bSchramm\b/g, 'Shram')
+    .replace(/\bCanonico\b/g, 'Canónico')
+    .replace(/\bJung\b/g, 'Yung')
+    .replace(/\bjunguiana\b/gi, 'yunguiana')
+    .replace(/\bKryon\b/g, 'Krión')
+    .replace(/\bCyrius\b/g, 'Sirius')
+    .replace(/\bEin Sof\b/g, 'Ain Sof')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 export function sample(keys, t) {

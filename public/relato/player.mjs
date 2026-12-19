@@ -1,4 +1,4 @@
-import { validate } from './timeline.mjs';
+import { prepareSpokenText, validate } from './timeline.mjs';
 import { draw } from './scene.mjs';
 
 const $ = (s) => document.querySelector(s);
@@ -88,6 +88,23 @@ async function init() {
     return live;
   }
 
+  let cachedVoice = null;
+  function pickDefaultVoice() {
+    if (!speech) return null;
+    const voices = speech.getVoices();
+    if (!voices.length) return cachedVoice;
+    // Conserva la voz femenina predeterminada en español (es-AR prioritaria, luego es*).
+    cachedVoice =
+      voices.find((v) => v.lang.toLowerCase() === 'es-ar') ||
+      voices.find((v) => v.lang.toLowerCase().startsWith('es')) ||
+      null;
+    return cachedVoice;
+  }
+  if (speech) {
+    pickDefaultVoice();
+    speech.addEventListener?.('voiceschanged', pickDefaultVoice);
+  }
+
   function paint() {
     if (!script) return;
     const i = draw(ctx, script, t, audioLevels());
@@ -102,12 +119,10 @@ async function init() {
       speechBusy = true;
       speechHoldUntil = 0;
       speechStartedAt = performance.now();
-      const u = new SpeechSynthesisUtterance(script.cues[i].text);
-      u.lang = 'es-AR';
-      u.voice =
-        speech.getVoices().find((v) => v.lang.toLowerCase() === 'es-ar') ||
-        speech.getVoices().find((v) => v.lang.startsWith('es')) ||
-        null;
+      const u = new SpeechSynthesisUtterance(prepareSpokenText(script.cues[i]));
+      const chosen = pickDefaultVoice();
+      u.voice = chosen;
+      u.lang = chosen?.lang || 'es-AR';
       u.onend = () => {
         if (token !== speechToken) return;
         speechBusy = false;
