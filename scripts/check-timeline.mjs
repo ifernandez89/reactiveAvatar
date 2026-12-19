@@ -10,8 +10,10 @@ test('montaje WAV ajusta escenas, pausas y tiempos sin modificar el original', a
   const clips = libro1.cues.map(() => ({wav:wav.toString('base64')}));
   const mix = assemble({script:libro1,clips});
   assert.equal(mix.script.cues[1].at,1.38);
-  assert.equal(mix.audio.size,44+48000*mix.script.duration);
-  assert.equal(libro1.duration,438);
+  const pcmBytes = clips.length * (48000 + 18240);
+  assert.equal(mix.audio.size,44+pcmBytes);
+  assert.equal(mix.script.duration,pcmBytes/48000);
+  assert.equal(libro1.duration,835);
   assert.throws(() => assemble({script:libro1,clips:[]}));
 });
 import { narrationVoice } from '../public/relato/voice.mjs';
@@ -143,8 +145,8 @@ test('pulso: siluetas humanoides cerradas, simétricas y con pies en el suelo', 
 });
 
 test('libro 1: El Ser Uno valida completo y reconstruye cualquier instante al retroceder', () => {
-  assert.equal(libro1.duration, 438);
-  assert.equal(libro1.cues.length, 30);
+  assert.equal(libro1.duration, 835);
+  assert.equal(libro1.cues.length, 55);
   assert.equal(libro1.cues[0].label, 'Introducción');
   libro1.cues.forEach((c, i) => assert.equal(frame(libro1, c.at).index, i));
   const fIntro = frame(libro1, 4);
@@ -158,6 +160,16 @@ test('libro 1: El Ser Uno valida completo y reconstruye cualquier instante al re
   assert.ok(fDist.entities.some((e) => e.id === 'p6-mag' && e.shape === 'magnetismo' && e.opacity > 0.8));
   assert.ok(fEvo.entities.some((e) => e.id === 'p8-evo' && e.shape === 'adn' && e.opacity > 0.9));
   assert.deepEqual(frame(libro1, 226), fTera);
+});
+
+test('ensayo: ilustraciones visibles, cierre desplazado y solicitud compacta', () => {
+  for (const [time,shape] of [[435,'ibis'],[450,'moon'],[480,'tablet'],[557,'hall'],[572,'city'],[782,'mountain'],[798,'wings'],[830,'galaxia']]) {
+    const item = frame(libro1,time).entities.find(e => e.shape === shape && e.opacity > .8);
+    assert.ok(item, shape);
+    if (item.svgPath) assert.ok(parseSvgPath(item.svgPath).length);
+  }
+  const cues = libro1.cues.map(c => ({...c,spoken:prepareSpokenText(c)}));
+  assert.ok(Buffer.byteLength(JSON.stringify({...libro1,cues})) < 100000);
 });
 
 test('tts: normaliza numerales romanos, rayas y nombres para evitar errores de pronunciación', () => {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19 · El Ser Uno en diálogo con otras lecturas
+
+- El ensayo empieza en 7:04 y amplía el piloto a 55 fragmentos y 13:55. Incluye hermetismo, Doreal, Ra, individuación y una reflexión sobre el servicio a los demás.
+- Nuevos dibujos vectoriales reactivos, accesos por capítulo, lecturas y enlaces directos mediante `?t=424`.
+- Solicitudes de narración en JSON compacto para conservar las pistas del episodio ampliado.
+
 ## 2026-12-19 · JarBees Producer
 
 - Revisión del episodio piloto y conservación local de la voz del navegador.

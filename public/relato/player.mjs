@@ -225,6 +225,7 @@ async function init() {
     if (recording) abortExport();
     stop();
     const validated = validate(rawScript);
+    $('#readings').hidden = true;
     if (audio) resetAudio();
     $('#approved').checked = false;
     $('#review').replaceChildren();
@@ -281,6 +282,11 @@ async function init() {
     }
     const data = await response.json();
     applyScript(data, data.title || url);
+    $('#readings').hidden = !url.endsWith('el-ser-uno-libro-1.json');
+  }
+
+  for (const button of document.querySelectorAll('#readings button')) {
+    button.onclick = () => jump(Number(button.dataset.at));
   }
 
   play.onclick = () => (running ? stop() : begin());
@@ -321,7 +327,9 @@ async function init() {
           payload = {script:draft, voiceURI:selected.voiceURI, approveNarration:true};
         }
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+        // La solicitud incluye todas las pistas y el texto hablado. Evitar inflarla con sangrías.
+        const json = JSON.stringify(payload,null,action === 'request' ? 0 : 2);
+        a.href = URL.createObjectURL(new Blob([json],{type:'application/json'}));
         a.download = slugify(draft.title) + '-' + action + '.json';
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href),60000);
@@ -487,6 +495,8 @@ async function init() {
   }
 
   await loadBuiltInStory(storySelect.value);
+  const position = Number(params.get('t'));
+  if (position > 0 && position < script.duration) jump(position);
   voice.disabled = !speech;
   voice.checked = !!speech;
 }

@@ -22,7 +22,7 @@ La referencia musical de Bear y LHDance inspira la respuesta al sonido. La anima
 
 ## Punto de partida comprobable
 
-El piloto actual es [El Ser Uno](../public/relato/el-ser-uno-libro-1.json), con 30 fragmentos y 7 min 18 s nominales. La primera reproducción con voz conserva el criterio anterior (es-AR y luego español) y guarda identificador, nombre e idioma en el almacenamiento local del navegador. Si falta la voz guardada, se detiene. No cambiarla sin pedido explícito de Ignacio. Otro perfil, puerto o dominio no comparte esa selección.
+El piloto actual es [El Ser Uno](../public/relato/el-ser-uno-libro-1.json), con 55 fragmentos y 13 min 55 s nominales. A partir de 7:04 se abre un ensayo comparativo. En los episodios futuros, distinguir la síntesis del libro, el diálogo con otras obras y la reflexión personal. Incluir las lecturas y explicar dónde termina cada analogía. La primera reproducción con voz conserva el criterio anterior (es-AR y luego español) y guarda identificador, nombre e idioma en el almacenamiento local del navegador. Si falta la voz guardada, se detiene. No cambiarla sin pedido explícito de Ignacio. Otro perfil, puerto o dominio no comparte esa selección.
 
 ### Maquetador en Pages
 
