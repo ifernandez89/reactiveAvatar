@@ -1,4 +1,5 @@
 import { frame } from './timeline.mjs';
+import { drawPulse, drawCosmos } from './pulso.mjs';
 
 function drawSubtitleBand(c, script, index, time) {
   const cue = script.cues[index];
@@ -426,7 +427,7 @@ function drawSymbol(c, ent) {
   }
 }
 
-function drawEntity(c, ent, time) {
+function drawEntity(c, ent, time, levels) {
   if (ent.opacity <= 0.002 || ent.scale <= 0.002) return;
   c.save();
   c.globalAlpha = ent.opacity;
@@ -453,7 +454,11 @@ function drawEntity(c, ent, time) {
       drawTree(c, ent);
       break;
     case 'person':
-      drawPerson(c, ent, time);
+      if (ent.style === 'pulse') drawPulse(c, ent, time, levels);
+      else drawPerson(c, ent, time);
+      break;
+    case 'pulse':
+      drawPulse(c, ent, time, levels);
       break;
     case 'arrow':
       drawArrow(c, ent);
@@ -471,9 +476,10 @@ function drawEntity(c, ent, time) {
   c.restore();
 }
 
-function drawV2(c, script, t) {
+function drawV2(c, script, t, levels) {
   const { index, time, entities, backdrop } = frame(script, t);
   const bg = script.backdrop || {};
+  const cosmos = bg.style === 'cosmos';
   const skyPalette = Array.isArray(bg.sky) && bg.sky.length >= 3 ? bg.sky : ['#132444', '#385d8a', '#d89b78'];
   const groundY = Number.isFinite(bg.groundY) ? bg.groundY : 448;
   const groundColor = bg.ground || '#1a2d2b';
@@ -481,13 +487,17 @@ function drawV2(c, script, t) {
   c.save();
   c.scale(c.canvas.width / 1280, c.canvas.height / 720);
 
-  // Sky gradient
-  const grad = c.createLinearGradient(0, 0, 0, groundY + 40);
-  grad.addColorStop(0, skyPalette[0]);
-  grad.addColorStop(0.62, skyPalette[1]);
-  grad.addColorStop(1, skyPalette[2]);
-  c.fillStyle = grad;
-  c.fillRect(0, 0, 1280, 578);
+  // Sky gradient (o fondo cósmico oscuro para el Pulso Austral)
+  if (cosmos) {
+    drawCosmos(c, time, levels);
+  } else {
+    const grad = c.createLinearGradient(0, 0, 0, groundY + 40);
+    grad.addColorStop(0, skyPalette[0]);
+    grad.addColorStop(0.62, skyPalette[1]);
+    grad.addColorStop(1, skyPalette[2]);
+    c.fillStyle = grad;
+    c.fillRect(0, 0, 1280, 578);
+  }
 
   // Optional stars
   if (bg.stars) {
@@ -512,16 +522,18 @@ function drawV2(c, script, t) {
   }
 
   // Ground plane
-  c.fillStyle = groundColor;
-  c.fillRect(0, groundY, 1280, 578 - groundY);
+  if (!cosmos) {
+    c.fillStyle = groundColor;
+    c.fillRect(0, groundY, 1280, 578 - groundY);
 
-  // Subtle horizon line
-  c.fillStyle = 'rgba(255, 255, 255, 0.06)';
-  c.fillRect(0, groundY, 1280, 2);
+    // Subtle horizon line
+    c.fillStyle = 'rgba(255, 255, 255, 0.06)';
+    c.fillRect(0, groundY, 1280, 2);
+  }
 
   // Draw all declarative entities in z-order
   for (const ent of entities) {
-    drawEntity(c, ent, time);
+    drawEntity(c, ent, time, levels);
   }
 
   drawSubtitleBand(c, script, index, time);
@@ -529,9 +541,9 @@ function drawV2(c, script, t) {
   return index;
 }
 
-export function draw(c, script, t) {
+export function draw(c, script, t, levels = null) {
   if (script.version === 2) {
-    return drawV2(c, script, t);
+    return drawV2(c, script, t, levels);
   }
   return drawV1(c, script, t);
 }

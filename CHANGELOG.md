@@ -2,9 +2,16 @@
 
 Todos los cambios relevantes de **Avatar Reactivo** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/lang/es/).
 
-## Sin publicar · 2026-12-17
+## Sin publicar · 2026-12-19
 
 ### Agregado
+- **Pulso Austral 2D** (`public/relato/pulso.mjs`), portado de la escena homónima de AetherWalls sin la línea naranja de eco:
+  - Nueva entidad `pulse` (y soporte `style: "pulse"` en `person`) con catálogo de 25 formas en español e inglés: básicas, geometría sagrada (`vesica`, semilla/flor de la vida, Metatrón), sólidos platónicos 3D girando + merkaba + esfera, siluetas humanoides `hombre` y `mujer` (poses `stand`, `meditate`/`loto`, `walk` y brazos/piernas animables) y contornos libres mediante `svgPath`.
+  - *Morphing* suave entre contornos mediante `morphTo` y pista `morph` (`0..1`).
+  - Colores por chakra (`1..7`, nombre, elemento o color) con fundido continuo por pista e iluminación de centros sobre el cuerpo. Los sólidos toman por defecto el chakra de su elemento, según la tabla de ArcheoScope.
+  - Reactividad real a la narración/música cargada mediante `AnalyserNode` (energía, graves y 32 bandas), con niveles sintéticos deterministas cuando se usa la voz del navegador o al retroceder.
+  - Fondo `backdrop.style: "cosmos"`, relato demo «Geometrías del pulso» (`pulso-geometrias.json`) y pruebas unitarias de formas, chakras, sólidos, siluetas, morphing y SVG.
+- **Publicación en GitHub Pages** (`.github/workflows/pages.yml`): build automático con Vite (`base: './'` y rutas relativas de audio/relatos) y ejecución de pruebas en cada push a `main`.
 - **Motor declarativo v2 para relatos ilustrados**:
   - Esquema JSON `version: 2` en `public/relato/timeline.mjs` con `backdrop`, `backdropTracks`, entidades ordenadas por capa (`z`) y pistas animables (`x`, `y`, `opacity`, `scale`) evaluadas de forma determinista al buscar hacia adelante o atrás.
   - Catálogo de primitivas reutilizables en `public/relato/scene.mjs` (`sun`, `cloud`, `mountain`, `path`, `house`, `tree`, `person`, `arrow`, `label`, `symbol`) con fallback automático a símbolo rotulado ante tipos desconocidos, manteniendo compatibilidad total con escenas `version: 1`.

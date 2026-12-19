@@ -3,7 +3,7 @@ import type { NarrationCue } from '../types/acting';
 export const NARRATION_TEST_TEXT =
   'Al llegar al claro, la viajera se detuvo y escuchó el viento entre los árboles. Por un instante sintió temor; luego respiró hondo y continuó su camino con cautela.';
 
-export const NARRATION_AUDIO_URL = '/audio/relato-viajera.wav';
+export const NARRATION_AUDIO_URL = './audio/relato-viajera.wav';
 
 export const NARRATION_CUES: NarrationCue[] = [
   {

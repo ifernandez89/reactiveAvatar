@@ -56,6 +56,7 @@ El lienzo lógico es siempre **`1280 × 720`**. La franja inferior (`y: 578..720
 | `arrow` | Flecha explicativa de `(x, y)` a `(toX, toY)` | `toX`, `toY`, `width`, `color` |
 | `label` | Rótulo / concepto clave en pantalla | `text`, `color`, `accent` |
 | `symbol` | Símbolo geométrico (`circle`, `diamond`, `box`) + rótulo | `shape`, `text`, `width`, `color`, `accent` |
+| `pulse` | Contorno luminoso **Pulso Austral** (anillo de 3 colores reactivo a voz/música) con cualquier forma del catálogo, morphing o SVG | `shape`, `morphTo`, `svgPath`, `pose`, `size`, `chakra`, `element`, `text`, `rotation`, `arms`, `armL`, `armR`, `legs`, `wave`, `glow`, `spin`, `chakras` |
 
 > Si JarBees propone un `type` no listado arriba, el motor no falla: lo dibuja automáticamente como un `symbol` con su `text` / `label` / `id`.
 
@@ -65,6 +66,54 @@ Cada pista es un arreglo de pares `[tiempoEnSegundos, valor]` con tiempos estric
 - `x`, `y`: posición en píxeles (`0..1280`, `0..578`).
 - `opacity`: `0` (invisible) a `1` (visible) — sirve para **aparecer** y **desvanecer**.
 - `scale`: factor de escala (`0` a `10`).
+- `rotation`: grados (formas 2D).
+- `size`: radio en píxeles (o media altura para humanoides).
+- `arms`, `armL`, `armR`: brazos de `0` (colgando) a `1` (arriba). `0.5` ≈ brazos en cruz.
+- `legs`: piernas de `0` (juntas) a `1` (abiertas).
+- `chakra`: `1..7`. Los valores intermedios funden los colores (por ejemplo, `1 → 4` pasa de rojo a verde).
+- `morph`: `0..1`. Transforma suavemente `shape` hacia `morphTo` (por ejemplo, de `circulo` a `cuadrado` o `hombre`).
+- `wave`: amplitud de la ondulación (`0..4`). `glow`: intensidad del brillo (`0..3`).
+
+## Pulso Austral: formas y chakras (`type: "pulse"`)
+
+Es el efecto **Pulso Austral** de AetherWalls sin la línea naranja de eco. Solo queda el anillo de tres colores. Recorre el contorno de la forma y late con la narración cargada (análisis real de Web Audio) o con niveles sintéticos deterministas cuando se usa la voz del navegador. Se recomienda `"backdrop": { "style": "cosmos" }` (fondo oscuro con nebulosas, sin suelo).
+
+`shape` acepta nombres en español o inglés, sin importar tildes ni mayúsculas. Si la forma es desconocida, se dibuja un círculo.
+
+| Familia | Formas |
+| --- | --- |
+| Básicas | `circulo`, `triangulo`, `cuadrado`, `rombo`, `pentagono`, `hexagono`, `octogono`, `estrella`, `hexagrama`, `corazon`, `infinito`, `espiral` |
+| Geometría sagrada | `vesica`, `semilla de la vida`, `flor de la vida`, `metatron` |
+| Sólidos 3D (giran solos, `spin` regula la velocidad) | `tetraedro`, `cubo`, `octaedro`, `dodecaedro`, `icosaedro`, `merkaba`, `esfera` |
+| Humanoides (origen en los pies, como `person`) | `hombre`, `mujer` (silueta con cintura más angosta y caderas más amplias). `pose` opcional: `stand`, `meditate`/`loto`, `walk` |
+| Contorno libre SVG | Cualquier trazado SVG en `svgPath` (`M/L/H/V/Q/C/Z`), normalizado automáticamente al tamaño de la entidad |
+
+`chakra` acepta número (`1..7`), nombre, elemento o color. Sin `chakra`, los sólidos toman el chakra de su elemento y el resto usa la paleta Austral original. Con `"chakra": "austral"` se fuerza la paleta original.
+
+| # | Chakra | Elemento / alias | Color | Sólido por defecto |
+| --- | --- | --- | --- | --- |
+| 1 | Raíz (Muladhara) | `tierra`, `rojo`, `raiz` | rojo | cubo |
+| 2 | Sacro (Svadhisthana) | `agua`, `naranja`, `sacro` | naranja | icosaedro |
+| 3 | Plexo solar (Manipura) | `fuego`, `amarillo`, `plexo` | amarillo | tetraedro |
+| 4 | Corazón (Anahata) | `aire`, `verde`, `corazon`, `amor` | verde | octaedro |
+| 5 | Garganta (Vishuddha) | `eter`, `azul`, `garganta`, `voz` | azul | dodecaedro |
+| 6 | Tercer ojo (Ajna) | `luz`, `indigo`, `tercer ojo`, `intuicion` | índigo | merkaba |
+| 7 | Corona (Sahasrara) | `cosmos`, `violeta`, `corona`, `espiritu` | violeta | esfera |
+
+En los humanoides, el chakra activo brilla sobre la línea media del cuerpo. Usá `"chakras": "all"` para mostrar los siete o `false` para ocultarlos.
+
+```json
+{
+  "id": "hombre", "type": "pulse", "shape": "hombre", "x": 470, "y": 535, "size": 112,
+  "tracks": {
+    "opacity": [[0, 0], [2, 1]],
+    "chakra": [[0, 1], [10, 4]],
+    "arms": [[0, 0.1], [6, 0.5]]
+  }
+}
+```
+
+Ejemplo completo: [`pulso-geometrias.json`](../public/relato/pulso-geometrias.json).
 
 ## Flujo rápido para probar un corto de 5 minutos con JarBees
 

@@ -2,6 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { frame, validate } from '../public/relato/timeline.mjs';
+import {
+  SHAPES,
+  buildShape,
+  morphShapes,
+  normalizeShape,
+  parseSvgPath,
+  resolveChakra,
+  solidEdges,
+  solidVertices,
+  defaultChakraForShape,
+} from '../public/relato/pulso.mjs';
 
 const v1 = validate(
   JSON.parse(readFileSync(new URL('../public/relato/guion.json', import.meta.url), 'utf8'))
@@ -9,6 +20,103 @@ const v1 = validate(
 const v2 = validate(
   JSON.parse(readFileSync(new URL('../public/relato/viaje-montana.json', import.meta.url), 'utf8'))
 );
+
+const pulso = validate(
+  JSON.parse(readFileSync(new URL('../public/relato/pulso-geometrias.json', import.meta.url), 'utf8'))
+);
+
+test('pulso: chakras por nombre, elemento, color o número', () => {
+  assert.equal(resolveChakra('tierra'), 0);
+  assert.equal(resolveChakra('Raíz'), 0);
+  assert.equal(resolveChakra('Corazón'), 3);
+  assert.equal(resolveChakra('verde'), 3);
+  assert.equal(resolveChakra('tercer ojo'), 5);
+  assert.equal(resolveChakra('corona'), 6);
+  assert.equal(resolveChakra(4), 3);
+  assert.equal(resolveChakra('7'), 6);
+  assert.equal(resolveChakra(2.5), 1.5);
+  assert.equal(resolveChakra('desconocido'), null);
+  assert.equal(resolveChakra(undefined), null);
+});
+
+test('pulso: catálogo de formas en español e inglés con fallback a círculo', () => {
+  assert.equal(normalizeShape('Cuadrado'), 'square');
+  assert.equal(normalizeShape('flor de la vida'), 'flowerOfLife');
+  assert.equal(normalizeShape('Dodecaedro'), 'dodecahedron');
+  assert.equal(normalizeShape('mujer'), 'woman');
+  assert.equal(normalizeShape('algo raro'), 'circle');
+  for (const name of SHAPES) {
+    const geo = buildShape(name, { time: 1.3, arms: 0.5, legs: 0.4 });
+    assert.ok(geo.polys.length > 0, name);
+    for (const poly of geo.polys) {
+      assert.ok(poly.pts.length >= 2, name);
+      for (const [x, y] of poly.pts) assert.ok(Number.isFinite(x) && Number.isFinite(y), name);
+    }
+  }
+  assert.equal(defaultChakraForShape('cube'), 0);
+  assert.equal(defaultChakraForShape('octahedron'), 3);
+});
+
+test('pulso: sólidos platónicos con vértices y aristas correctos', () => {
+  const expected = { tetrahedron: [4, 6], cube: [8, 12], octahedron: [6, 12], dodecahedron: [20, 30], icosahedron: [12, 30] };
+  for (const [id, [v, e]] of Object.entries(expected)) {
+    const verts = solidVertices(id);
+    assert.equal(verts.length, v, id);
+    assert.equal(solidEdges(verts).length, e, id);
+    for (const p of verts) assert.ok(Math.abs(Math.hypot(...p) - 1) < 1e-9, `${id} en esfera unitaria`);
+  }
+});
+
+test('pulso: siluetas humanoides cerradas, simétricas y con pies en el suelo', () => {
+  for (const kind of ['man', 'woman']) {
+    const [poly] = buildShape(kind, { arms: 0.5, legs: 0.4 }).polys;
+    const ys = poly.pts.map((p) => p[1]);
+    const xs = poly.pts.map((p) => p[0]);
+    assert.ok(Math.min(...ys) < -1.9 && Math.min(...ys) > -2.1, `${kind}: coronilla`);
+    assert.ok(Math.max(...ys) > -0.05 && Math.max(...ys) < 0.15, `${kind}: pies`);
+    assert.ok(Math.abs(Math.max(...xs) + Math.min(...xs)) < 1e-6, `${kind}: simetría`);
+  }
+  const man = buildShape('man', { arms: 0.15 }).polys[0].pts;
+  const woman = buildShape('woman', { arms: 0.15 }).polys[0].pts;
+  const widthAt = (pts, y) => Math.max(...pts.filter((p) => Math.abs(p[1] - y) < 0.03).map((p) => Math.abs(p[0])));
+  assert.ok(widthAt(woman, -1.0) < widthAt(man, -1.0), 'cintura femenina más angosta');
+  assert.ok(widthAt(woman, -0.8) > widthAt(man, -0.8) - 0.01, 'cadera femenina más amplia');
+
+  const lotus = buildShape('woman', { pose: 'loto' });
+  assert.equal(lotus.seated, true);
+  const lotusYs = lotus.polys[0].pts.map((p) => p[1]);
+  assert.ok(Math.max(...lotusYs) > -0.1 && Math.max(...lotusYs) < 0.1, 'loto apoyado en y=0');
+  assert.ok(Math.min(...lotusYs) > -1.65 && Math.min(...lotusYs) < -1.35, 'loto más bajo que de pie');
+});
+
+test('pulso: morphing suave entre formas y carga de contornos SVG', () => {
+  const a = buildShape('circulo');
+  const b = buildShape('cuadrado');
+  const mid = morphShapes(a, b, 0.5);
+  assert.equal(mid.polys[0].pts.length, 160);
+  for (const [x, y] of mid.polys[0].pts) assert.ok(Number.isFinite(x) && Number.isFinite(y));
+
+  const svg = parseSvgPath('M 0 0 L 100 0 L 100 50 Q 50 100 0 50 Z');
+  assert.equal(svg.length, 1);
+  assert.equal(svg[0].closed, true);
+  assert.ok(svg[0].pts.length > 20);
+  for (const [x, y] of svg[0].pts) assert.ok(Math.abs(x) <= 1.001 && Math.abs(y) <= 1.001);
+});
+
+test('pulso: relato demo con pistas de chakra, brazos y rotación', () => {
+  const at = (t, id) => frame(pulso, t).entities.find((e) => e.id === id);
+  assert.equal(at(30, 'hombre').chakra, 1);
+  assert.equal(at(50, 'hombre').chakra, 4);
+  assert.equal(at(50, 'mujer').chakra, 4);
+  assert.ok(at(40, 'hombre').chakra > 1 && at(40, 'hombre').chakra < 4);
+  assert.equal(at(16, 'cuadrado').rotation, 45);
+  assert.ok(at(45, 'hombre').arms > 0.7);
+  assert.deepEqual(frame(pulso, 41.2), frame(pulso, 41.2));
+  assert.throws(() =>
+    validate({ ...pulso, entities: [{ id: 'x', type: 'pulse', tracks: { chakra: [[0, 9]] } }] })
+  );
+  assert.throws(() => validate({ ...pulso, entities: [{ id: 'x', type: 'pulse', chakra: 0 }] }));
+});
 
 test('v1: límites, cortes y regreso a un instante anterior', () => {
   assert.equal(frame(v1, -1).index, 0);

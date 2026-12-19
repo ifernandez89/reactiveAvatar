@@ -37,12 +37,56 @@ async function init() {
   let context;
   let source;
   let destination;
+  let analyser = null;
+  let spectrum = null;
+  const BANDS = 32;
+  const live = { energy: 0, bass: 0, bands: new Array(BANDS).fill(0) };
 
   const duration = () => audio?.duration || script.duration;
 
+  // Un único grafo de Web Audio para escuchar, analizar (Pulso Austral) y exportar.
+  function ensureAudioGraph() {
+    context ??= new AudioContext();
+    destination ??= context.createMediaStreamDestination();
+    if (!analyser) {
+      analyser = context.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.72;
+      spectrum = new Uint8Array(analyser.frequencyBinCount);
+    }
+    if (!source && audio) {
+      source = context.createMediaElementSource(audio);
+      source.connect(context.destination);
+      source.connect(destination);
+      source.connect(analyser);
+    }
+  }
+
+  // Niveles reales de la narración cargada; sin audio propio la escena usa niveles sintéticos deterministas.
+  function audioLevels() {
+    if (!running || !analyser || !source) return null;
+    analyser.getByteFrequencyData(spectrum);
+    const maxBin = Math.min(spectrum.length - 1, 190);
+    let total = 0;
+    for (let k = 0; k < BANDS; k++) {
+      const a = Math.max(1, Math.floor(Math.pow(maxBin, k / BANDS)));
+      const b = Math.max(a + 1, Math.floor(Math.pow(maxBin, (k + 1) / BANDS)));
+      let sum = 0;
+      for (let i = a; i < b; i++) sum += spectrum[i];
+      const v = Math.min(1, sum / (b - a) / 210);
+      live.bands[k] = live.bands[k] * 0.55 + v * 0.45;
+      total += v;
+    }
+    let low = 0;
+    for (let i = 1; i < 7; i++) low += spectrum[i];
+    live.energy = live.energy * 0.7 + Math.min(1, (total / BANDS) * 1.6) * 0.3;
+    live.bass = live.bass * 0.6 + Math.min(1, low / 6 / 230) * 0.4;
+    return live;
+  }
+
   function paint() {
     if (!script) return;
-    const i = draw(ctx, script, t);
+    const i = draw(ctx, script, t, audioLevels());
     seek.value = t;
     $('time').textContent = clock((t / script.duration) * duration()) + ' / ' + clock(duration());
     if (i === last) return;
@@ -105,6 +149,7 @@ async function init() {
     running = true;
     play.textContent = 'Ⅱ Pausar';
     try {
+      if (audio) ensureAudioGraph();
       if (context) await context.resume();
       if (audio) await audio.play();
       cancelAnimationFrame(raf);
@@ -265,13 +310,7 @@ async function init() {
     jump(0);
     let stream;
     try {
-      context ??= new AudioContext();
-      destination ??= context.createMediaStreamDestination();
-      if (!source) {
-        source = context.createMediaElementSource(audio);
-        source.connect(context.destination);
-        source.connect(destination);
-      }
+      ensureAudioGraph();
       stream = canvas.captureStream(30);
       stream.addTrack(destination.stream.getAudioTracks()[0].clone());
       const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });

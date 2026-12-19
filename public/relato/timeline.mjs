@@ -1,5 +1,21 @@
 const V1_TRACKS = ['glow', 'rise', 'turn', 'sky', 'light'];
-const V2_ANIMATABLE_PROPS = ['x', 'y', 'opacity', 'scale'];
+const V2_BASE_PROPS = ['x', 'y', 'opacity', 'scale'];
+// Pistas extra usadas por las entidades `pulse` (Pulso Austral) y figuras humanoides.
+const V2_EXTRA_PROPS = ['rotation', 'size', 'arms', 'armL', 'armR', 'legs', 'chakra', 'wave', 'glow', 'morph'];
+const V2_ANIMATABLE_PROPS = [...V2_BASE_PROPS, ...V2_EXTRA_PROPS];
+const TRACK_BOUNDS = {
+  opacity: { min: 0, max: 1 },
+  scale: { min: 0, max: 10 },
+  size: { min: 0, max: 2000 },
+  arms: { min: 0, max: 1 },
+  armL: { min: 0, max: 1 },
+  armR: { min: 0, max: 1 },
+  legs: { min: 0, max: 1 },
+  chakra: { min: 1, max: 7 },
+  wave: { min: 0, max: 4 },
+  glow: { min: 0, max: 3 },
+  morph: { min: 0, max: 1 },
+};
 
 export const KNOWN_ENTITY_TYPES = [
   'sun',
@@ -12,6 +28,7 @@ export const KNOWN_ENTITY_TYPES = [
   'arrow',
   'label',
   'symbol',
+  'pulse',
 ];
 
 function isFiniteNum(v) {
@@ -102,7 +119,10 @@ function validateV2(s) {
       throw Error('Entidad sin tipo válido: ' + ent.id);
     }
 
-    for (const numField of ['x', 'y', 'toX', 'toY', 'scale', 'opacity', 'z', 'width', 'height']) {
+    for (const numField of [
+      'x', 'y', 'toX', 'toY', 'scale', 'opacity', 'z', 'width', 'height',
+      'size', 'rotation', 'arms', 'armL', 'armR', 'legs', 'wave', 'glow', 'spin', 'morph',
+    ]) {
       if (ent[numField] !== undefined && !isFiniteNum(ent[numField])) {
         throw Error(`Propiedad numérica inválida "${numField}" en entidad "${ent.id}".`);
       }
@@ -113,6 +133,9 @@ function validateV2(s) {
     if (ent.scale !== undefined && ent.scale < 0) {
       throw Error(`Escala negativa en entidad "${ent.id}".`);
     }
+    if (typeof ent.chakra === 'number' && !(ent.chakra >= 1 && ent.chakra <= 7)) {
+      throw Error(`Chakra fuera de rango (1..7) en entidad "${ent.id}".`);
+    }
 
     if (ent.tracks !== undefined) {
       if (!ent.tracks || typeof ent.tracks !== 'object') {
@@ -122,13 +145,7 @@ function validateV2(s) {
         if (!V2_ANIMATABLE_PROPS.includes(prop)) {
           throw Error(`Propiedad animable no permitida "${prop}" en entidad "${ent.id}".`);
         }
-        const bounds =
-          prop === 'opacity'
-            ? { min: 0, max: 1 }
-            : prop === 'scale'
-              ? { min: 0, max: 10 }
-              : {};
-        validateTrackPoints(pts, s.duration, `${ent.id}.${prop}`, bounds);
+        validateTrackPoints(pts, s.duration, `${ent.id}.${prop}`, TRACK_BOUNDS[prop] || {});
       }
     }
   }
@@ -193,8 +210,14 @@ export function frame(s, t) {
       const prevY = tracks.y ? sample(tracks.y, Math.max(0, time - 0.12)) : y;
       const speed = Math.hypot(x - prevX, y - prevY) / 0.12;
 
+      const extra = {};
+      for (const prop of V2_EXTRA_PROPS) {
+        if (tracks[prop]) extra[prop] = sample(tracks[prop], time);
+      }
+
       return {
         ...ent,
+        ...extra,
         order,
         z: ent.z ?? 0,
         x,
