@@ -207,7 +207,7 @@ export function prepareSpokenText(cue) {
     .replace(/\bjunguiana\b/gi, 'yunguiana')
     .replace(/\bKryon\b/g, 'Krión')
     .replace(/\bCyrius\b/g, 'Sirius')
-    .replace(/\bEin Sof\b/g, 'Ain Sof')
+    .replace(/\bEin Sof\b/gi, 'Éin Sóf')
     .replace(/\s{2,}/g, ' ')
     .trim();
 }

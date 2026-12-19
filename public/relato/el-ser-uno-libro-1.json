@@ -2,7 +2,7 @@
   "version": 2,
   "series": "LIBRO I · EL SER UNO",
   "title": "El Ser Uno — Los Arcanos de Thoth",
-  "note": "Episodio 01 · Ensayo a partir de El Ser Uno, libro primero, de Franca Rosa Canonico de Schramm. Desde el minuto 7:04, una lectura personal en diálogo con la tradición hermética, Doreal y La Ley del Uno. Las comparaciones son interpretativas.",
+  "note": "Episodio 01 · Ensayo a partir de El Ser Uno, libro primero, de Franca Rosa Canonico de Schramm. Desde el minuto 7:04, una lectura comparada en diálogo con la tradición hermética, Doreal y La Ley del Uno. Las comparaciones son interpretativas.",
   "duration": 835,
   "backdrop": {
     "style": "cosmos"
@@ -11,7 +11,7 @@
     {
       "at": 0,
       "label": "Introducción",
-      "text": "¿Y si el universo pudiera conocerse a sí mismo? Imaginá que, en un planeta lejano, un grupo de viajeros olvida de dónde viene."
+      "text": "¿Y si el universo pudiera conocerse a sí mismo? Imaginemos que, en un planeta lejano, un grupo de viajeros olvida de dónde viene."
     },
     {
       "at": 14,
@@ -26,22 +26,22 @@
     {
       "at": 42,
       "label": "El Principio Único",
-      "text": "Según el relato, antes del universo existía una fuente primordial. Era el Principio Único. Al tomar conciencia de sí mismo, sintió la necesidad de expresarse y crear."
+      "text": "El libro empieza con una pregunta difícil. ¿Qué sucede cuando el Principio Único toma conciencia de su propia existencia? En el relato, de ese despertar nace la necesidad de crear."
     },
     {
       "at": 56,
-      "label": "Siete manifestaciones",
-      "text": "Surgieron entonces siete manifestaciones. Primero, el pensamiento, la vibración y el ritmo. Luego, el movimiento, la forma, el color y la energía. ¿Cómo darles un orden?"
+      "label": "El desafío de crear",
+      "text": "Surgen formas, colores, ritmos y vibraciones. La creatividad desborda al propio creador. ¿Cómo ordenar todo lo que acaba de imaginar sin perder esa diversidad?"
     },
     {
       "at": 71,
-      "label": "Mente antes que materia",
-      "text": "En esta visión, la mente precede a la materia. La idea de una fuente sin límites me recuerda al Ein Sof de la cábala."
+      "label": "La mente creadora",
+      "text": "El Principio Único crea un ser capaz de imaginar y de darle forma a lo imaginado. La idea de un origen sin límites nos recuerda al Ein Sof de la cábala."
     },
     {
       "at": 86,
       "label": "Un ser viviente",
-      "text": "Imaginá ahora que todo el universo es un solo organismo. Está vivo, es inteligente y tiene conciencia de sí mismo. El libro lo llama «El Ser Uno»."
+      "text": "Imaginemos ahora que el universo entero es un organismo vivo. Cada uno de nosotros forma parte de ese ser consciente al que el libro llama «El Ser Uno»."
     },
     {
       "at": 100,
@@ -51,7 +51,7 @@
     {
       "at": 115,
       "label": "El todo en nosotros",
-      "text": "Nosotros, entre otros seres conscientes. Cada vez que alguien observa el universo, una parte de ese organismo se detiene a mirar el conjunto."
+      "text": "El libro nos propone algo sorprendente. Cada uno de nosotros sería una neurona de esa mente universal. ¿Qué puede hacer una neurona si pierde el contacto con las demás?"
     },
     {
       "at": 130,
@@ -66,17 +66,19 @@
     {
       "at": 160,
       "label": "Presente universal",
-      "text": "Estas dimensiones coexisten. Las distinguen su densidad y su velocidad de vibración. En esa escala universal, el pasado y el futuro forman parte de un mismo presente."
+      "text": "Estas dimensiones coexisten. Se distinguen por su densidad y por su vibración. Desde esa perspectiva, lo que llamamos pasado y futuro forma parte de un mismo presente.",
+      "spoken": "Éstas dimensiones coexisten. Se distinguen por su densidad y por su vibración. Desde esa perspectiva, lo que llamamos pasado y futuro forma parte de un mismo presente."
     },
     {
       "at": 174,
       "label": "Nimeos y pensamientos",
-      "text": "Dos conceptos atraviesan la obra. Los nimeos son las unidades básicas de las estructuras energéticas. Las energías-pensamientos incorporan información y experiencias."
+      "text": "El libro llama nimeos a los cristales diminutos que intervienen en la creación. Cuando surge un deseo, esos cristales reúnen elementos que le dan forma a un pensamiento.",
+      "spoken": "El libro llama nímeos a los cristales diminutos que intervienen en la creación. Cuando surge un deseo, esos cristales reúnen elementos que le dan forma a un pensamiento."
     },
     {
       "at": 189,
       "label": "Autoconocimiento creador",
-      "text": "¿Qué cambia cuando comprendemos algo que vivimos? Según el libro, esa comprensión transforma la energía de nuestros pensamientos y participa en la creación del universo."
+      "text": "Pensemos en una idea que compartimos. Alguien la pone en práctica y descubre algo que no habíamos previsto. Cuando esa idea vuelve a nosotros, ya trae una experiencia nueva."
     },
     {
       "at": 204,
@@ -106,7 +108,7 @@
     {
       "at": 281,
       "label": "El descenso y el olvido",
-      "text": "Ahí está, para mí, el conflicto más interesante del libro. ¿Cómo se vuelve a casa cuando ya ni siquiera se recuerda que existe un hogar?"
+      "text": "El olvido nos plantea una paradoja. ¿Cómo podemos encontrar el camino de regreso si ya ni siquiera recordamos que alguna vez tuvimos un hogar?"
     },
     {
       "at": 296,
@@ -116,7 +118,7 @@
     {
       "at": 311,
       "label": "Maestros que aprenden",
-      "text": "Los maestros también aprenden de la humanidad. Eso me recuerda a la sombra de Carl Jung, esa parte de nosotros que nos cuesta reconocer."
+      "text": "Los maestros también aprenden de la humanidad. Podemos leer este pasaje a la luz de la sombra de Carl Jung. ¿Qué nos cuesta reconocer en nosotros mismos?"
     },
     {
       "at": 326,
@@ -136,7 +138,7 @@
     {
       "at": 371,
       "label": "Transformación interior",
-      "text": "Así entiendo el regreso. Implica dejar atrás la ignorancia, la ambición y la manipulación. Los ayaplianos pueden guiarnos, pero el camino nos toca recorrerlo a nosotros."
+      "text": "Desde esa perspectiva, regresar implica dejar atrás la ignorancia, la ambición y la manipulación. Los ayaplianos pueden orientarnos. ¿Qué parte del camino nos corresponde hacer juntos?"
     },
     {
       "at": 386,
@@ -150,18 +152,18 @@
     },
     {
       "at": 414,
-      "label": "Una mirada personal",
-      "text": "Yo veo un hilo entre la sombra de Jung y la alquimia espiritual. Para transformar algo, primero hay que reconocerlo."
+      "label": "Dos imágenes de transformación",
+      "text": "La sombra de Jung y la alquimia espiritual nos ofrecen dos imágenes de la transformación. Para cambiar algo en nosotros, primero tenemos que reconocerlo."
     },
     {
       "at": 424,
       "label": "El nombre en la tapa",
-      "text": "Hay un nombre en la tapa del libro que todavía me intriga. Si los viajeros vienen de Alfa Centauri, ¿qué hace ahí Thoth, un dios del antiguo Egipto?"
+      "text": "Volvamos a la portada. Si los viajeros de esta historia vienen de Alfa Centauri, ¿por qué aparece en el título el nombre de Thoth, un dios del antiguo Egipto?"
     },
     {
       "at": 439,
       "label": "La curva del pico",
-      "text": "En Egipto, Thoth estaba asociado con la escritura, la sabiduría y la Luna. Mirá el pico curvo del ibis con el que se lo representaba. ¿Ves la media luna?"
+      "text": "En Egipto, Thoth estaba asociado con la escritura, la sabiduría y la Luna. Observemos el pico curvo del ibis que lo representaba. ¿Reconocemos la forma de la Luna creciente?"
     },
     {
       "at": 455,
@@ -181,7 +183,7 @@
     {
       "at": 500,
       "label": "El límite de una imagen",
-      "text": "A mí me ayuda a imaginar cómo una parte participa en un conjunto. Pero dos dibujos parecidos también pueden engañarnos. Una galaxia, por sí sola, no demuestra que el cosmos piense."
+      "text": "La semejanza nos ayuda a imaginar cómo se conecta una parte con el conjunto. También tiene un límite. Que dos redes se parezcan no demuestra que el cosmos piense."
     },
     {
       "at": 517,
@@ -202,17 +204,17 @@
     {
       "at": 562,
       "label": "Dos lugares bajo tierra",
-      "text": "Pensá en las ciudades internas de Tera que aparecen en la serie El Ser Uno. En los dos relatos, lo que la humanidad olvidó sigue a salvo bajo sus pies."
+      "text": "En la serie El Ser Uno encontramos las ciudades internas de Tera. Ambas narraciones sitúan bajo nuestros pies un conocimiento que la humanidad ha olvidado."
     },
     {
       "at": 578,
       "label": "La puerta interior",
-      "text": "¿Y si ese lugar fuera también una imagen de la memoria? A veces, para entender por qué reaccioné con tanta bronca, tengo que volver a algo que preferiría olvidar."
+      "text": "¿Y si ese lugar fuera también una imagen de la memoria? A veces, para entender por qué nos enojamos, necesitamos volver a algo que preferiríamos olvidar."
     },
     {
       "at": 594,
       "label": "Individuación",
-      "text": "Ahí vuelvo a Jung y a la individuación. En mi lectura, entrar en ese salón es animarme a reconocer una parte de mí que había dejado afuera."
+      "text": "Podemos relacionar esa imagen con la individuación en Jung. Entrar en el salón sería una manera de reconocer e integrar aspectos de nosotros mismos que habíamos dejado afuera."
     },
     {
       "at": 609,
@@ -222,8 +224,8 @@
     {
       "at": 625,
       "label": "La Ley del Uno",
-      "text": "Carla Rueckert, Don Elkins y Jim McCarty participaron en esos encuentros. Al leer La Ley del Uno, me sorprendió encontrar otra respuesta a nuestra pregunta inicial.",
-      "spoken": "Carla Rúkert, Don Élkins y Yim Macárti participaron en esos encuentros. Al leer la ley del uno, me sorprendió encontrar otra respuesta a nuestra pregunta inicial."
+      "text": "Carla Rueckert, Don Elkins y Jim McCarty participaron en esos encuentros. En La Ley del Uno encontramos otra respuesta a la pregunta que abrió este recorrido.",
+      "spoken": "Carla Rúkert, Don Élkins y Yim Macárti participaron en esos encuentros. En La Ley del Uno encontramos otra respuesta a la pregunta que abrió este recorrido."
     },
     {
       "at": 641,
@@ -238,52 +240,52 @@
     {
       "at": 674,
       "label": "Lo que cambia al elegir",
-      "text": "Ra llama a estas dos orientaciones servicio a los demás y servicio a uno mismo. Yo lo pienso así. ¿Quiero acompañarte o quiero que hagas lo que yo necesito?"
+      "text": "Ra distingue dos orientaciones. El servicio a los demás y el servicio a uno mismo. Cuando ofrecemos ayuda, ¿buscamos acompañar a alguien o dirigir sus decisiones?"
     },
     {
       "at": 691,
       "label": "Una disculpa con condiciones",
-      "text": "Volvamos a la disculpa. Imaginá que te digo que lo siento y enseguida te pregunto si ya me perdonaste. Si insistiera hasta que dijeras que sí, ¿a quién estaría ayudando?"
+      "text": "Volvamos a la disculpa. Pedimos perdón y enseguida exigimos una respuesta. Si insistimos hasta que la otra persona nos perdone, ¿a quién estamos tratando de aliviar?"
     },
     {
       "at": 708,
       "label": "Dejar lugar",
-      "text": "Podría reconocer el daño, ofrecerme a repararlo y aceptar que todavía no quieras hablar conmigo. Ahí el amor, el tercer pilar del regreso, se convierte en respeto por tu libertad."
+      "text": "Podemos reconocer el daño, ofrecer una reparación y aceptar que la otra persona necesite tiempo. Así, el amor del que habla El Ser Uno se traduce en respeto por la libertad ajena."
     },
     {
       "at": 725,
       "label": "El cuidado propio",
-      "text": "Y también puedo decir que hoy necesito descansar. Para mí, cuidarme es parte de poder cuidar a otro. El problema empieza cuando quiero decidir por los dos."
+      "text": "¿Y nuestras propias necesidades? A veces necesitamos descansar para poder cuidar a los demás. Hay una diferencia entre poner un límite y pretender decidir por todos."
     },
     {
       "at": 740,
       "label": "Tres lecturas",
-      "text": "¿Son versiones de una misma enseñanza? Veo una afinidad entre los relatos de Doreal, de Ra y de El Ser Uno. Esa afinidad no alcanza para establecer un origen común."
+      "text": "¿Son versiones de una misma enseñanza? Doreal, el material de Ra y El Ser Uno nos invitan a pensar la unidad. Esa afinidad no basta para atribuirles un mismo origen."
     },
     {
       "at": 757,
-      "label": "El camino de regreso",
-      "text": "Pienso también en los seramitas, que dan nombre al tercer libro de El Ser Uno. Ese camino de regreso me trae dos imágenes que vuelven en mis sueños."
+      "label": "Crear juntos",
+      "text": "Volvamos al comienzo de El Ser Uno. Los seres que nacen del pensamiento descubren que pueden crear juntos. Al coordinar sus esfuerzos aparece algo que ninguno podía producir por separado."
     },
     {
       "at": 772,
-      "label": "La montaña y el vuelo",
-      "text": "Una es la montaña. La otra es el vuelo. Desde arriba puedo ver de una sola vez el camino que, mientras subía, apenas distinguía entre las piedras."
+      "label": "La armonía",
+      "text": "El libro llama armonía a ese resultado. Pensemos en dos voces que cantan notas distintas. Al escucharse y ajustar el ritmo, crean una relación que podemos oír."
     },
     {
       "at": 788,
-      "label": "La otra mitad del sueño",
-      "text": "Pero hay un detalle del sueño que cambia todo para mí. Volaba para ayudar a quienes sufrían. ¿De qué me servía haber llegado tan alto si no podía volver a bajar?"
+      "label": "La malla universal",
+      "text": "La segunda parte del audiolibro propone otra imagen. Entre todos formamos una malla. Si un punto queda aislado, ¿quién puede tenderle un hilo? Quien está más cerca."
     },
     {
       "at": 805,
-      "label": "Lo que significa volver",
-      "text": "Mientras pensaba en la unidad, me imaginaba un punto de luz al que todos regresaríamos. Ahora pienso en dos personas. Una pregunta qué hace falta. La otra puede responder."
+      "label": "El espejo del regreso",
+      "text": "En la tercera parte, regresar al Principio Único se parece a mirarnos en un espejo. Los maestros nos ayudan a recordar algo que ya estaba en nosotros."
     },
     {
       "at": 821,
       "label": "La totalidad en sus partes",
-      "text": "Si el universo se conoce a través de nosotros, ¿qué podría descubrir hoy si, en vez de anticipar la respuesta, nos quedamos a escuchar?"
+      "text": "Si somos neuronas de una misma mente, ¿qué conexión podríamos recuperar hoy? Tal vez el camino de regreso empiece con una conversación que dejamos pendiente."
     }
   ],
   "entities": [
@@ -7454,7 +7456,7 @@
       "z": 6,
       "wave": 0.19,
       "glow": 0.7,
-      "text": "¿Ya me perdonaste?",
+      "text": "¿Exigimos el perdón?",
       "tracks": {
         "opacity": [
           [
@@ -7593,7 +7595,7 @@
       "z": 6,
       "wave": 0.19,
       "glow": 0.7,
-      "text": "Te escucho cuando quieras",
+      "text": "Dar tiempo para responder",
       "tracks": {
         "opacity": [
           [
@@ -7953,7 +7955,7 @@
       "z": 6,
       "wave": 0.19,
       "glow": 0.7,
-      "text": "Libro III · Los Seramitas · El camino de regreso",
+      "text": "El Ser Uno · Los seres-pensamientos",
       "tracks": {
         "opacity": [
           [
@@ -7978,15 +7980,13 @@
     {
       "id": "ensayo-92",
       "type": "pulse",
-      "shape": "mountain",
-      "x": 625,
-      "y": 372,
-      "size": 367,
+      "shape": "wave",
+      "x": 640,
+      "y": 160,
+      "size": 235,
       "chakra": "garganta",
       "z": 2,
-      "wave": 0.19,
-      "glow": 0.7,
-      "svgPath": "M0 90 L45 30 L62 50 L96 3 L140 64 L154 43 L197 90 Z M72 36 L87 30 L96 39 L108 25 L124 42 M45 30 L52 53 L62 50 M96 39 L76 64 L102 67 L72 90",
+      "wave": 0.18,
       "tracks": {
         "opacity": [
           [
@@ -8005,20 +8005,29 @@
             788.25,
             0
           ]
+        ],
+        "y": [
+          [
+            772,
+            160
+          ],
+          [
+            785,
+            244
+          ]
         ]
       }
     },
     {
       "id": "ensayo-93",
       "type": "pulse",
-      "shape": "wings",
-      "x": 291,
-      "y": 242,
-      "size": 81,
-      "chakra": "solar",
+      "shape": "wave",
+      "x": 640,
+      "y": 415,
+      "size": 235,
+      "chakra": "corazon",
       "z": 2,
-      "wave": 0.19,
-      "glow": 0.7,
+      "wave": 0.18,
       "tracks": {
         "opacity": [
           [
@@ -8038,24 +8047,14 @@
             0
           ]
         ],
-        "x": [
-          [
-            774,
-            291
-          ],
-          [
-            787,
-            877
-          ]
-        ],
         "y": [
           [
             774,
-            242
+            415
           ],
           [
-            787,
-            101
+            785,
+            306
           ]
         ]
       }
@@ -8063,15 +8062,13 @@
     {
       "id": "ensayo-94",
       "type": "pulse",
-      "shape": "mountain",
-      "x": 320,
-      "y": 380,
-      "size": 241,
+      "shape": "neurona",
+      "x": 293,
+      "y": 257,
+      "size": 154,
       "chakra": "garganta",
       "z": 2,
-      "wave": 0.19,
-      "glow": 0.7,
-      "svgPath": "M0 90 L45 30 L62 50 L96 3 L140 64 L154 43 L197 90 Z M72 36 L87 30 L96 39 L108 25 L124 42 M45 30 L52 53 L62 50 M96 39 L76 64 L102 67 L72 90",
+      "wave": 0.18,
       "tracks": {
         "opacity": [
           [
@@ -8096,15 +8093,13 @@
     {
       "id": "ensayo-95",
       "type": "pulse",
-      "shape": "hombre",
-      "x": 1030,
-      "y": 491,
-      "size": 78,
+      "shape": "neurona",
+      "x": 1000,
+      "y": 257,
+      "size": 154,
       "chakra": "corona",
       "z": 2,
-      "wave": 0.19,
-      "glow": 0.7,
-      "pose": "meditate",
+      "wave": 0.18,
       "tracks": {
         "opacity": [
           [
@@ -8129,14 +8124,13 @@
     {
       "id": "ensayo-96",
       "type": "pulse",
-      "shape": "wings",
-      "x": 490,
-      "y": 96,
-      "size": 83,
-      "chakra": "solar",
+      "shape": "wave",
+      "x": 640,
+      "y": 257,
+      "size": 210,
+      "chakra": "corazon",
       "z": 2,
-      "wave": 0.19,
-      "glow": 0.7,
+      "wave": 0.18,
       "tracks": {
         "opacity": [
           [
@@ -8156,24 +8150,18 @@
             0
           ]
         ],
-        "x": [
+        "scale": [
           [
             788,
-            490
+            0.05
           ],
           [
-            804,
-            854
-          ]
-        ],
-        "y": [
-          [
-            788,
-            96
+            793,
+            0.08
           ],
           [
-            804,
-            324
+            801,
+            1
           ]
         ]
       }
@@ -8181,14 +8169,13 @@
     {
       "id": "ensayo-97",
       "type": "pulse",
-      "shape": "diamond",
+      "shape": "vesica",
       "x": 640,
-      "y": 196,
-      "size": 35,
+      "y": 254,
+      "size": 112,
       "chakra": "solar",
       "z": 2,
-      "wave": 0.19,
-      "glow": 0.7,
+      "wave": 0.18,
       "tracks": {
         "opacity": [
           [
@@ -8206,16 +8193,6 @@
           [
             821.25,
             0
-          ]
-        ],
-        "scale": [
-          [
-            805,
-            1
-          ],
-          [
-            820,
-            0.18
           ]
         ]
       }
@@ -8317,7 +8294,7 @@
       "z": 6,
       "wave": 0.19,
       "glow": 0.7,
-      "text": "¿Qué necesitás?",
+      "text": "Reconocernos",
       "tracks": {
         "opacity": [
           [

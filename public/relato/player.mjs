@@ -23,6 +23,8 @@ const file = $('#file');
 const storySelect = $('#story');
 const scriptFile = $('#script-file');
 const speech = window.speechSynthesis;
+const narrationRate = 1.07;
+const clockRate = () => voice.checked && speech ? narrationRate : 1;
 const canRecord =
   window.MediaRecorder?.isTypeSupported('video/webm') && canvas.captureStream && window.AudioContext;
 
@@ -121,11 +123,12 @@ async function init() {
       const u = new SpeechSynthesisUtterance(prepareSpokenText(script.cues[i]));
       u.voice = chosen;
       u.lang = chosen.lang;
+      u.rate = narrationRate;
       u.onend = () => {
         if (token !== speechToken) return;
         speechBusy = false;
         // Breve pausa respiratoria para que no se corte la última sílaba antes del siguiente fragmento.
-        speechHoldUntil = performance.now() + 380;
+        speechHoldUntil = performance.now() + 300;
       };
       u.onerror = (e) => {
         if (token === speechToken) {
@@ -157,7 +160,8 @@ async function init() {
       t = (audio.currentTime / audio.duration) * script.duration;
     } else {
       const now = performance.now();
-      let nextT = (now - start) / 1000;
+      const rate = clockRate();
+      let nextT = (now - start) * rate / 1000;
       const waitingVoice =
         voice.checked &&
         speech &&
@@ -167,7 +171,7 @@ async function init() {
         const limit = Math.max(script.cues[last].at, boundary - 0.04);
         if (nextT >= limit) {
           nextT = limit;
-          start = now - nextT * 1000;
+          start = now - nextT * 1000 / rate;
         }
       }
       t = Math.min(script.duration, nextT);
@@ -196,14 +200,14 @@ async function init() {
     speech?.cancel();
     last = -1;
     if (audio) audio.currentTime = (t / script.duration) * audio.duration;
-    start = performance.now() - t * 1000;
+    start = performance.now() - t * 1000 / clockRate();
     paint();
   }
 
   async function begin() {
     if (!script) return;
     if (t >= script.duration) jump(0);
-    start = performance.now() - t * 1000;
+    start = performance.now() - t * 1000 / clockRate();
     last = -1;
     running = true;
     play.textContent = 'Ⅱ Pausar';

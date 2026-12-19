@@ -163,12 +163,16 @@ test('libro 1: El Ser Uno valida completo y reconstruye cualquier instante al re
 });
 
 test('ensayo: ilustraciones visibles, cierre desplazado y solicitud compacta', () => {
-  for (const [time,shape] of [[435,'ibis'],[450,'moon'],[480,'tablet'],[557,'hall'],[572,'city'],[782,'mountain'],[798,'wings'],[830,'galaxia']]) {
+  for (const [time,shape] of [[435,'ibis'],[450,'moon'],[480,'tablet'],[557,'hall'],[572,'city'],[782,'wave'],[798,'neurona'],[830,'galaxia']]) {
     const item = frame(libro1,time).entities.find(e => e.shape === shape && e.opacity > .8);
     assert.ok(item, shape);
     if (item.svgPath) assert.ok(parseSvgPath(item.svgPath).length);
   }
   const cues = libro1.cues.map(c => ({...c,spoken:prepareSpokenText(c)}));
+  assert.match(cues[5].spoken,/Éin Sóf/);
+  assert.match(cues[11].spoken,/^Éstas dimensiones coexisten/);
+  assert.match(cues[11].text,/^Estas dimensiones/);
+  assert.doesNotMatch(JSON.stringify(cues),/sueño|montaña|Elías|\b(yo|mí|mi|me)\b/i);
   assert.ok(Buffer.byteLength(JSON.stringify({...libro1,cues})) < 100000);
 });
 

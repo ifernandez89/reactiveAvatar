@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19 · Revisión de locución y cierre del piloto
+
+- Narración colectiva con un nuevo cierre sobre la armonía, la malla y el reconocimiento, a partir de las tres primeras partes del audiolibro.
+- Voz del navegador a 1,07× con avance visual coordinado. Se conservan la identidad de la voz y la velocidad de los archivos de audio.
+- Ajustes de pronunciación separados de la ortografía de los subtítulos.
+
 ## 2026-12-19 · El Ser Uno en diálogo con otras lecturas
 
 - El ensayo empieza en 7:04 y amplía el piloto a 55 fragmentos y 13:55. Incluye hermetismo, Doreal, Ra, individuación y una reflexión sobre el servicio a los demás.
