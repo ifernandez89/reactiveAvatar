@@ -185,6 +185,23 @@ const SHAPE_ALIASES = {
   icosahedron: ['icosahedron', 'icosaedro'],
   merkaba: ['merkaba', 'merkabah', 'estrellatetraedrica', 'startetrahedron'],
   sphere: ['sphere', 'esfera', 'globo', 'void', 'vacio'],
+  // Formas narrativas cósmicas y simbólicas para relatos guionados
+  ship: ['ship', 'nave', 'crucero', 'flota', 'ayapliano', 'vessel'],
+  planet: ['planet', 'planeta', 'mundo', 'tera', 'tierra', 'world'],
+  ringedPlanet: ['ringedplanet', 'planetaanillado', 'mundoanillado', 'saturno'],
+  galaxy: ['galaxy', 'galaxia', 'nebulosa', 'cosmos', 'alfacentauri'],
+  magnet: ['magnet', 'magnetismo', 'campo', 'campomagnetico', 'toroide', 'torus'],
+  gravity: ['gravity', 'gravedad', 'pozo', 'vortice', 'vortex', 'descenso'],
+  neuron: ['neuron', 'neurona', 'sinapsis', 'mente', 'circuito', 'red', 'pensamiento'],
+  nimeo: ['nimeo', 'atomo', 'atom', 'particula', 'celula', 'orbita'],
+  wave: ['wave', 'onda', 'vibracion', 'frecuencia', 'ritmo'],
+  dna: ['dna', 'adn', 'helice', 'helix', 'evolucion'],
+  book: ['book', 'libro', 'arcano', 'pergamino', 'thoth', 'conocimiento'],
+  eye: ['eye', 'ojo', 'conciencia', 'vision', 'despertar'],
+  wings: ['wings', 'alas', 'elevacion', 'espiritu', 'serenergetico'],
+  pillar: ['pillar', 'pilar', 'columna', 'templo'],
+  horizon: ['horizon', 'horizonte', 'suelo', 'superficie', 'terreno'],
+  barrier: ['barrier', 'barrera', 'aislamiento', 'cuarentena', 'escudo', 'domo'],
   man: ['man', 'hombre', 'male', 'masculino', 'varon', 'humano', 'human', 'humanoid', 'humanoide', 'persona', 'person'],
   woman: ['woman', 'mujer', 'female', 'femenino', 'dama'],
 };
@@ -241,7 +258,20 @@ function resample(pts, closed, step = 0.045) {
 const loop = (pts, step) => ({ pts: resample(pts, true, step), closed: true });
 const path = (pts, step) => ({ pts: resample(pts, false, step), closed: false });
 
-function shape2D(id) {
+function ellipsePts(cx, cy, rx, ry, rot = 0, n = 72) {
+  const c = Math.cos(rot);
+  const s = Math.sin(rot);
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU;
+    const x = Math.cos(a) * rx;
+    const y = Math.sin(a) * ry;
+    pts.push([cx + x * c - y * s, cy + x * s + y * c]);
+  }
+  return pts;
+}
+
+function shape2D(id, time = 0) {
   switch (id) {
     case 'triangle':
       return [loop(regular(3))];
@@ -339,6 +369,237 @@ function shape2D(id) {
         pts.push([Math.cos(t) / den, (Math.sin(t) * Math.cos(t)) / den]);
       }
       return [{ pts, closed: true }];
+    }
+    case 'ship': {
+      // Nave cósmica ayapliana simétrica con núcleo energético central.
+      const hull = [
+        [0, -1], [0.22, -0.42], [0.96, 0.28], [0.84, 0.44],
+        [0.34, 0.22], [0.24, 0.62], [0, 0.42],
+        [-0.24, 0.62], [-0.34, 0.22], [-0.84, 0.44], [-0.96, 0.28], [-0.22, -0.42],
+      ];
+      return [
+        loop(hull, 0.05),
+        { pts: circlePts(0, -0.08, 0.2, 40), closed: true },
+      ];
+    }
+    case 'planet': {
+      // Planeta luminoso con arcos continentales/ecuatoriales y órbita suave.
+      const r = 0.78;
+      const eq = [];
+      const arc1 = [];
+      const arc2 = [];
+      for (let i = 0; i <= 36; i++) {
+        const u = i / 36;
+        const a = lerp(-0.92, 0.92, u);
+        eq.push([a * r, Math.sin(a * 1.9 + time * 0.4) * 0.14]);
+        arc1.push([lerp(-0.62, 0.56, u) * r, -0.34 * r + Math.sin(u * Math.PI) * 0.14]);
+        arc2.push([lerp(-0.5, 0.66, u) * r, 0.36 * r - Math.sin(u * Math.PI) * 0.12]);
+      }
+      return [
+        { pts: circlePts(0, 0, r, 96), closed: true },
+        { pts: eq, closed: false },
+        { pts: arc1, closed: false },
+        { pts: arc2, closed: false },
+      ];
+    }
+    case 'ringedPlanet':
+      return [
+        { pts: circlePts(0, 0, 0.54, 72), closed: true },
+        { pts: ellipsePts(0, 0, 1.04, 0.27, -0.34, 84), closed: true },
+      ];
+    case 'galaxy': {
+      const polys = [{ pts: circlePts(0, 0, 0.15, 36), closed: true }];
+      const spin = time * 0.35;
+      for (let arm = 0; arm < 4; arm++) {
+        const pts = [];
+        const base = (arm / 4) * TAU + spin;
+        for (let i = 0; i <= 48; i++) {
+          const u = i / 48;
+          const r = 0.16 + 0.84 * u;
+          const a = base + u * 2.55;
+          pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+        }
+        polys.push({ pts, closed: false });
+      }
+      return polys;
+    }
+    case 'magnet': {
+      // Campo toroidal magnético (bucles bipolares a ambos lados + eje polar).
+      const polys = [path([[0, -0.92], [0, 0.92]], 0.06)];
+      const pulse = 0.04 * Math.sin(time * 2.4);
+      for (const side of [-1, 1]) {
+        for (const w of [0.56, 0.98]) {
+          const pts = [];
+          for (let i = 0; i <= 44; i++) {
+            const a = (i / 44) * TAU;
+            const x = side * ((w + pulse) * (0.5 - 0.5 * Math.cos(a)));
+            const y = Math.sin(a) * (0.72 + w * 0.24);
+            pts.push([x, y]);
+          }
+          polys.push({ pts, closed: true });
+        }
+      }
+      return polys;
+    }
+    case 'gravity': {
+      // Pozo gravitacional descendente: anillos concéntricos que caen y se estrechan.
+      const polys = [];
+      for (let k = 0; k < 5; k++) {
+        const phase = (k / 5 + (time * 0.32) % 1) % 1;
+        const y = lerp(-0.82, 0.82, phase);
+        const rx = lerp(0.98, 0.22, phase * phase * 0.85 + phase * 0.15);
+        const ry = rx * 0.28;
+        polys.push({ pts: ellipsePts(0, y, rx, ry, 0, 56), closed: true });
+      }
+      // Líneas laterales del embudo
+      for (const s of [-1, 1]) {
+        const pts = [];
+        for (let i = 0; i <= 24; i++) {
+          const u = i / 24;
+          pts.push([s * lerp(0.98, 0.22, u * u * 0.85 + u * 0.15), lerp(-0.82, 0.82, u)]);
+        }
+        polys.push({ pts, closed: false });
+      }
+      return polys;
+    }
+    case 'neuron': {
+      const polys = [{ pts: circlePts(0, 0, 0.22, 40), closed: true }];
+      for (let i = 0; i < 6; i++) {
+        const a = -Math.PI / 2 + (i / 6) * TAU + 0.15 * Math.sin(time * 0.8 + i);
+        const mx = Math.cos(a) * 0.62;
+        const my = Math.sin(a) * 0.62;
+        const ex = Math.cos(a) * 0.96;
+        const ey = Math.sin(a) * 0.96;
+        polys.push(path([[Math.cos(a) * 0.22, Math.sin(a) * 0.22], [mx, my], [ex, ey]], 0.06));
+        const b1 = a + 0.36;
+        const b2 = a - 0.36;
+        polys.push(path([[mx, my], [mx + Math.cos(b1) * 0.34, my + Math.sin(b1) * 0.34]], 0.06));
+        polys.push(path([[mx, my], [mx + Math.cos(b2) * 0.34, my + Math.sin(b2) * 0.34]], 0.06));
+      }
+      return polys;
+    }
+    case 'nimeo': {
+      const spin = time * 0.55;
+      return [
+        { pts: circlePts(0, 0, 0.18, 36), closed: true },
+        { pts: ellipsePts(0, 0, 1.0, 0.34, spin, 64), closed: true },
+        { pts: ellipsePts(0, 0, 1.0, 0.34, spin + Math.PI / 3, 64), closed: true },
+        { pts: ellipsePts(0, 0, 1.0, 0.34, spin + (2 * Math.PI) / 3, 64), closed: true },
+      ];
+    }
+    case 'wave': {
+      const polys = [];
+      for (let k = 0; k < 2; k++) {
+        const pts = [];
+        for (let i = 0; i <= 72; i++) {
+          const u = i / 72;
+          const x = lerp(-1, 1, u);
+          const env = Math.sin(Math.PI * u);
+          const y = env * (0.48 - k * 0.14) * Math.sin(u * TAU * 2.2 - time * (2.6 + k * 0.9) + k * 1.4);
+          pts.push([x, y]);
+        }
+        polys.push({ pts, closed: false });
+      }
+      return polys;
+    }
+    case 'dna': {
+      const s1 = [];
+      const s2 = [];
+      const polys = [];
+      const ph = time * 1.4;
+      for (let i = 0; i <= 60; i++) {
+        const u = i / 60;
+        const y = lerp(-0.95, 0.95, u);
+        const ang = u * TAU * 1.7 + ph;
+        s1.push([Math.sin(ang) * 0.44, y]);
+        s2.push([-Math.sin(ang) * 0.44, y]);
+      }
+      polys.push({ pts: s1, closed: false }, { pts: s2, closed: false });
+      for (let r = 1; r <= 6; r++) {
+        const idx = Math.round((r / 7) * 60);
+        polys.push(path([s1[idx], s2[idx]], 0.08));
+      }
+      return polys;
+    }
+    case 'book': {
+      // Libro abierto con rayos ascendentes de conocimiento.
+      const leftPage = [[-0.95, 0.45], [-0.95, -0.32], [-0.52, -0.46], [0, -0.22], [0, 0.56], [-0.52, 0.34], [-0.95, 0.45]];
+      const rightPage = [[0.95, 0.45], [0.95, -0.32], [0.52, -0.46], [0, -0.22], [0, 0.56], [0.52, 0.34], [0.95, 0.45]];
+      return [
+        path(leftPage, 0.05),
+        path(rightPage, 0.05),
+        path([[0, -0.4], [0, -0.95]], 0.06),
+        path([[-0.22, -0.44], [-0.46, -0.88]], 0.06),
+        path([[0.22, -0.44], [0.46, -0.88]], 0.06),
+      ];
+    }
+    case 'eye': {
+      const outer = [];
+      for (let i = 0; i <= 48; i++) {
+        const u = i / 48;
+        const x = lerp(-1, 1, u);
+        outer.push([x, -0.56 * Math.sin(Math.PI * u)]);
+      }
+      for (let i = 1; i < 48; i++) {
+        const u = 1 - i / 48;
+        const x = lerp(-1, 1, u);
+        outer.push([x, 0.56 * Math.sin(Math.PI * u)]);
+      }
+      return [
+        { pts: outer, closed: true },
+        { pts: circlePts(0, 0, 0.34, 48), closed: true },
+        { pts: circlePts(0, 0, 0.13, 28), closed: true },
+      ];
+    }
+    case 'wings': {
+      const polys = [];
+      const flap = 0.05 * Math.sin(time * 2.2);
+      for (const s of [-1, 1]) {
+        const upper = [
+          [s * 0.06, 0.12], [s * 0.32, -0.35 + flap], [s * 0.72, -0.78 + flap], [s * 1.0, -0.62 + flap],
+          [s * 0.78, -0.18], [s * 0.56, 0.16], [s * 0.24, 0.42], [s * 0.06, 0.26],
+        ];
+        polys.push(loop(upper, 0.05));
+        polys.push(path([[s * 0.16, 0.04], [s * 0.74, -0.38 + flap]], 0.06));
+        polys.push(path([[s * 0.16, 0.18], [s * 0.56, -0.05 + flap * 0.5]], 0.06));
+      }
+      return polys;
+    }
+    case 'pillar': {
+      return [
+        loop([[-0.42, -0.95], [0.42, -0.95], [0.34, -0.78], [-0.34, -0.78]], 0.05),
+        loop([[-0.44, 0.78], [0.44, 0.78], [0.48, 0.95], [-0.48, 0.95]], 0.05),
+        path([[-0.24, -0.78], [-0.24, 0.78]], 0.06),
+        path([[0, -0.78], [0, 0.78]], 0.06),
+        path([[0.24, -0.78], [0.24, 0.78]], 0.06),
+      ];
+    }
+    case 'horizon': {
+      const arc1 = [];
+      const arc2 = [];
+      for (let i = 0; i <= 80; i++) {
+        const u = i / 80;
+        const x = lerp(-1, 1, u);
+        const curve = 0.22 * (x * x - 1);
+        arc1.push([x, curve]);
+        arc2.push([x * 0.92, curve + 0.1]);
+      }
+      return [{ pts: arc1, closed: false }, { pts: arc2, closed: false }];
+    }
+    case 'barrier': {
+      const polys = [];
+      const spin = time * 0.22;
+      for (let k = 0; k < 6; k++) {
+        const pts = [];
+        const a0 = (k / 6) * TAU + spin;
+        const a1 = a0 + (TAU / 6) * 0.74;
+        for (let i = 0; i <= 16; i++) {
+          const a = lerp(a0, a1, i / 16);
+          pts.push([Math.cos(a), Math.sin(a)]);
+        }
+        polys.push({ pts, closed: false });
+      }
+      return polys;
     }
     case 'circle':
     default:
@@ -632,6 +893,9 @@ export function humanoidGeometry(kind, pose = {}) {
   const mode = normalizePose(pose.pose);
   const time = pose.time ?? 0;
   const breath = pose.breath ?? 0;
+  const facing = pose.facing === -1 ? -1 : 1;
+  const moving = pose.moving !== false;
+  const phase = pose.phase ?? 0;
 
   let armR = pose.armR ?? pose.arms;
   let armL = pose.armL ?? pose.arms;
@@ -644,43 +908,43 @@ export function humanoidGeometry(kind, pose = {}) {
   let chakraShift = 0;
 
   if (mode === 'walk') {
-    const cyc = Math.sin(time * 5.2);
-    armR = armR ?? clamp(0.24 + cyc * 0.17, 0.08, 0.9);
-    armL = armL ?? clamp(0.24 - cyc * 0.17, 0.08, 0.9);
-    legR = legR ?? clamp(0.32 - cyc * 0.18, 0.08, 0.85);
-    legL = legL ?? clamp(0.32 + cyc * 0.18, 0.08, 0.85);
-    legScaleR = 1 - Math.max(0, cyc) * 0.07;
-    legScaleL = 1 - Math.max(0, -cyc) * 0.07;
-    shiftY = -Math.abs(cyc) * 0.035;
-    tilt = 0.04;
+    const cyc = moving ? Math.sin(time * 5.8 + phase) : 0;
+    armR = armR ?? clamp(0.26 + cyc * 0.22, 0.08, 0.9);
+    armL = armL ?? clamp(0.26 - cyc * 0.22, 0.08, 0.9);
+    legR = legR ?? clamp(0.36 - cyc * 0.26, 0.08, 0.88);
+    legL = legL ?? clamp(0.36 + cyc * 0.26, 0.08, 0.88);
+    legScaleR = 1 - Math.max(0, cyc) * 0.14;
+    legScaleL = 1 - Math.max(0, -cyc) * 0.14;
+    shiftY = -Math.abs(cyc) * 0.055;
+    tilt = moving ? facing * 0.06 : 0;
   } else if (mode === 'run') {
-    const cyc = Math.sin(time * 8.6);
-    armR = armR ?? clamp(0.42 + cyc * 0.30, 0.12, 0.95);
-    armL = armL ?? clamp(0.42 - cyc * 0.30, 0.12, 0.95);
-    legR = legR ?? clamp(0.52 - cyc * 0.32, 0.12, 0.95);
-    legL = legL ?? clamp(0.52 + cyc * 0.32, 0.12, 0.95);
-    legScaleR = 1 - Math.max(0, cyc) * 0.16;
-    legScaleL = 1 - Math.max(0, -cyc) * 0.16;
-    shiftY = -0.04 - Math.abs(cyc) * 0.11;
-    tilt = 0.15;
+    const cyc = moving ? Math.sin(time * 8.8 + phase) : 0;
+    armR = armR ?? clamp(0.44 + cyc * 0.32, 0.12, 0.95);
+    armL = armL ?? clamp(0.44 - cyc * 0.32, 0.12, 0.95);
+    legR = legR ?? clamp(0.54 - cyc * 0.34, 0.12, 0.95);
+    legL = legL ?? clamp(0.54 + cyc * 0.34, 0.12, 0.95);
+    legScaleR = 1 - Math.max(0, cyc) * 0.22;
+    legScaleL = 1 - Math.max(0, -cyc) * 0.22;
+    shiftY = moving ? -0.05 - Math.abs(cyc) * 0.12 : 0;
+    tilt = moving ? facing * 0.16 : 0;
   } else if (mode === 'jump') {
-    const hop = Math.abs(Math.sin(time * 3.4));
+    const hop = Math.abs(Math.sin(time * 3.4 + phase));
     armR = armR ?? clamp(0.72 + hop * 0.22, 0.2, 1);
     armL = armL ?? clamp(0.72 + hop * 0.22, 0.2, 1);
     legR = legR ?? clamp(0.36 + hop * 0.28, 0.15, 0.85);
     legL = legL ?? clamp(0.36 + hop * 0.28, 0.15, 0.85);
-    legScaleR = 0.96 - hop * 0.12;
-    legScaleL = 0.96 - hop * 0.12;
+    legScaleR = 0.96 - hop * 0.14;
+    legScaleL = 0.96 - hop * 0.14;
     shiftY = -0.14 - hop * 0.24;
   } else if (mode === 'fly') {
-    const hover = Math.sin(time * 2.1);
-    armR = armR ?? clamp(0.58 + 0.09 * Math.sin(time * 2.8), 0.25, 0.92);
-    armL = armL ?? clamp(0.58 + 0.09 * Math.sin(time * 2.8), 0.25, 0.92);
+    const hover = Math.sin(time * 2.1 + phase);
+    armR = armR ?? clamp(0.58 + 0.09 * Math.sin(time * 2.8 + phase), 0.25, 0.92);
+    armL = armL ?? clamp(0.58 + 0.09 * Math.sin(time * 2.8 + phase), 0.25, 0.92);
     legR = legR ?? 0.12;
     legL = legL ?? 0.14;
     legScaleL = 0.94;
     shiftY = -0.16 - 0.08 * hover;
-    tilt = 0.20 + 0.05 * Math.sin(time * 1.4);
+    tilt = facing * (0.20 + 0.05 * Math.sin(time * 1.4 + phase));
   } else if (mode === 'lie') {
     armR = armR ?? 0.06;
     armL = armL ?? 0.06;
@@ -859,14 +1123,14 @@ export function parseSvgPath(d) {
 }
 
 /** Geometría de una forma en espacio unitario (radio 1, o medio alto 1 para humanoides). */
-export function buildShape(name, { time = 0, spin = 1, arms, armL, armR, legs, breath, pose, svgPath } = {}) {
+export function buildShape(name, { time = 0, spin = 1, arms, armL, armR, legs, breath, pose, svgPath, facing, moving, phase } = {}) {
   if (svgPath) {
     const polys = parseSvgPath(svgPath);
     if (polys.length) return { id: 'svg', human: false, seated: false, polys, dots: [], center: [0, 0] };
   }
   const id = normalizeShape(name);
   if (id === 'man' || id === 'woman') {
-    const h = humanoidGeometry(id, { arms, armL, armR, legs, breath, pose, time });
+    const h = humanoidGeometry(id, { arms, armL, armR, legs, breath, pose, time, facing, moving, phase });
     return {
       id,
       human: true,
@@ -880,7 +1144,7 @@ export function buildShape(name, { time = 0, spin = 1, arms, armL, armR, legs, b
     };
   }
   if (SOLIDS.includes(id)) return { id, human: false, seated: false, solid: true, center: [0, 0], ...shape3D(id, time, spin) };
-  return { id, human: false, seated: false, polys: shape2D(id), dots: [], center: [0, 0] };
+  return { id, human: false, seated: false, polys: shape2D(id, time), dots: [], center: [0, 0] };
 }
 
 /** Remuestrea un contorno cerrado a N puntos equiespaciados, alineado arriba y en sentido horario. */
@@ -1044,6 +1308,7 @@ export function drawPulse(c, ent, time, levels) {
   const breath = 0.012 * Math.sin(time * 1.75);
   const lift = 0.05 * (lv.bass || 0);
 
+  const hasMoveTrack = Boolean(ent.tracks?.x || ent.tracks?.y);
   const shapeOpts = {
     time,
     spin: ent.spin ?? 1,
@@ -1054,6 +1319,9 @@ export function drawPulse(c, ent, time, levels) {
     pose: ent.pose,
     breath,
     svgPath: ent.svgPath,
+    facing: ent.facing,
+    moving: hasMoveTrack ? (ent.speed ?? 0) > 1.2 : true,
+    phase: (ent.order ?? 0) * 1.1,
   };
   let geo = buildShape(id, shapeOpts);
   const morph = ent.morph ?? 0;
@@ -1068,7 +1336,10 @@ export function drawPulse(c, ent, time, levels) {
   if (chakra === null && ent.chakra === undefined && ent.element === undefined) chakra = defaultChakraForShape(id);
   const cols = pulsePalette(chakra);
   const dense = geo.polys.length > 6;
-  const wave = ent.wave ?? (isHuman ? 0.38 : geo.solid ? 0.32 : dense ? 0.22 : id === 'circle' && !ent.svgPath ? 1 : 0.6);
+  const detailed = geo.polys.length > 1;
+  const wave =
+    ent.wave ??
+    (isHuman ? 0.34 : geo.solid ? 0.3 : dense ? 0.2 : detailed ? 0.26 : id === 'circle' && !ent.svgPath ? 1 : 0.56);
   const phase = (ent.order ?? 0) * 1.3;
 
   const lines = geo.polys.map((p) => ({ pts: displace(p, size, time, wave, lv, phase), closed: p.closed }));

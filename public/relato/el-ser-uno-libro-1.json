@@ -2,8 +2,8 @@
   "version": 2,
   "series": "LIBRO I · EL SER UNO",
   "title": "El Ser Uno — Los Arcanos de Thoth",
-  "note": "Episodio 01 · Síntesis temática de «Libro I — El Ser Uno: Los Arcanos de Thoth» (Franca Rosa Canonico de Schramm, elserunobooks.com) con comentarios filosóficos. Animado declarativamente con Pulso Austral, geometrías y chakras.",
-  "duration": 360,
+  "note": "Episodio 01 · Síntesis temática de «Libro I — El Ser Uno: Los Arcanos de Thoth» (Franca Rosa Canonico de Schramm, elserunobooks.com) con comentarios filosóficos. Metodología y motor de animación propietarios © 2026 Ignacio Gabriel Fernández.",
+  "duration": 424,
   "backdrop": { "style": "cosmos" },
   "cues": [
     {
@@ -12,662 +12,861 @@
       "text": "Libro I — El Ser Uno: Los Arcanos de Thoth, de Franca Rosa Canonico de Schramm, transmitido en diálogo con los Ayaplianos de la octava y novena jerarquía de Alfa Centauri."
     },
     {
-      "at": 12,
+      "at": 14,
       "label": "La arquitectura universal",
       "text": "Este primer volumen establece los fundamentos de toda la obra: explica la arquitectura del universo, la conciencia universal, el nacimiento de la humanidad y su retorno a la fuente."
     },
     {
-      "at": 24,
+      "at": 28,
       "label": "El Principio Único",
       "text": "Antes del universo existía una fuente primordial: el Principio Único. Al adquirir conciencia de sí mismo, surgió en él la necesidad de expresarse, comunicarse, expandirse y crear."
     },
     {
-      "at": 36,
+      "at": 42,
       "label": "Siete manifestaciones",
       "text": "Comenzaron entonces a manifestarse el pensamiento, la vibración, el ritmo, el movimiento, la forma, el color y la energía, hasta necesitar un orden dentro de su propia creación."
     },
     {
-      "at": 48,
+      "at": 57,
       "label": "Mente antes que materia",
       "text": "Aquí nace una idea fundamental: la mente precede a la materia. Lo material manifiesta una realidad mental primordial, en paralelo con el Ein Sof infinito e ilimitado de la cábala."
     },
     {
-      "at": 60,
+      "at": 72,
       "label": "Un ser viviente",
       "text": "El universo no es un espacio vacío lleno de objetos independientes, sino un organismo gigantesco, vivo, inteligente y consciente: El Ser Uno."
     },
     {
-      "at": 72,
+      "at": 86,
       "label": "Microcosmos y macrocosmos",
       "text": "Los planetas cumplen funciones semejantes a las células; los sistemas cósmicos a órganos; las estructuras universales a circuitos neuronales, y los seres conscientes a su actividad mental."
     },
     {
-      "at": 84,
+      "at": 101,
       "label": "El todo en nosotros",
       "text": "El universo se conoce, experimenta y comprende a sí mismo a través de quienes lo integran. El ser humano no está separado de su creador: es una expresión individualizada de su existencia."
     },
     {
-      "at": 96,
+      "at": 116,
       "label": "Las nueve dimensiones",
       "text": "El libro describe nueve dimensiones en correspondencia con el cuerpo humano: de la novena sublime en el cerebro, octava glandular, séptima metabólica y sexta nerviosa hasta la quinta respiratoria."
     },
     {
-      "at": 108,
+      "at": 131,
       "label": "Desde la raíz hasta Tera",
       "text": "Hacia abajo completan la estructura la cuarta dimensión circulatoria, la tercera primaria digestiva donde habita Tera, la segunda inferior ósea y la primera de creatividad reproductora."
     },
     {
-      "at": 122,
+      "at": 146,
       "label": "Presente universal",
       "text": "Estas dimensiones no están unas encima de otras, sino que coexisten por densidad y velocidad vibratoria. Pasado y futuro son un presente universal; el tiempo lineal depende de nuestra dimensión."
     },
     {
-      "at": 134,
+      "at": 160,
       "label": "Nimeos y pensamientos",
       "text": "Dos claves recorren los seis libros: los nimeos, unidades elementales que forman las estructuras energéticas, y las energías-pensamientos, que incorporan información y experiencias."
     },
     {
-      "at": 146,
+      "at": 175,
       "label": "Autoconocimiento creador",
       "text": "Los pensamientos no son acontecimientos pasajeros: su contenido entra al proceso creativo universal. Al conocernos, transformamos y enriquecemos esas energías en nuevas expresiones de conciencia."
     },
     {
-      "at": 158,
+      "at": 190,
       "label": "Los Ayaplianos",
       "text": "Aquí comienza nuestra historia humana. Los Ayaplianos son la especie humanoide original que se expandió por numerosas regiones del universo."
     },
     {
-      "at": 170,
+      "at": 205,
       "label": "Cuatro pueblos: TERA",
       "text": "La Federación Cósmica seleccionó cuatro pueblos ayaplianos para colonizar nuestro planeta: Tenezianos, Ebiarianos, Retrionyanos y Ambiarianos. De sus iniciales nace el nombre TERA."
     },
     {
-      "at": 182,
+      "at": 220,
       "label": "La misión original",
       "text": "Su propósito era establecerse en el planeta, adaptarse a sus condiciones, investigar su naturaleza y continuar la expansión de la especie. Sin embargo, ocurrió algo inesperado."
     },
     {
-      "at": 194,
+      "at": 236,
       "label": "La Gran Distorsión",
       "text": "La gravedad, el magnetismo y la energía de Tera alteraron progresivamente a los colonizadores. Tras generaciones perdieron sus capacidades originales y la memoria de su procedencia."
     },
     {
-      "at": 206,
+      "at": 252,
       "label": "Siete mundos aislados",
       "text": "Tera no fue el único planeta afectado. Siete mundos fueron aislados mientras se buscaba revertir la distorsión: Alfa Nova, Abiares, Kryon, Antares, Aberon, Cyrius y Tera."
     },
     {
-      "at": 218,
+      "at": 267,
       "label": "El descenso y el olvido",
       "text": "Ese olvido es el gran conflicto de la saga: una humanidad desconectada de su origen, en eco simbólico con la caída del Edén, el olvido gnóstico y el descenso hacia la materia."
     },
     {
-      "at": 230,
+      "at": 282,
       "label": "Luzbel y la sombra",
       "text": "Al final del volumen surge Luzbel, ligado a una alteración cuya raíz estaba en la propia creación. Las dimensiones superiores descubren que también deben reconocer sus propias imperfecciones."
     },
     {
-      "at": 243,
+      "at": 297,
       "label": "Maestros que aprenden",
       "text": "Los maestros no solo enseñan a la humanidad: también aprenden de ella. Como la sombra de Carl Gustav Jung, aquello que una conciencia no reconoce termina manifestándose."
     },
     {
-      "at": 256,
+      "at": 312,
       "label": "El ser energético",
       "text": "El ser energético madura mediante los pensamientos y la comprensión consciente de lo vivido. El propósito de existir en la materia no es acumular vivencias, sino transformarlas en sabiduría."
     },
     {
-      "at": 269,
+      "at": 327,
       "label": "Evolución y elevación",
       "text": "Evolución es desarrollo material, tecnología e información; elevación es desarrollo interior, conciencia y transformación del ser. Ambos procesos deben avanzar conjuntamente."
     },
     {
-      "at": 282,
+      "at": 342,
       "label": "Tres pilares del regreso",
       "text": "El camino de regreso se apoya en tres pilares: Conocimiento para descubrir información, Entendimiento para interiorizarla con la experiencia y Amor para vivirla con los demás."
     },
     {
-      "at": 295,
+      "at": 357,
       "label": "Transformación interior",
       "text": "Regresar no es solo viajar por el cosmos, sino abandonar ignorancia, ambición y manipulación. Los Ayaplianos pueden acompañar el camino, pero nunca recorrerlo en nuestro lugar."
     },
     {
-      "at": 308,
+      "at": 372,
       "label": "Recordar quiénes somos",
       "text": "La humanidad no necesita volverse algo ajeno a su naturaleza, sino recordar aquello de lo que forma parte desde el principio: creador y creación pertenecen a una misma totalidad."
     },
     {
-      "at": 320,
+      "at": 386,
       "label": "El arco del Libro I",
       "text": "Del Principio Único y El Ser Uno, pasando por las dimensiones, TERA y la Gran Distorsión, hasta la recuperación y la reintegración consciente en la unidad universal."
     },
     {
-      "at": 332,
+      "at": 400,
       "label": "Paralelismos simbólicos",
       "text": "Esta cosmovisión dialoga con símbolos universales: el Ein Sof, la emanación, la sombra junguiana, la alquimia espiritual, la individuación, el Tikún y la unidad hermética."
     },
     {
-      "at": 346,
+      "at": 410,
       "label": "La totalidad en sus partes",
       "text": "La creación no es solo una expresión del creador, sino el medio por el cual experimenta y comprende su existencia. La totalidad aprende a conocerse a través de sus partes."
     }
   ],
   "entities": [
     {
-      "id": "intro-flor", "type": "pulse", "shape": "flor de la vida", "chakra": "austral",
-      "x": 640, "y": 275, "size": 190, "z": 0, "wave": 0.2, "glow": 0.65,
-      "tracks": { "opacity": [[0, 0.78], [10, 0.85], [22, 0.75], [25, 0]], "rotation": [[0, 0], [24, 30]] }
+      "id": "intro-galaxia", "type": "pulse", "shape": "galaxia", "chakra": "austral",
+      "x": 640, "y": 245, "size": 175, "z": 0, "glow": 0.72,
+      "tracks": { "opacity": [[0, 0.8], [13, 0.85], [26, 0.75], [28.5, 0]] }
     },
     {
-      "id": "intro-esfera", "type": "pulse", "shape": "esfera", "chakra": "corona",
-      "x": 640, "y": 275, "size": 95, "z": 2,
-      "tracks": { "opacity": [[0, 0.9], [11, 1], [13.5, 0]] }
+      "id": "intro-libro", "type": "pulse", "shape": "libro", "chakra": "garganta",
+      "x": 640, "y": 315, "size": 105, "z": 3,
+      "tracks": { "opacity": [[0, 0.92], [12.5, 1], [15, 0]], "scale": [[0, 0.85], [5, 1.05]] }
     },
     {
-      "id": "intro-metatron", "type": "pulse", "shape": "metatron", "chakra": "garganta",
-      "x": 640, "y": 275, "size": 115, "z": 2, "wave": 0.18,
-      "tracks": { "opacity": [[11.5, 0], [14, 0.95], [22, 0.95], [25, 0]], "rotation": [[12, 0], [24, 24]] }
+      "id": "intro-dialog-h", "type": "pulse", "shape": "hombre", "pose": "fly", "chakra": "garganta", "chakras": "all",
+      "x": 270, "y": 420, "size": 88, "z": 3,
+      "tracks": { "opacity": [[1.5, 0], [4, 0.9], [12.5, 0.9], [15, 0]] }
     },
     {
-      "id": "intro-t1", "type": "label", "text": "EL SER UNO · LIBRO I", "x": 640, "y": 82, "z": 6,
+      "id": "intro-dialog-m", "type": "pulse", "shape": "mujer", "pose": "fly", "chakra": "corona", "chakras": "all",
+      "x": 1010, "y": 420, "size": 86, "z": 3,
+      "tracks": { "opacity": [[1.5, 0], [4, 0.9], [12.5, 0.9], [15, 0]] }
+    },
+    {
+      "id": "intro-arq", "type": "pulse", "shape": "metatron", "chakra": "austral",
+      "x": 640, "y": 275, "size": 145, "z": 2, "wave": 0.16,
+      "tracks": { "opacity": [[13.5, 0], [16, 0.95], [26, 0.95], [28.5, 0]], "rotation": [[14, 0], [28, 30]] }
+    },
+    {
+      "id": "intro-t1", "type": "label", "text": "EL SER UNO · LIBRO I — LOS ARCANOS DE THOTH", "x": 640, "y": 72, "z": 6,
       "color": "rgba(10, 16, 36, 0.85)", "accent": "#85e9d9",
-      "tracks": { "opacity": [[0, 0.95], [22, 0.95], [24.5, 0]] }
+      "tracks": { "opacity": [[0, 0.95], [26, 0.95], [28.5, 0]] }
     },
     {
-      "id": "intro-t2", "type": "label", "text": "Los Arcanos de Thoth · Alfa Centauri", "x": 640, "y": 498, "z": 6,
+      "id": "intro-t2", "type": "label", "text": "Franca Rosa Canonico de Schramm · Alfa Centauri", "x": 640, "y": 512, "z": 6,
       "color": "rgba(10, 16, 36, 0.82)", "accent": "#a78bfa",
-      "tracks": { "opacity": [[0, 0.9], [22, 0.9], [24.5, 0]] }
+      "tracks": { "opacity": [[0, 0.9], [26, 0.9], [28.5, 0]] }
     },
 
     {
-      "id": "p1-origen", "type": "pulse", "shape": "circulo", "morphTo": "cuadrado", "chakra": "austral",
-      "x": 640, "y": 280, "size": 135, "z": 2,
+      "id": "p1-ojo", "type": "pulse", "shape": "ojo", "chakra": "corona",
+      "x": 640, "y": 280, "size": 140, "z": 3,
       "tracks": {
-        "opacity": [[23.5, 0], [25.5, 1], [35, 1], [37.5, 0], [47.5, 0], [49.5, 1], [58.5, 1], [60.5, 0]],
-        "scale": [[24, 0.35], [31, 1.1], [48, 0.9], [58, 0.9]],
-        "morph": [[24, 0], [48, 0], [56, 1]]
+        "opacity": [[27.5, 0], [30, 1], [40, 1], [42.5, 0]],
+        "scale": [[28, 0.28], [35, 1.08], [41, 1.15]]
       }
     },
     {
-      "id": "p1-lbl", "type": "label", "text": "EL PRINCIPIO ÚNICO", "x": 640, "y": 90, "z": 6,
-      "tracks": { "opacity": [[24.5, 0], [26.5, 1], [34.5, 1], [36.5, 0]] }
+      "id": "p1-anillo", "type": "pulse", "shape": "circulo", "chakra": "austral",
+      "x": 640, "y": 280, "size": 195, "z": 1, "glow": 0.65,
+      "tracks": {
+        "opacity": [[29, 0], [32, 0.78], [40, 0.78], [42.5, 0]],
+        "scale": [[29, 0.25], [39, 1.2]]
+      }
     },
     {
-      "id": "p1-m1", "type": "pulse", "shape": "circulo", "chakra": "corona", "text": "Pensamiento",
-      "x": 160, "y": 270, "size": 46, "z": 2,
-      "tracks": { "opacity": [[35.5, 0], [37, 1], [46.5, 1], [48.5, 0]] }
+      "id": "p1-lbl", "type": "label", "text": "EL PRINCIPIO ÚNICO", "x": 640, "y": 82, "z": 6,
+      "tracks": { "opacity": [[28.5, 0], [30.5, 1], [40, 1], [42.5, 0]] }
     },
     {
-      "id": "p1-m2", "type": "pulse", "shape": "espiral", "chakra": "tercer ojo", "text": "Vibración",
-      "x": 320, "y": 270, "size": 46, "z": 2,
-      "tracks": { "opacity": [[36.5, 0], [38, 1], [46.5, 1], [48.5, 0]] }
+      "id": "p1-m1", "type": "pulse", "shape": "neurona", "chakra": "corona", "text": "Pensamiento",
+      "size": 48, "z": 2,
+      "tracks": {
+        "x": [[42, 640], [45, 155]], "y": [[42, 280], [45, 270]],
+        "opacity": [[41.5, 0], [43.5, 1], [55, 1], [57.5, 0]]
+      }
     },
     {
-      "id": "p1-m3", "type": "pulse", "shape": "triangulo", "chakra": "garganta", "text": "Ritmo",
-      "x": 480, "y": 270, "size": 46, "z": 2,
-      "tracks": { "opacity": [[37.5, 0], [39, 1], [46.5, 1], [48.5, 0]] }
+      "id": "p1-m2", "type": "pulse", "shape": "onda", "chakra": "tercer ojo", "text": "Vibración",
+      "size": 52, "z": 2,
+      "tracks": {
+        "x": [[42.6, 640], [45.6, 316]], "y": [[42.6, 280], [45.6, 270]],
+        "opacity": [[42.2, 0], [44.2, 1], [55, 1], [57.5, 0]]
+      }
+    },
+    {
+      "id": "p1-m3", "type": "pulse", "shape": "espiral", "chakra": "garganta", "text": "Ritmo",
+      "size": 46, "z": 2,
+      "tracks": {
+        "x": [[43.2, 640], [46.2, 478]], "y": [[43.2, 280], [46.2, 270]],
+        "opacity": [[42.8, 0], [44.8, 1], [55, 1], [57.5, 0]]
+      }
     },
     {
       "id": "p1-m4", "type": "pulse", "shape": "infinito", "chakra": "corazon", "text": "Movimiento",
-      "x": 640, "y": 270, "size": 52, "z": 2,
-      "tracks": { "opacity": [[38.5, 0], [40, 1], [46.5, 1], [48.5, 0]] }
+      "x": 640, "y": 270, "size": 54, "z": 2,
+      "tracks": { "opacity": [[43.4, 0], [45.4, 1], [55, 1], [57.5, 0]], "scale": [[43.4, 0.3], [46.5, 1]] }
     },
     {
-      "id": "p1-m5", "type": "pulse", "shape": "cuadrado", "chakra": "plexo", "text": "Forma",
-      "x": 800, "y": 270, "size": 46, "z": 2,
-      "tracks": { "opacity": [[39.5, 0], [41, 1], [46.5, 1], [48.5, 0]] }
-    },
-    {
-      "id": "p1-m6", "type": "pulse", "shape": "hexagono", "chakra": "sacro", "text": "Color",
-      "x": 960, "y": 270, "size": 46, "z": 2,
-      "tracks": { "opacity": [[40.5, 0], [42, 1], [46.5, 1], [48.5, 0]] }
-    },
-    {
-      "id": "p1-m7", "type": "pulse", "shape": "estrella", "chakra": "raiz", "text": "Energía",
-      "x": 1120, "y": 270, "size": 48, "z": 2,
-      "tracks": { "opacity": [[41.5, 0], [43, 1], [46.5, 1], [48.5, 0]] }
-    },
-    {
-      "id": "p1-mente", "type": "pulse", "shape": "dodecaedro", "text": "Mente · Ein Sof",
-      "x": 310, "y": 280, "size": 85, "z": 2,
-      "tracks": { "opacity": [[47.5, 0], [49.5, 1], [58.5, 1], [60.5, 0]] }
-    },
-    {
-      "id": "p1-materia", "type": "pulse", "shape": "cubo", "text": "Materia",
-      "x": 970, "y": 280, "size": 85, "z": 2,
-      "tracks": { "opacity": [[48.5, 0], [50.5, 1], [58.5, 1], [60.5, 0]] }
-    },
-    {
-      "id": "p1-arr1", "type": "arrow", "x": 425, "y": 280, "toX": 510, "toY": 280, "color": "#85e9d9", "z": 4,
-      "tracks": { "opacity": [[49, 0], [51, 0.9], [58.5, 0.9], [60.5, 0]] }
-    },
-    {
-      "id": "p1-arr2", "type": "arrow", "x": 770, "y": 280, "toX": 855, "toY": 280, "color": "#ff8a5b", "z": 4,
-      "tracks": { "opacity": [[49.5, 0], [51.5, 0.9], [58.5, 0.9], [60.5, 0]] }
-    },
-
-    {
-      "id": "p2-flor", "type": "pulse", "shape": "flor de la vida", "chakra": "austral",
-      "x": 640, "y": 285, "size": 210, "z": 0, "wave": 0.18, "glow": 0.55,
-      "tracks": { "opacity": [[59.5, 0], [62, 0.72], [93.5, 0.72], [96.5, 0]] }
-    },
-    {
-      "id": "p2-ser", "type": "pulse", "shape": "hombre", "pose": "open", "chakra": "austral", "chakras": "all",
-      "x": 640, "y": 530, "size": 152, "z": 4,
+      "id": "p1-m5", "type": "pulse", "shape": "cubo", "chakra": "plexo", "text": "Forma",
+      "size": 48, "z": 2,
       "tracks": {
-        "opacity": [[59.5, 0], [62, 1], [71, 1], [73.5, 0]]
+        "x": [[44, 640], [47, 802]], "y": [[44, 280], [47, 270]],
+        "opacity": [[44, 0], [46, 1], [55, 1], [57.5, 0]]
       }
     },
     {
-      "id": "p2-celula", "type": "pulse", "shape": "esfera", "chakra": "sacro", "text": "Planetas = Células",
-      "x": 230, "y": 270, "size": 74, "z": 3,
-      "tracks": { "opacity": [[71.5, 0], [73.5, 1], [82.5, 1], [85, 0]] }
+      "id": "p1-m6", "type": "pulse", "shape": "flor de la vida", "chakra": "sacro", "text": "Color",
+      "size": 48, "z": 2,
+      "tracks": {
+        "x": [[44.6, 640], [47.6, 964]], "y": [[44.6, 280], [47.6, 270]],
+        "opacity": [[44.6, 0], [46.6, 1], [55, 1], [57.5, 0]]
+      }
     },
     {
-      "id": "p2-organo", "type": "pulse", "shape": "semilla de la vida", "chakra": "corazon", "text": "Sistemas = Órganos",
-      "x": 640, "y": 270, "size": 86, "z": 3,
-      "tracks": { "opacity": [[72.5, 0], [74.5, 1], [82.5, 1], [85, 0]] }
+      "id": "p1-m7", "type": "pulse", "shape": "nimeo", "chakra": "raiz", "text": "Energía",
+      "size": 48, "z": 2,
+      "tracks": {
+        "x": [[45.2, 640], [48.2, 1125]], "y": [[45.2, 280], [48.2, 270]],
+        "opacity": [[45.2, 0], [47.2, 1], [55, 1], [57.5, 0]]
+      }
     },
     {
-      "id": "p2-neurona", "type": "pulse", "shape": "metatron", "chakra": "tercer ojo", "text": "Redes = Neuronas",
-      "x": 1050, "y": 270, "size": 78, "z": 3,
-      "tracks": { "opacity": [[73.5, 0], [75.5, 1], [82.5, 1], [85, 0]] }
+      "id": "p1-mente", "type": "pulse", "shape": "neurona", "chakra": "corona", "text": "Mente · Ein Sof",
+      "x": 295, "y": 280, "size": 92, "z": 3,
+      "tracks": { "opacity": [[56.5, 0], [58.5, 1], [70, 1], [72.5, 0]] }
     },
     {
-      "id": "p2-h", "type": "pulse", "shape": "hombre", "pose": "open", "chakra": "corazon", "chakras": "all",
-      "x": 465, "y": 530, "size": 115, "z": 4,
-      "tracks": { "opacity": [[83.5, 0], [85.5, 1], [94, 1], [96.5, 0]] }
+      "id": "p1-flujo", "type": "pulse", "shape": "nimeo", "chakra": "austral",
+      "size": 44, "z": 4,
+      "tracks": {
+        "x": [[57, 370], [64, 640], [70, 880]], "y": [[57, 280], [64, 240], [70, 280]],
+        "opacity": [[57, 0], [59, 1], [69, 1], [71.5, 0]]
+      }
     },
     {
-      "id": "p2-m", "type": "pulse", "shape": "mujer", "pose": "open", "chakra": "corazon", "chakras": "all",
-      "x": 815, "y": 530, "size": 112, "z": 4,
-      "tracks": { "opacity": [[83.5, 0], [85.5, 1], [94, 1], [96.5, 0]] }
+      "id": "p1-morph", "type": "pulse", "shape": "circulo", "morphTo": "cuadrado", "chakra": "tierra", "text": "Manifestación Material",
+      "x": 965, "y": 280, "size": 88, "z": 3,
+      "tracks": {
+        "opacity": [[57.5, 0], [60, 1], [70, 1], [72.5, 0]],
+        "morph": [[58, 0], [67, 1]]
+      }
+    },
+
+    {
+      "id": "p2-gal", "type": "pulse", "shape": "galaxia", "chakra": "austral",
+      "x": 640, "y": 295, "size": 200, "z": 0, "glow": 0.65,
+      "tracks": { "opacity": [[71.5, 0], [74, 0.78], [113.5, 0.78], [116.5, 0]] }
+    },
+    {
+      "id": "p2-ser", "type": "pulse", "shape": "hombre", "pose": "open", "chakra": "austral", "chakras": "all",
+      "x": 640, "y": 530, "size": 156, "z": 4,
+      "tracks": { "opacity": [[71.5, 0], [74, 1], [84, 1], [86.5, 0]] }
+    },
+    {
+      "id": "p2-celula", "type": "pulse", "shape": "planeta", "chakra": "sacro", "text": "Planetas = Células",
+      "x": 230, "y": 270, "size": 76, "z": 3,
+      "tracks": { "opacity": [[85.5, 0], [87.5, 1], [99, 1], [101.5, 0]] }
+    },
+    {
+      "id": "p2-organo", "type": "pulse", "shape": "nimeo", "chakra": "corazon", "text": "Sistemas = Órganos",
+      "x": 640, "y": 270, "size": 82, "z": 3,
+      "tracks": { "opacity": [[86.5, 0], [88.5, 1], [99, 1], [101.5, 0]] }
+    },
+    {
+      "id": "p2-neurona", "type": "pulse", "shape": "neurona", "chakra": "tercer ojo", "text": "Redes = Neuronas",
+      "x": 1050, "y": 270, "size": 82, "z": 3,
+      "tracks": { "opacity": [[87.5, 0], [89.5, 1], [99, 1], [101.5, 0]] }
+    },
+    {
+      "id": "p2-h", "type": "pulse", "shape": "hombre", "pose": "walk", "chakra": "corazon", "chakras": "all",
+      "size": 116, "z": 4,
+      "tracks": {
+        "x": [[100.5, 340], [108, 490], [116, 490]], "y": [[100.5, 530], [116, 530]],
+        "opacity": [[100.5, 0], [102.5, 1], [114, 1], [116.5, 0]]
+      }
+    },
+    {
+      "id": "p2-m", "type": "pulse", "shape": "mujer", "pose": "walk", "chakra": "corazon", "chakras": "all",
+      "size": 112, "z": 4,
+      "tracks": {
+        "x": [[100.5, 940], [108, 790], [116, 790]], "y": [[100.5, 530], [116, 530]],
+        "opacity": [[100.5, 0], [102.5, 1], [114, 1], [116.5, 0]]
+      }
     },
     {
       "id": "p2-cor", "type": "pulse", "shape": "corazon", "chakra": "corazon",
-      "x": 640, "y": 280, "size": 52, "z": 5,
-      "tracks": { "opacity": [[84.5, 0], [86.5, 1], [94, 1], [96.5, 0]] }
+      "x": 640, "y": 300, "size": 58, "z": 5,
+      "tracks": { "opacity": [[105, 0], [108, 1], [114, 1], [116.5, 0]], "scale": [[105, 0.3], [109, 1.05]] }
     },
 
     {
       "id": "p3-cuerpo", "type": "pulse", "shape": "mujer", "pose": "stand", "chakras": "all",
-      "x": 640, "y": 535, "size": 146, "z": 4,
+      "x": 640, "y": 535, "size": 148, "z": 4,
       "tracks": {
-        "opacity": [[95.5, 0], [98, 1], [120, 1], [122.5, 0]],
-        "chakra": [[96, 7], [107, 4], [116, 1], [120, 1]],
-        "arms": [[96, 0.3], [108, 0.45], [120, 0.2]]
+        "opacity": [[115.5, 0], [118, 1], [143.5, 1], [146.5, 0]],
+        "chakra": [[116, 7], [130, 4], [142, 1]],
+        "arms": [[116, 0.28], [130, 0.48], [143, 0.22]]
       }
     },
     {
-      "id": "p3-d9", "type": "label", "text": "9 · Sublime · Cerebro", "x": 270, "y": 110, "z": 5, "accent": "#c34bff",
-      "tracks": { "opacity": [[96.5, 0], [98, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-scan", "type": "pulse", "shape": "onda", "chakra": "austral",
+      "x": 640, "size": 110, "z": 3, "glow": 0.7,
+      "tracks": {
+        "y": [[116, 235], [143, 445]],
+        "opacity": [[116, 0], [118, 0.85], [143, 0.85], [146, 0]]
+      }
     },
     {
-      "id": "p3-d8", "type": "label", "text": "8 · Divina · Glandular", "x": 270, "y": 175, "z": 5, "accent": "#7c68ff",
-      "tracks": { "opacity": [[98, 0], [99.5, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-d9", "type": "label", "text": "9 · Sublime · Cerebro", "x": 265, "y": 105, "z": 5, "accent": "#c34bff",
+      "tracks": { "opacity": [[116.5, 0], [118.5, 1], [143.5, 1], [146.5, 0]] }
     },
     {
-      "id": "p3-d7", "type": "label", "text": "7 · Etérea · Metabólico", "x": 270, "y": 240, "z": 5, "accent": "#22b8ff",
-      "tracks": { "opacity": [[99.5, 0], [101, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-d8", "type": "label", "text": "8 · Divina · Glandular", "x": 265, "y": 172, "z": 5, "accent": "#7c68ff",
+      "tracks": { "opacity": [[119, 0], [121, 1], [143.5, 1], [146.5, 0]] }
     },
     {
-      "id": "p3-d6", "type": "label", "text": "6 · Perfecta · Nervioso", "x": 270, "y": 305, "z": 5, "accent": "#2bea6a",
-      "tracks": { "opacity": [[101, 0], [102.5, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-d7", "type": "label", "text": "7 · Etérea · Metabólico", "x": 265, "y": 239, "z": 5, "accent": "#22b8ff",
+      "tracks": { "opacity": [[121.5, 0], [123.5, 1], [143.5, 1], [146.5, 0]] }
     },
     {
-      "id": "p3-d5", "type": "label", "text": "5 · Regular · Respiratorio", "x": 270, "y": 370, "z": 5, "accent": "#85e9d9",
-      "tracks": { "opacity": [[102.5, 0], [104, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-d6", "type": "label", "text": "6 · Perfecta · Nervioso", "x": 265, "y": 306, "z": 5, "accent": "#2bea6a",
+      "tracks": { "opacity": [[124, 0], [126, 1], [143.5, 1], [146.5, 0]] }
     },
     {
-      "id": "p3-d4", "type": "label", "text": "4 · Secundaria · Circulatorio", "x": 1005, "y": 175, "z": 5, "accent": "#ffd52a",
-      "tracks": { "opacity": [[108, 0], [109.5, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-d5", "type": "label", "text": "5 · Regular · Respiratorio", "x": 265, "y": 373, "z": 5, "accent": "#85e9d9",
+      "tracks": { "opacity": [[126.5, 0], [128.5, 1], [143.5, 1], [146.5, 0]] }
     },
     {
-      "id": "p3-d3", "type": "label", "text": "3 · Primaria · Digestivo · TERA", "x": 1005, "y": 255, "z": 5, "accent": "#ff8a1c",
-      "tracks": { "opacity": [[110, 0], [111.5, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-d4", "type": "label", "text": "4 · Secundaria · Circulatorio", "x": 1005, "y": 172, "z": 5, "accent": "#ffd52a",
+      "tracks": { "opacity": [[131, 0], [133, 1], [143.5, 1], [146.5, 0]] }
     },
     {
-      "id": "p3-d2", "type": "label", "text": "2 · Inferior · Óseo", "x": 1005, "y": 335, "z": 5, "accent": "#ff5247",
-      "tracks": { "opacity": [[112, 0], [113.5, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-d3", "type": "label", "text": "3 · Primaria · Digestivo · TERA", "x": 1005, "y": 252, "z": 5, "accent": "#ff8a1c",
+      "tracks": { "opacity": [[133.5, 0], [135.5, 1], [143.5, 1], [146.5, 0]] }
     },
     {
-      "id": "p3-d1", "type": "label", "text": "1 · Creatividad · Reproductor", "x": 1005, "y": 415, "z": 5, "accent": "#ff2b3a",
-      "tracks": { "opacity": [[114, 0], [115.5, 1], [120, 1], [122.5, 0]] }
+      "id": "p3-d2", "type": "label", "text": "2 · Inferior · Óseo", "x": 1005, "y": 332, "z": 5, "accent": "#ff5247",
+      "tracks": { "opacity": [[136, 0], [138, 1], [143.5, 1], [146.5, 0]] }
+    },
+    {
+      "id": "p3-d1", "type": "label", "text": "1 · Creatividad · Reproductor", "x": 1005, "y": 412, "z": 5, "accent": "#ff2b3a",
+      "tracks": { "opacity": [[138.5, 0], [140.5, 1], [143.5, 1], [146.5, 0]] }
     },
     {
       "id": "p3-inf", "type": "pulse", "shape": "infinito", "chakra": "tercer ojo", "text": "Presente Universal",
-      "x": 640, "y": 280, "size": 155, "z": 3,
-      "tracks": { "opacity": [[121.5, 0], [123.5, 1], [132.5, 1], [134.5, 0]] }
+      "x": 640, "y": 270, "size": 155, "z": 3,
+      "tracks": { "opacity": [[145.5, 0], [147.5, 1], [158, 1], [160.5, 0]] }
     },
     {
-      "id": "p3-ves", "type": "pulse", "shape": "vesica", "chakra": "corona",
-      "x": 640, "y": 280, "size": 200, "z": 1, "wave": 0.3, "glow": 0.65,
-      "tracks": { "opacity": [[122, 0], [124, 0.75], [132.5, 0.75], [134.5, 0]] }
+      "id": "p3-onda", "type": "pulse", "shape": "onda", "chakra": "garganta",
+      "x": 640, "y": 270, "size": 240, "z": 1, "glow": 0.65,
+      "tracks": { "opacity": [[146, 0], [148.5, 0.85], [158, 0.85], [160.5, 0]] }
     },
 
     {
       "id": "p4-loto", "type": "pulse", "shape": "hombre", "pose": "meditate", "chakras": "all",
-      "x": 640, "y": 510, "size": 145, "z": 4,
+      "x": 640, "y": 515, "size": 144, "z": 4,
       "tracks": {
-        "opacity": [[133.5, 0], [136, 1], [156, 1], [158.5, 0]],
-        "chakra": [[134, 6], [146, 6], [154, 4]]
+        "opacity": [[159.5, 0], [162, 1], [187.5, 1], [190.5, 0]],
+        "chakra": [[160, 6], [174, 6], [185, 4]]
       }
     },
     {
-      "id": "p4-n1", "type": "pulse", "shape": "octaedro", "text": "Nimeos",
-      "x": 285, "y": 240, "size": 72, "z": 3,
-      "tracks": { "opacity": [[134.5, 0], [136.5, 1], [156, 1], [158.5, 0]] }
+      "id": "p4-n1", "type": "pulse", "shape": "nimeo", "chakra": "garganta", "text": "Nimeos",
+      "size": 68, "z": 3,
+      "tracks": {
+        "x": [[160, 560], [169, 275], [188, 275]], "y": [[160, 290], [169, 235], [188, 235]],
+        "opacity": [[160, 0], [162.5, 1], [187.5, 1], [190.5, 0]]
+      }
     },
     {
-      "id": "p4-n2", "type": "pulse", "shape": "icosaedro", "text": "Energías-Pensamientos",
-      "x": 995, "y": 240, "size": 72, "z": 3,
-      "tracks": { "opacity": [[136, 0], [138, 1], [156, 1], [158.5, 0]] }
+      "id": "p4-n2", "type": "pulse", "shape": "neurona", "chakra": "corona", "text": "Energías-Pensamientos",
+      "size": 74, "z": 3,
+      "tracks": {
+        "x": [[161, 720], [170, 1005], [188, 1005]], "y": [[161, 290], [170, 235], [188, 235]],
+        "opacity": [[161, 0], [163.5, 1], [187.5, 1], [190.5, 0]]
+      }
     },
     {
-      "id": "p4-semilla", "type": "pulse", "shape": "semilla de la vida", "chakra": "corazon",
-      "x": 640, "y": 290, "size": 185, "z": 1, "wave": 0.2, "glow": 0.55,
-      "tracks": { "opacity": [[145.5, 0], [148, 0.75], [156, 0.75], [158.5, 0]] }
+      "id": "p4-pulso-up", "type": "pulse", "shape": "nimeo", "chakra": "corazon",
+      "size": 36, "z": 5,
+      "tracks": {
+        "x": [[175, 640], [184, 640]], "y": [[175, 290], [184, 130]],
+        "opacity": [[175, 0], [177, 1], [186, 0.9], [189, 0]]
+      }
+    },
+    {
+      "id": "p4-flor", "type": "pulse", "shape": "flor de la vida", "chakra": "corazon",
+      "x": 640, "y": 245, "size": 190, "z": 1, "wave": 0.18, "glow": 0.52,
+      "tracks": { "opacity": [[175.5, 0], [179, 0.78], [187.5, 0.78], [190.5, 0]] }
     },
 
     {
-      "id": "p5-fly1", "type": "pulse", "shape": "hombre", "pose": "fly", "chakra": "garganta", "chakras": "all",
-      "size": 108, "z": 4,
+      "id": "p5-gal", "type": "pulse", "shape": "galaxia", "chakra": "austral",
+      "x": 220, "y": 195, "size": 120, "z": 1, "glow": 0.7,
+      "tracks": { "opacity": [[189.5, 0], [192, 0.85], [202.5, 0.85], [205.5, 0]] }
+    },
+    {
+      "id": "p5-nave1", "type": "pulse", "shape": "nave", "chakra": "garganta", "rotation": 72,
+      "size": 52, "z": 3,
       "tracks": {
-        "x": [[157.5, 220], [170, 560]],
-        "y": [[157.5, 440], [170, 390]],
-        "opacity": [[157.5, 0], [160, 1], [168.5, 1], [170.5, 0]]
+        "x": [[190, 250], [204, 1020]], "y": [[190, 210], [204, 155]],
+        "opacity": [[190, 0], [192.5, 1], [203, 1], [205.5, 0]]
+      }
+    },
+    {
+      "id": "p5-fly1", "type": "pulse", "shape": "hombre", "pose": "fly", "chakra": "garganta", "chakras": "all",
+      "size": 106, "z": 4,
+      "tracks": {
+        "x": [[190, 280], [204, 640]], "y": [[190, 445], [204, 385]],
+        "opacity": [[190, 0], [192.5, 1], [203, 1], [205.5, 0]]
       }
     },
     {
       "id": "p5-fly2", "type": "pulse", "shape": "mujer", "pose": "fly", "chakra": "austral", "chakras": "all",
-      "size": 104, "z": 4,
+      "size": 102, "z": 4,
       "tracks": {
-        "x": [[157.5, 430], [170, 820]],
-        "y": [[157.5, 410], [170, 360]],
-        "opacity": [[158, 0], [160.5, 1], [168.5, 1], [170.5, 0]]
+        "x": [[190.5, 450], [204, 860]], "y": [[190.5, 415], [204, 355]],
+        "opacity": [[190.5, 0], [193, 1], [203, 1], [205.5, 0]]
       }
     },
     {
-      "id": "p5-ayap", "type": "label", "text": "LOS AYAPLIANOS · EXPANSIÓN CÓSMICA", "x": 640, "y": 90, "z": 6,
-      "tracks": { "opacity": [[158.5, 0], [160.5, 1], [168.5, 1], [170.5, 0]] }
+      "id": "p5-ayap", "type": "label", "text": "LOS AYAPLIANOS · EXPANSIÓN POR EL UNIVERSO", "x": 640, "y": 76, "z": 6,
+      "tracks": { "opacity": [[190.5, 0], [193, 1], [203, 1], [205.5, 0]] }
+    },
+
+    {
+      "id": "p5-tera", "type": "pulse", "shape": "planeta", "chakra": "corazon", "text": "T · E · R · A",
+      "x": 640, "y": 275, "size": 98, "z": 3,
+      "tracks": { "opacity": [[204.5, 0], [206.5, 1], [218, 1], [220.5, 0]] }
     },
     {
-      "id": "p5-tera", "type": "pulse", "shape": "esfera", "chakra": "corazon", "text": "T · E · R · A",
-      "x": 640, "y": 270, "size": 90, "z": 3,
-      "tracks": { "opacity": [[169.5, 0], [171.5, 1], [180.5, 1], [182.5, 0]] }
-    },
-    {
-      "id": "p5-t", "type": "pulse", "shape": "tetraedro", "text": "T · Tenezianos",
-      "x": 270, "y": 155, "size": 52, "z": 2,
-      "tracks": { "opacity": [[170.5, 0], [172, 1], [180.5, 1], [182.5, 0]] }
-    },
-    {
-      "id": "p5-e", "type": "pulse", "shape": "icosaedro", "text": "E · Ebiarianos",
-      "x": 1010, "y": 155, "size": 52, "z": 2,
-      "tracks": { "opacity": [[171.5, 0], [173, 1], [180.5, 1], [182.5, 0]] }
-    },
-    {
-      "id": "p5-r", "type": "pulse", "shape": "octaedro", "text": "R · Retrionyanos",
-      "x": 270, "y": 395, "size": 52, "z": 2,
-      "tracks": { "opacity": [[172.5, 0], [174, 1], [180.5, 1], [182.5, 0]] }
-    },
-    {
-      "id": "p5-a", "type": "pulse", "shape": "dodecaedro", "text": "A · Ambiarianos",
-      "x": 1010, "y": 395, "size": 52, "z": 2,
-      "tracks": { "opacity": [[173.5, 0], [175, 1], [180.5, 1], [182.5, 0]] }
-    },
-    {
-      "id": "p5-walk", "type": "pulse", "shape": "hombre", "pose": "walk", "chakra": "corazon", "chakras": "all",
-      "size": 118, "z": 4,
+      "id": "p5-t", "type": "pulse", "shape": "nave", "chakra": "garganta", "rotation": 122, "text": "T · Tenezianos",
+      "size": 52, "z": 4,
       "tracks": {
-        "x": [[181.5, 340], [194, 590]],
-        "y": [[181.5, 515], [194, 515]],
-        "opacity": [[181.5, 0], [183.5, 1], [192.5, 1], [194.5, 0]]
+        "x": [[205, 140], [216, 320]], "y": [[205, 110], [216, 175]],
+        "opacity": [[205, 0], [207, 1], [218, 1], [220.5, 0]]
       }
     },
     {
-      "id": "p5-run", "type": "pulse", "shape": "mujer", "pose": "run", "chakra": "garganta", "chakras": "all",
-      "size": 114, "z": 4,
+      "id": "p5-e", "type": "pulse", "shape": "nave", "chakra": "austral", "rotation": -122, "text": "E · Ebiarianos",
+      "size": 52, "z": 4,
       "tracks": {
-        "x": [[181.5, 620], [194, 960]],
-        "y": [[181.5, 515], [194, 515]],
-        "opacity": [[182, 0], [184, 1], [192.5, 1], [194.5, 0]]
+        "x": [[206, 1140], [216.5, 960]], "y": [[206, 110], [216.5, 175]],
+        "opacity": [[206, 0], [208, 1], [218, 1], [220.5, 0]]
+      }
+    },
+    {
+      "id": "p5-r", "type": "pulse", "shape": "nave", "chakra": "plexo", "rotation": 58, "text": "R · Retrionyanos",
+      "size": 52, "z": 4,
+      "tracks": {
+        "x": [[207, 140], [217, 320]], "y": [[207, 455], [217, 390]],
+        "opacity": [[207, 0], [209, 1], [218, 1], [220.5, 0]]
+      }
+    },
+    {
+      "id": "p5-a", "type": "pulse", "shape": "nave", "chakra": "corona", "rotation": -58, "text": "A · Ambiarianos",
+      "size": 52, "z": 4,
+      "tracks": {
+        "x": [[208, 1140], [217.5, 960]], "y": [[208, 455], [217.5, 390]],
+        "opacity": [[208, 0], [210, 1], [218, 1], [220.5, 0]]
       }
     },
 
     {
-      "id": "p6-kneel", "type": "pulse", "shape": "hombre", "pose": "kneel", "chakra": "raiz", "wave": 0.65,
-      "x": 450, "y": 510, "size": 124, "z": 4,
-      "tracks": { "opacity": [[193.5, 0], [196, 1], [204.5, 1], [206.5, 0]] }
+      "id": "p5-horiz", "type": "pulse", "shape": "horizonte", "chakra": "corazon",
+      "x": 640, "y": 555, "size": 560, "z": 1, "wave": 0.14, "glow": 0.6,
+      "tracks": {
+        "opacity": [[219.5, 0], [222, 0.85], [250, 0.85], [252.5, 0]],
+        "chakra": [[220, 4], [235, 4], [244, 1]]
+      }
     },
     {
-      "id": "p6-lie", "type": "pulse", "shape": "mujer", "pose": "lie", "chakra": "raiz", "wave": 0.58,
-      "x": 835, "y": 495, "size": 122, "z": 4,
-      "tracks": { "opacity": [[194, 0], [196.5, 1], [204.5, 1], [206.5, 0]] }
+      "id": "p5-descubrir", "type": "pulse", "shape": "nimeo", "chakra": "corazon", "text": "Naturaleza de Tera",
+      "x": 640, "y": 355, "size": 48, "z": 3,
+      "tracks": {
+        "opacity": [[221, 0], [223, 0.95], [234, 0.95], [236.5, 0]],
+        "scale": [[221, 0.5], [230, 1.15]]
+      }
     },
     {
-      "id": "p6-lbl", "type": "label", "text": "LA GRAN DISTORSIÓN", "x": 640, "y": 95, "z": 6, "accent": "#ff4d5a",
-      "tracks": { "opacity": [[194.5, 0], [196.5, 1], [204.5, 1], [206.5, 0]] }
+      "id": "p5-walk-h", "type": "pulse", "shape": "hombre", "pose": "walk", "chakra": "garganta", "chakras": "all",
+      "size": 116, "z": 4,
+      "tracks": {
+        "x": [[220, 240], [231, 515], [236, 515]], "y": [[220, 505], [231, 470], [236, 470]],
+        "opacity": [[220, 0], [222, 1], [234.5, 1], [236.5, 0]]
+      }
     },
     {
-      "id": "p6-w1", "type": "pulse", "shape": "circulo", "chakra": "sacro", "text": "Alfa Nova",
-      "x": 160, "y": 290, "size": 44, "z": 2,
-      "tracks": { "opacity": [[205.5, 0], [207, 1], [216.5, 1], [218.5, 0]] }
+      "id": "p5-walk-m", "type": "pulse", "shape": "mujer", "pose": "walk", "chakra": "austral", "chakras": "all",
+      "size": 112, "z": 4,
+      "tracks": {
+        "x": [[220, 1040], [231, 765], [236, 765]], "y": [[220, 505], [231, 470], [236, 470]],
+        "opacity": [[220, 0], [222, 1], [234.5, 1], [236.5, 0]]
+      }
+    },
+
+    {
+      "id": "p6-grav", "type": "pulse", "shape": "gravedad", "chakra": "raiz",
+      "x": 640, "y": 295, "size": 215, "z": 1, "glow": 0.72,
+      "tracks": { "opacity": [[235.5, 0], [238, 0.85], [250, 0.85], [252.5, 0]] }
     },
     {
-      "id": "p6-w2", "type": "pulse", "shape": "circulo", "chakra": "sacro", "text": "Abiares",
-      "x": 320, "y": 240, "size": 44, "z": 2,
-      "tracks": { "opacity": [[206.3, 0], [207.8, 1], [216.5, 1], [218.5, 0]] }
+      "id": "p6-mag", "type": "pulse", "shape": "magnetismo", "chakra": "sacro",
+      "x": 640, "y": 320, "size": 245, "z": 2, "glow": 0.65,
+      "tracks": { "opacity": [[236.5, 0], [239.5, 0.85], [250, 0.85], [252.5, 0]] }
     },
     {
-      "id": "p6-w3", "type": "pulse", "shape": "circulo", "chakra": "sacro", "text": "Kryon",
-      "x": 480, "y": 205, "size": 44, "z": 2,
-      "tracks": { "opacity": [[207.1, 0], [208.6, 1], [216.5, 1], [218.5, 0]] }
+      "id": "p6-col-h", "type": "pulse", "shape": "hombre", "pose": "kneel", "chakras": "all",
+      "x": 455, "size": 118, "z": 4,
+      "tracks": {
+        "y": [[236, 445], [247, 505]],
+        "chakra": [[236, 5], [242, 2], [248, 1]],
+        "wave": [[236, 0.35], [246, 0.92]],
+        "arms": [[236, 0.55], [247, 0.12]],
+        "opacity": [[235.5, 0], [237.5, 1], [250, 1], [252.5, 0]]
+      }
     },
     {
-      "id": "p6-w4", "type": "pulse", "shape": "circulo", "chakra": "sacro", "text": "Antares",
-      "x": 640, "y": 190, "size": 44, "z": 2,
-      "tracks": { "opacity": [[207.9, 0], [209.4, 1], [216.5, 1], [218.5, 0]] }
+      "id": "p6-col-m", "type": "pulse", "shape": "mujer", "pose": "stand", "chakras": "all",
+      "x": 825, "size": 114, "z": 4,
+      "tracks": {
+        "y": [[236, 465], [247, 512]],
+        "chakra": [[236, 5], [242, 2], [248, 1]],
+        "wave": [[236, 0.35], [246, 0.92]],
+        "arms": [[236, 0.62], [247, 0.08]],
+        "opacity": [[235.5, 0], [237.5, 1], [250, 1], [252.5, 0]]
+      }
     },
     {
-      "id": "p6-w5", "type": "pulse", "shape": "circulo", "chakra": "sacro", "text": "Aberon",
-      "x": 800, "y": 205, "size": 44, "z": 2,
-      "tracks": { "opacity": [[208.7, 0], [210.2, 1], [216.5, 1], [218.5, 0]] }
+      "id": "p6-mem1", "type": "pulse", "shape": "ojo", "chakra": "corona", "text": "Memoria que se disipa",
+      "size": 36, "z": 5,
+      "tracks": {
+        "x": [[239, 455], [249, 420]], "y": [[239, 280], [249, 105]],
+        "opacity": [[239, 0], [241, 0.95], [246, 0.65], [250, 0]]
+      }
     },
     {
-      "id": "p6-w6", "type": "pulse", "shape": "circulo", "chakra": "sacro", "text": "Cyrius",
-      "x": 960, "y": 240, "size": 44, "z": 2,
-      "tracks": { "opacity": [[209.5, 0], [211, 1], [216.5, 1], [218.5, 0]] }
+      "id": "p6-mem2", "type": "pulse", "shape": "nimeo", "chakra": "garganta",
+      "size": 34, "z": 5,
+      "tracks": {
+        "x": [[240, 825], [250, 865]], "y": [[240, 290], [250, 105]],
+        "opacity": [[240, 0], [242, 0.95], [247, 0.6], [250.5, 0]]
+      }
     },
     {
-      "id": "p6-w7", "type": "pulse", "shape": "esfera", "chakra": "raiz", "text": "T E R A",
-      "x": 1120, "y": 290, "size": 52, "z": 3,
-      "tracks": { "opacity": [[210.3, 0], [212, 1], [216.5, 1], [218.5, 0]] }
+      "id": "p6-lbl", "type": "label", "text": "GRAVEDAD · MAGNETISMO · GRAN DISTORSIÓN", "x": 640, "y": 72, "z": 6, "accent": "#ff4d5a",
+      "tracks": { "opacity": [[236, 0], [238.5, 1], [250, 1], [252.5, 0]] }
+    },
+
+    {
+      "id": "p6-w1", "type": "pulse", "shape": "planeta", "chakra": "sacro", "text": "Alfa Nova",
+      "x": 505, "y": 170, "size": 34, "z": 2,
+      "tracks": { "opacity": [[251.5, 0], [253, 1], [265, 1], [267.5, 0]] }
+    },
+    {
+      "id": "p6-w2", "type": "pulse", "shape": "planeta-anillado", "chakra": "sacro", "text": "Abiares",
+      "x": 640, "y": 125, "size": 36, "z": 2,
+      "tracks": { "opacity": [[252.3, 0], [253.8, 1], [265, 1], [267.5, 0]] }
+    },
+    {
+      "id": "p6-w3", "type": "pulse", "shape": "planeta", "chakra": "plexo", "text": "Kryon",
+      "x": 775, "y": 170, "size": 34, "z": 2,
+      "tracks": { "opacity": [[253.1, 0], [254.6, 1], [265, 1], [267.5, 0]] }
+    },
+    {
+      "id": "p6-w4", "type": "pulse", "shape": "planeta-anillado", "chakra": "sacro", "text": "Antares",
+      "x": 480, "y": 295, "size": 36, "z": 2,
+      "tracks": { "opacity": [[253.9, 0], [255.4, 1], [265, 1], [267.5, 0]] }
+    },
+    {
+      "id": "p6-w5", "type": "pulse", "shape": "planeta", "chakra": "plexo", "text": "Aberon",
+      "x": 800, "y": 295, "size": 34, "z": 2,
+      "tracks": { "opacity": [[254.7, 0], [256.2, 1], [265, 1], [267.5, 0]] }
+    },
+    {
+      "id": "p6-w6", "type": "pulse", "shape": "planeta-anillado", "chakra": "sacro", "text": "Cyrius",
+      "x": 565, "y": 395, "size": 36, "z": 2,
+      "tracks": { "opacity": [[255.5, 0], [257, 1], [265, 1], [267.5, 0]] }
+    },
+    {
+      "id": "p6-w7", "type": "pulse", "shape": "planeta", "chakra": "raiz", "text": "T E R A",
+      "x": 715, "y": 395, "size": 40, "z": 3,
+      "tracks": { "opacity": [[256.3, 0], [257.8, 1], [265, 1], [267.5, 0]] }
+    },
+    {
+      "id": "p6-barrera", "type": "pulse", "shape": "barrera", "chakra": "raiz",
+      "x": 640, "y": 275, "size": 248, "z": 4, "glow": 0.65,
+      "tracks": { "opacity": [[257, 0], [260, 0.85], [265, 0.85], [267.5, 0]] }
+    },
+    {
+      "id": "p6-barrera-lbl", "type": "label", "text": "SIETE MUNDOS AISLADOS EN CUARENTENA", "x": 640, "y": 546, "z": 6, "accent": "#ff4d5a",
+      "tracks": { "opacity": [[257.5, 0], [260, 1], [265, 1], [267.5, 0]] }
+    },
+
+    {
+      "id": "p6-olvido-h", "type": "pulse", "shape": "horizonte", "chakra": "raiz",
+      "x": 640, "y": 545, "size": 520, "z": 1, "wave": 0.14, "glow": 0.5,
+      "tracks": { "opacity": [[266.5, 0], [268.5, 0.8], [280, 0.8], [282.5, 0]] }
     },
     {
       "id": "p6-olvido", "type": "pulse", "shape": "hombre", "pose": "lie", "chakra": "raiz", "wave": 0.55,
-      "x": 640, "y": 515, "size": 135, "z": 4,
-      "tracks": { "opacity": [[217.5, 0], [219.5, 1], [228.5, 1], [230.5, 0]] }
+      "x": 640, "y": 510, "size": 134, "z": 4,
+      "tracks": { "opacity": [[266.5, 0], [269, 1], [280, 1], [282.5, 0]] }
     },
     {
-      "id": "p6-origen-lejos", "type": "pulse", "shape": "esfera", "chakra": "corona", "text": "Origen olvidado",
-      "x": 640, "y": 150, "size": 65, "z": 2, "glow": 0.75,
-      "tracks": { "opacity": [[218, 0], [220, 0.85], [228.5, 0.85], [230.5, 0]] }
+      "id": "p6-origen-lejos", "type": "pulse", "shape": "galaxia", "chakra": "corona", "text": "Origen olvidado",
+      "x": 640, "y": 150, "size": 78, "z": 2, "glow": 0.78,
+      "tracks": { "opacity": [[267, 0], [269.5, 0.9], [280, 0.9], [282.5, 0]] }
     },
 
     {
-      "id": "p7-merkaba", "type": "pulse", "shape": "merkaba", "x": 640, "y": 250, "size": 100, "z": 2,
+      "id": "p7-grieta", "type": "pulse", "shape": "onda", "chakra": "raiz", "rotation": 90,
+      "x": 640, "y": 300, "size": 170, "z": 2, "wave": 0.65,
+      "tracks": { "opacity": [[281.5, 0], [284, 0.9], [295.5, 0.9], [298, 0]] }
+    },
+    {
+      "id": "p7-ojo", "type": "pulse", "shape": "ojo", "chakra": "corona",
+      "x": 640, "y": 125, "size": 68, "z": 3,
+      "tracks": { "opacity": [[282.5, 0], [285, 0.95], [296, 0.95], [298.5, 0]] }
+    },
+    {
+      "id": "p7-luz", "type": "pulse", "shape": "hombre", "pose": "walk", "chakras": "all",
+      "size": 118, "z": 4,
       "tracks": {
-        "opacity": [[229.5, 0], [232, 0.9], [242, 0.9], [244, 0]],
-        "chakra": [[230, 1], [242, 7]]
+        "x": [[282, 340], [296, 340], [307, 520], [312, 520]], "y": [[282, 525], [312, 525]],
+        "chakra": [[282, 7], [297, 7], [307, 4]],
+        "opacity": [[281.5, 0], [284, 1], [310, 1], [312.5, 0]]
       }
     },
     {
-      "id": "p7-luz", "type": "pulse", "shape": "hombre", "pose": "stand", "x": 380, "y": 525, "size": 118, "z": 4,
+      "id": "p7-sombra", "type": "pulse", "shape": "mujer", "pose": "walk", "chakras": "all",
+      "size": 114, "z": 4,
       "tracks": {
-        "opacity": [[229.5, 0], [232, 1], [254, 1], [256.5, 0]],
-        "chakra": [[230, 7], [243, 7], [251, 4]],
-        "x": [[230, 380], [243, 380], [252, 515]]
+        "x": [[282, 940], [296, 940], [307, 760], [312, 760]], "y": [[282, 525], [312, 525]],
+        "chakra": [[282, 1], [297, 1], [307, 4]],
+        "opacity": [[281.5, 0], [284, 1], [310, 1], [312.5, 0]]
       }
     },
     {
-      "id": "p7-sombra", "type": "pulse", "shape": "mujer", "pose": "stand", "x": 900, "y": 525, "size": 116, "z": 4,
-      "tracks": {
-        "opacity": [[229.5, 0], [232, 1], [254, 1], [256.5, 0]],
-        "chakra": [[230, 1], [243, 1], [251, 4]],
-        "x": [[230, 900], [243, 900], [252, 765]]
-      }
-    },
-    {
-      "id": "p7-vesica", "type": "pulse", "shape": "vesica", "chakra": "corazon", "text": "Integración de la sombra",
-      "x": 640, "y": 265, "size": 95, "z": 3,
-      "tracks": { "opacity": [[243, 0], [246, 0.95], [254, 0.95], [256.5, 0]] }
+      "id": "p7-vesica", "type": "pulse", "shape": "vesica", "chakra": "corazon", "text": "Integración de la sombra · Jung",
+      "x": 640, "y": 245, "size": 98, "z": 3,
+      "tracks": { "opacity": [[297, 0], [300, 0.95], [310, 0.95], [312.5, 0]] }
     },
 
+    {
+      "id": "p8-alas-bg", "type": "pulse", "shape": "alas", "chakra": "plexo",
+      "x": 640, "y": 300, "size": 215, "z": 2, "glow": 0.78,
+      "tracks": { "opacity": [[311.5, 0], [314.5, 0.95], [325, 0.95], [327.5, 0]], "scale": [[312, 0.45], [319, 1.05]] }
+    },
     {
       "id": "p8-salto", "type": "pulse", "shape": "hombre", "pose": "jump", "chakra": "plexo", "chakras": "all",
-      "x": 470, "y": 510, "size": 122, "z": 4,
-      "tracks": { "opacity": [[255.5, 0], [258, 1], [267.5, 1], [269.5, 0]] }
+      "x": 640, "y": 515, "size": 122, "z": 4,
+      "tracks": { "opacity": [[311.5, 0], [314, 1], [325, 1], [327.5, 0]] }
     },
     {
-      "id": "p8-tetra", "type": "pulse", "shape": "tetraedro", "text": "Transmutación en sabiduría",
-      "x": 835, "y": 285, "size": 95, "z": 3,
-      "tracks": { "opacity": [[256, 0], [258.5, 1], [267.5, 1], [269.5, 0]] }
+      "id": "p8-sabiduria", "type": "label", "text": "NACIMIENTO DEL SER ENERGÉTICO · SABIDURÍA", "x": 640, "y": 76, "z": 6, "accent": "#ffd52a",
+      "tracks": { "opacity": [[312, 0], [314.5, 1], [325, 1], [327.5, 0]] }
+    },
+
+    {
+      "id": "p8-evo", "type": "pulse", "shape": "adn", "chakra": "sacro", "text": "EVOLUCIÓN · Materia y Tecnología",
+      "x": 295, "y": 270, "size": 98, "z": 3,
+      "tracks": { "opacity": [[326.5, 0], [329, 1], [340, 1], [342.5, 0]] }
     },
     {
-      "id": "p8-evo", "type": "pulse", "shape": "cubo", "chakra": "sacro", "text": "EVOLUCIÓN · Materia · Tecnología",
-      "x": 300, "y": 265, "size": 86, "z": 3,
-      "tracks": { "opacity": [[268.5, 0], [270.5, 1], [280.5, 1], [282.5, 0]] }
-    },
-    {
-      "id": "p8-ele", "type": "pulse", "shape": "octaedro", "chakra": "corazon", "text": "ELEVACIÓN · Conciencia · Ser",
-      "x": 980, "y": 265, "size": 86, "z": 3,
-      "tracks": { "opacity": [[268.5, 0], [270.5, 1], [280.5, 1], [282.5, 0]] }
+      "id": "p8-ele", "type": "pulse", "shape": "alas", "chakra": "corazon", "text": "ELEVACIÓN · Conciencia y Ser",
+      "x": 985, "y": 270, "size": 106, "z": 3,
+      "tracks": { "opacity": [[326.5, 0], [329, 1], [340, 1], [342.5, 0]] }
     },
     {
       "id": "p8-puente", "type": "pulse", "shape": "mujer", "pose": "open", "chakra": "austral", "chakras": "all",
-      "x": 640, "y": 530, "size": 120, "z": 4,
-      "tracks": { "opacity": [[269, 0], [271, 1], [280.5, 1], [282.5, 0]] }
+      "x": 640, "size": 120, "z": 4,
+      "tracks": {
+        "y": [[327, 535], [340, 495]],
+        "opacity": [[327, 0], [329.5, 1], [340, 1], [342.5, 0]]
+      }
     },
 
     {
-      "id": "p9-tri", "type": "pulse", "shape": "triangulo", "chakra": "corazon",
-      "x": 640, "y": 285, "size": 165, "z": 2,
-      "tracks": { "opacity": [[281.5, 0], [284, 1], [293.5, 1], [295.5, 0]] }
+      "id": "p9-p1", "type": "pulse", "shape": "pilar", "chakra": "garganta", "text": "CONOCIMIENTO",
+      "x": 310, "y": 355, "size": 115, "z": 2,
+      "tracks": { "opacity": [[341.5, 0], [344, 1], [355, 1], [357.5, 0]] }
     },
     {
-      "id": "p9-l1", "type": "label", "text": "CONOCIMIENTO", "x": 640, "y": 90, "z": 5, "accent": "#22b8ff",
-      "tracks": { "opacity": [[282, 0], [284, 1], [293.5, 1], [295.5, 0]] }
+      "id": "p9-i1", "type": "pulse", "shape": "libro", "chakra": "garganta",
+      "x": 310, "y": 155, "size": 56, "z": 3,
+      "tracks": { "opacity": [[342, 0], [344.5, 1], [355, 1], [357.5, 0]] }
     },
     {
-      "id": "p9-l2", "type": "label", "text": "ENTENDIMIENTO", "x": 385, "y": 435, "z": 5, "accent": "#7c68ff",
-      "tracks": { "opacity": [[284, 0], [286, 1], [293.5, 1], [295.5, 0]] }
+      "id": "p9-p2", "type": "pulse", "shape": "pilar", "chakra": "tercer ojo", "text": "ENTENDIMIENTO",
+      "x": 640, "y": 355, "size": 115, "z": 2,
+      "tracks": { "opacity": [[343.5, 0], [346, 1], [355, 1], [357.5, 0]] }
     },
     {
-      "id": "p9-l3", "type": "label", "text": "AMOR", "x": 895, "y": 435, "z": 5, "accent": "#2bea6a",
-      "tracks": { "opacity": [[286, 0], [288, 1], [293.5, 1], [295.5, 0]] }
+      "id": "p9-i2", "type": "pulse", "shape": "neurona", "chakra": "tercer ojo",
+      "x": 640, "y": 155, "size": 56, "z": 3,
+      "tracks": { "opacity": [[344, 0], [346.5, 1], [355, 1], [357.5, 0]] }
+    },
+    {
+      "id": "p9-p3", "type": "pulse", "shape": "pilar", "chakra": "corazon", "text": "AMOR",
+      "x": 970, "y": 355, "size": 115, "z": 2,
+      "tracks": { "opacity": [[345.5, 0], [348, 1], [355, 1], [357.5, 0]] }
+    },
+    {
+      "id": "p9-i3", "type": "pulse", "shape": "corazon", "chakra": "corazon",
+      "x": 970, "y": 155, "size": 52, "z": 3,
+      "tracks": { "opacity": [[346, 0], [348.5, 1], [355, 1], [357.5, 0]] }
+    },
+
+    {
+      "id": "p9-horiz", "type": "pulse", "shape": "horizonte", "chakra": "corazon",
+      "x": 640, "y": 545, "size": 560, "z": 1, "wave": 0.14, "glow": 0.55,
+      "tracks": { "opacity": [[356.5, 0], [359, 0.8], [370, 0.8], [372.5, 0]] }
+    },
+    {
+      "id": "p9-guia", "type": "pulse", "shape": "nave", "chakra": "austral", "rotation": 75, "text": "Guía Ayapliana",
+      "size": 48, "z": 3,
+      "tracks": {
+        "x": [[357, 360], [371, 900]], "y": [[357, 155], [371, 130]],
+        "opacity": [[357, 0], [359.5, 0.9], [370, 0.9], [372.5, 0]]
+      }
     },
     {
       "id": "p9-cam1", "type": "pulse", "shape": "hombre", "pose": "walk", "chakras": "all",
       "size": 116, "z": 4,
       "tracks": {
-        "x": [[294.5, 360], [308, 560]],
-        "y": [[294.5, 520], [308, 490]],
-        "chakra": [[295, 3], [306, 4]],
-        "opacity": [[294.5, 0], [296.5, 1], [306.5, 1], [308.5, 0]]
+        "x": [[356.5, 290], [371, 610]], "y": [[356.5, 515], [371, 470]],
+        "chakra": [[357, 3], [370, 4]],
+        "opacity": [[356.5, 0], [359, 1], [370, 1], [372.5, 0]]
       }
     },
     {
       "id": "p9-cam2", "type": "pulse", "shape": "mujer", "pose": "walk", "chakras": "all",
       "size": 112, "z": 4,
       "tracks": {
-        "x": [[294.5, 920], [308, 720]],
-        "y": [[294.5, 520], [308, 490]],
-        "chakra": [[295, 3], [306, 5]],
-        "opacity": [[294.5, 0], [296.5, 1], [306.5, 1], [308.5, 0]]
+        "x": [[356.5, 450], [371, 770]], "y": [[356.5, 510], [371, 465]],
+        "chakra": [[357, 3], [370, 5]],
+        "opacity": [[356.5, 0], [359, 1], [370, 1], [372.5, 0]]
       }
     },
 
     {
+      "id": "p10-ojo", "type": "pulse", "shape": "ojo", "chakra": "corona", "text": "Despertar es recordar",
+      "x": 640, "y": 175, "size": 95, "z": 3,
+      "tracks": { "opacity": [[371.5, 0], [374, 1], [384, 1], [386.5, 0]] }
+    },
+    {
       "id": "p10-fly1", "type": "pulse", "shape": "hombre", "pose": "fly", "chakra": "garganta", "chakras": "all",
-      "x": 455, "y": 470, "size": 116, "z": 4,
-      "tracks": { "opacity": [[307.5, 0], [310, 1], [318.5, 1], [320.5, 0]] }
+      "x": 430, "size": 114, "z": 4,
+      "tracks": {
+        "y": [[372, 515], [385, 415]],
+        "opacity": [[371.5, 0], [374, 1], [384, 1], [386.5, 0]]
+      }
     },
     {
       "id": "p10-fly2", "type": "pulse", "shape": "mujer", "pose": "fly", "chakra": "corona", "chakras": "all",
-      "x": 825, "y": 470, "size": 112, "z": 4,
-      "tracks": { "opacity": [[307.5, 0], [310, 1], [318.5, 1], [320.5, 0]] }
-    },
-    {
-      "id": "p10-dodec", "type": "pulse", "shape": "dodecaedro", "x": 640, "y": 175, "size": 85, "z": 3,
-      "tracks": { "opacity": [[308, 0], [310.5, 1], [318.5, 1], [320.5, 0]] }
+      "x": 850, "size": 110, "z": 4,
+      "tracks": {
+        "y": [[372, 515], [385, 415]],
+        "opacity": [[371.5, 0], [374, 1], [384, 1], [386.5, 0]]
+      }
     },
 
     {
-      "id": "p10-s1", "type": "pulse", "shape": "cubo", "x": 220, "y": 270, "size": 65, "z": 2,
-      "tracks": { "opacity": [[319.5, 0], [321.5, 1], [330.5, 1], [332.5, 0]] }
+      "id": "p10-a1", "type": "pulse", "shape": "ojo", "chakra": "corona", "text": "Principio Único",
+      "x": 210, "y": 270, "size": 62, "z": 2,
+      "tracks": { "opacity": [[385.5, 0], [387.5, 1], [398, 1], [400.5, 0]] }
     },
     {
-      "id": "p10-s2", "type": "pulse", "shape": "icosaedro", "x": 430, "y": 270, "size": 65, "z": 2,
-      "tracks": { "opacity": [[320, 0], [322, 1], [330.5, 1], [332.5, 0]] }
+      "id": "p10-a2", "type": "pulse", "shape": "planeta", "chakra": "sacro", "text": "TERA",
+      "x": 495, "y": 270, "size": 64, "z": 2,
+      "tracks": { "opacity": [[386.5, 0], [388.5, 1], [398, 1], [400.5, 0]] }
     },
     {
-      "id": "p10-s3", "type": "pulse", "shape": "tetraedro", "x": 640, "y": 270, "size": 68, "z": 2,
-      "tracks": { "opacity": [[320.5, 0], [322.5, 1], [330.5, 1], [332.5, 0]] }
+      "id": "p10-a3", "type": "pulse", "shape": "alas", "chakra": "corazon", "text": "Elevación",
+      "x": 785, "y": 270, "size": 68, "z": 2,
+      "tracks": { "opacity": [[387.5, 0], [389.5, 1], [398, 1], [400.5, 0]] }
     },
     {
-      "id": "p10-s4", "type": "pulse", "shape": "octaedro", "x": 850, "y": 270, "size": 65, "z": 2,
-      "tracks": { "opacity": [[321, 0], [323, 1], [330.5, 1], [332.5, 0]] }
-    },
-    {
-      "id": "p10-s5", "type": "pulse", "shape": "dodecaedro", "x": 1060, "y": 270, "size": 65, "z": 2,
-      "tracks": { "opacity": [[321.5, 0], [323.5, 1], [330.5, 1], [332.5, 0]] }
+      "id": "p10-a4", "type": "pulse", "shape": "galaxia", "chakra": "austral", "text": "Unidad",
+      "x": 1070, "y": 270, "size": 68, "z": 2,
+      "tracks": { "opacity": [[388.5, 0], [390.5, 1], [398, 1], [400.5, 0]] }
     },
 
     {
       "id": "p10-meta", "type": "pulse", "shape": "metatron", "chakra": "tercer ojo",
-      "x": 640, "y": 280, "size": 150, "z": 2, "wave": 0.16,
-      "tracks": { "opacity": [[331.5, 0], [334, 0.9], [344.5, 0.9], [346.5, 0]] }
+      "x": 640, "y": 280, "size": 148, "z": 2, "wave": 0.16,
+      "tracks": { "opacity": [[399.5, 0], [402, 0.9], [408.5, 0.9], [411, 0]] }
     },
     {
       "id": "p10-f1", "type": "label", "text": "Ein Sof · Emanación", "x": 250, "y": 155, "z": 5, "accent": "#c34bff",
-      "tracks": { "opacity": [[332, 0], [334, 1], [344.5, 1], [346.5, 0]] }
+      "tracks": { "opacity": [[400, 0], [402, 1], [408.5, 1], [411, 0]] }
     },
     {
       "id": "p10-f2", "type": "label", "text": "Sombra · Carl Jung", "x": 1030, "y": 155, "z": 5, "accent": "#ff8a1c",
-      "tracks": { "opacity": [[333.5, 0], [335.5, 1], [344.5, 1], [346.5, 0]] }
+      "tracks": { "opacity": [[401, 0], [403, 1], [408.5, 1], [411, 0]] }
     },
     {
       "id": "p10-f3", "type": "label", "text": "Alquimia Espiritual", "x": 250, "y": 395, "z": 5, "accent": "#2bea6a",
-      "tracks": { "opacity": [[335, 0], [337, 1], [344.5, 1], [346.5, 0]] }
+      "tracks": { "opacity": [[402, 0], [404, 1], [408.5, 1], [411, 0]] }
     },
     {
-      "id": "p10-f4", "type": "label", "text": "Individuación y Tikún", "x": 1030, "y": 395, "z": 5, "accent": "#22b8ff",
-      "tracks": { "opacity": [[336.5, 0], [338.5, 1], [344.5, 1], [346.5, 0]] }
+      "id": "p10-f4", "type": "label", "text": "Individuación · Tikún · Hermetismo", "x": 1015, "y": 395, "z": 5, "accent": "#22b8ff",
+      "tracks": { "opacity": [[403, 0], [405, 1], [408.5, 1], [411, 0]] }
     },
 
     {
-      "id": "fin-flor", "type": "pulse", "shape": "flor de la vida", "chakra": "austral",
-      "x": 640, "y": 255, "size": 205, "z": 0, "wave": 0.18, "glow": 0.65,
-      "tracks": {
-        "opacity": [[345.5, 0], [348.5, 0.85], [358, 0.85], [360, 0]],
-        "rotation": [[346, 0], [360, 20]]
-      }
+      "id": "fin-gal", "type": "pulse", "shape": "galaxia", "chakra": "austral",
+      "x": 640, "y": 250, "size": 215, "z": 0, "glow": 0.65,
+      "tracks": { "opacity": [[409.5, 0], [412.5, 0.85], [422, 0.85], [424, 0]] }
     },
     {
-      "id": "fin-esfera", "type": "pulse", "shape": "esfera", "chakra": "corona",
-      "x": 640, "y": 255, "size": 96, "z": 2,
-      "tracks": { "opacity": [[346, 0], [349, 0.95], [358, 0.95], [360, 0]] }
+      "id": "fin-flor", "type": "pulse", "shape": "flor de la vida", "chakra": "corona",
+      "x": 640, "y": 250, "size": 150, "z": 1, "wave": 0.16, "glow": 0.62,
+      "tracks": { "opacity": [[410, 0], [413, 0.85], [422, 0.85], [424, 0]] }
     },
     {
       "id": "fin-h", "type": "pulse", "shape": "hombre", "pose": "open", "chakra": "austral", "chakras": "all",
-      "x": 440, "y": 530, "size": 122, "z": 4,
-      "tracks": { "opacity": [[346, 0], [349, 1], [358, 1], [360, 0]] }
+      "x": 430, "y": 530, "size": 122, "z": 4,
+      "tracks": { "opacity": [[410, 0], [413, 1], [422, 1], [424, 0]] }
     },
     {
       "id": "fin-m", "type": "pulse", "shape": "mujer", "pose": "open", "chakra": "corona", "chakras": "all",
-      "x": 840, "y": 530, "size": 118, "z": 4,
-      "tracks": { "opacity": [[346, 0], [349, 1], [358, 1], [360, 0]] }
+      "x": 850, "y": 530, "size": 118, "z": 4,
+      "tracks": { "opacity": [[410, 0], [413, 1], [422, 1], [424, 0]] }
     }
   ]
 }

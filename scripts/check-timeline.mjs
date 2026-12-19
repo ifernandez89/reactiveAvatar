@@ -116,14 +116,18 @@ test('pulso: siluetas humanoides cerradas, simétricas y con pies en el suelo', 
 });
 
 test('libro 1: El Ser Uno valida completo y reconstruye cualquier instante al retroceder', () => {
-  assert.equal(libro1.duration, 360);
+  assert.equal(libro1.duration, 424);
   assert.equal(libro1.cues.length, 29);
   libro1.cues.forEach((c, i) => assert.equal(frame(libro1, c.at).index, i));
-  const f1 = frame(libro1, 175);
-  const f2 = frame(libro1, 275);
-  assert.ok(f1.entities.some((e) => e.id === 'p5-tera' && e.opacity > 0.9));
-  assert.ok(f2.entities.some((e) => e.id === 'p8-puente' && e.opacity > 0.9));
-  assert.deepEqual(frame(libro1, 175), f1);
+  const fTera = frame(libro1, 212);
+  const fDist = frame(libro1, 244);
+  const fEvo = frame(libro1, 334);
+  assert.ok(fTera.entities.some((e) => e.id === 'p5-tera' && e.shape === 'planeta' && e.opacity > 0.9));
+  assert.ok(fTera.entities.some((e) => e.id === 'p5-t' && e.shape === 'nave' && e.opacity > 0.9));
+  assert.ok(fDist.entities.some((e) => e.id === 'p6-grav' && e.shape === 'gravedad' && e.opacity > 0.8));
+  assert.ok(fDist.entities.some((e) => e.id === 'p6-mag' && e.shape === 'magnetismo' && e.opacity > 0.8));
+  assert.ok(fEvo.entities.some((e) => e.id === 'p8-evo' && e.shape === 'adn' && e.opacity > 0.9));
+  assert.deepEqual(frame(libro1, 212), fTera);
 });
 
 test('pulso: morphing suave entre formas y carga de contornos SVG', () => {

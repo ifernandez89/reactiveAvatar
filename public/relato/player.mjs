@@ -34,6 +34,10 @@ async function init() {
   let raf = 0;
   let audio = null;
   let recording = null;
+  let speechBusy = false;
+  let speechHoldUntil = 0;
+  let speechToken = 0;
+  let speechStartedAt = 0;
   let context;
   let source;
   let destination;
@@ -93,14 +97,28 @@ async function init() {
     last = i;
     buttons.forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
     if (running && !audio && voice.checked && speech && t < script.duration) {
-      speech.cancel();
+      if (speech.speaking || speech.pending) speech.cancel();
+      const token = ++speechToken;
+      speechBusy = true;
+      speechHoldUntil = 0;
+      speechStartedAt = performance.now();
       const u = new SpeechSynthesisUtterance(script.cues[i].text);
       u.lang = 'es-AR';
       u.voice =
         speech.getVoices().find((v) => v.lang.toLowerCase() === 'es-ar') ||
         speech.getVoices().find((v) => v.lang.startsWith('es')) ||
         null;
+      u.onend = () => {
+        if (token !== speechToken) return;
+        speechBusy = false;
+        // Breve pausa respiratoria para que no se corte la última sílaba antes del siguiente fragmento.
+        speechHoldUntil = performance.now() + 380;
+      };
       u.onerror = (e) => {
+        if (token === speechToken) {
+          speechBusy = false;
+          speechHoldUntil = 0;
+        }
         if (!['interrupted', 'canceled'].includes(e.error)) {
           status('Voz no disponible. Podés seguir con subtítulos o cargar un audio.');
         }
@@ -112,6 +130,9 @@ async function init() {
   function stop() {
     cancelAnimationFrame(raf);
     running = false;
+    speechToken++;
+    speechBusy = false;
+    speechHoldUntil = 0;
     play.textContent = '▶ Reproducir';
     audio?.pause();
     speech?.cancel();
@@ -119,11 +140,32 @@ async function init() {
 
   function tick() {
     if (!running || !script) return;
-    t = audio
-      ? (audio.currentTime / audio.duration) * script.duration
-      : Math.min(script.duration, (performance.now() - start) / 1000);
+    if (audio) {
+      t = (audio.currentTime / audio.duration) * script.duration;
+    } else {
+      const now = performance.now();
+      let nextT = (now - start) / 1000;
+      const waitingVoice =
+        voice.checked &&
+        speech &&
+        ((speechBusy && now - speechStartedAt < 30000) || now < speechHoldUntil);
+      if (waitingVoice && last >= 0) {
+        const boundary = last + 1 < script.cues.length ? script.cues[last + 1].at : script.duration;
+        const limit = Math.max(script.cues[last].at, boundary - 0.04);
+        if (nextT >= limit) {
+          nextT = limit;
+          start = now - nextT * 1000;
+        }
+      }
+      t = Math.min(script.duration, nextT);
+    }
     paint();
-    if (t >= script.duration || audio?.ended) {
+    const stillSpeakingEnd =
+      !audio &&
+      voice.checked &&
+      speech &&
+      ((speechBusy && performance.now() - speechStartedAt < 30000) || performance.now() < speechHoldUntil);
+    if ((t >= script.duration && !stillSpeakingEnd) || audio?.ended) {
       stop();
       if (recording?.state === 'recording') recording.stop();
     } else {
@@ -134,6 +176,9 @@ async function init() {
   function jump(pos) {
     if (!script) return;
     t = Math.max(0, Math.min(pos, script.duration));
+    speechToken++;
+    speechBusy = false;
+    speechHoldUntil = 0;
     speech?.cancel();
     last = -1;
     if (audio) audio.currentTime = (t / script.duration) * audio.duration;

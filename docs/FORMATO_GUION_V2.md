@@ -85,6 +85,7 @@ Es el efecto **Pulso Austral** de AetherWalls sin la línea naranja de eco. Solo
 | Básicas | `circulo`, `triangulo`, `cuadrado`, `rombo`, `pentagono`, `hexagono`, `octogono`, `estrella`, `hexagrama`, `corazon`, `infinito`, `espiral` |
 | Geometría sagrada | `vesica`, `semilla de la vida`, `flor de la vida`, `metatron` |
 | Sólidos 3D (giran solos, `spin` regula la velocidad) | `tetraedro`, `cubo`, `octaedro`, `dodecaedro`, `icosaedro`, `merkaba`, `esfera` |
+| Narrativas cósmicas y simbólicas (16) | `nave`, `planeta`, `planeta-anillado`, `galaxia`, `magnetismo`, `gravedad`, `neurona`, `nimeo`, `onda`, `adn`, `libro`, `ojo`, `alas`, `pilar`, `horizonte`, `barrera` |
 | Humanoides (origen en los pies, como `person`) | `hombre`, `mujer` (silueta con cintura más angosta y caderas más amplias). Plantillas en `pose`: `stand` (`pie`), `walk` (`caminar`), `run` (`correr`), `jump` (`saltar`), `lie` (`acostado`), `fly` (`volar`), `meditate` (`loto`), `kneel` (`arrodillado`) y `open` (`despertar`) |
 | Contorno libre SVG | Cualquier trazado SVG en `svgPath` (`M/L/H/V/Q/C/Z`), normalizado automáticamente al tamaño de la entidad |
 
@@ -114,6 +115,13 @@ En los humanoides, el chakra activo brilla sobre la línea media del cuerpo. Us�
 ```
 
 Ejemplos completos: [`el-ser-uno-libro-1.json`](../public/relato/el-ser-uno-libro-1.json) (Episodio 01 · Libro I — El Ser Uno) y [`pulso-geometrias.json`](../public/relato/pulso-geometrias.json).
+
+---
+
+## Derechos de autor y propiedad intelectual
+
+> **© 2026 Ignacio Gabriel Fernández · Todos los derechos reservados.**  
+> Este contrato declarativo, el motor visual *Pulso Austral 2D* y la metodología de producción de contenido y animación guionada para libros y resúmenes son propiedad intelectual exclusiva de su autor (ver [`LICENSE`](../LICENSE)). Prohibida su copia, redistribución, uso comercial o replicación sin autorización escrita.
 
 ## Flujo rápido para probar un corto de 5 minutos con JarBees
 

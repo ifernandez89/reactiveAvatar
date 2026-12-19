@@ -56,3 +56,9 @@ npm run dev
 ## Integración con WorldRadio
 
 Para **Radio Reggae Brasil** (u otras emisoras del catálogo de WorldRadio), no se incluyen URLs inventadas: puedes pegar la URL exacta del catálogo directamente en la interfaz o usar el botón **Buscar catálogo** (consulta a Radio Browser).
+
+## Derechos de autor y propiedad intelectual
+
+**© 2026 Ignacio Gabriel Fernández. Todos los derechos reservados.**
+
+Este proyecto (**ReactiveAvatar**), su motor visual *Pulso Austral 2D*, el sistema de siluetas y plantillas de poses, el formato declarativo JSON v2, los guiones originales y la **metodología de creación de contenido y animación reactiva para libros y resúmenes guionados** son propiedad intelectual exclusiva de su autor. Queda estrictamente prohibida la copia, reproducción, redistribución, uso comercial o derivación de esta metodología o contenido sin autorización previa y por escrito. Consultá [LICENSE](LICENSE) para más detalles.

@@ -12,6 +12,12 @@ function drawSubtitleBand(c, script, index, time) {
   c.font = 'bold 17px Arial';
   c.fillText(`${series}     /     ${String(index + 1).padStart(2, '0')}     ${cue.label.toUpperCase()}`, 55, 612);
 
+  c.fillStyle = 'rgba(186, 202, 220, 0.58)';
+  c.font = '12px system-ui, Arial, sans-serif';
+  c.textAlign = 'right';
+  c.fillText('© 2026 Ignacio Gabriel Fernández · Todos los derechos reservados (metodología y motor propietarios)', 1230, 610);
+  c.textAlign = 'left';
+
   c.fillStyle = '#fffaf0';
   const wrap = (fontSize, maxW) => {
     c.font = `${fontSize}px Georgia`;

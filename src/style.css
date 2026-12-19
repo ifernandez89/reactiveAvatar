@@ -583,6 +583,23 @@ input:focus-visible {
   background: #fbbf24;
 }
 
+.legal-notice {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(147, 166, 194, 0.22);
+  background: rgba(10, 16, 30, 0.72);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.legal-notice strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 3px;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;
