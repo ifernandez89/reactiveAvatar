@@ -7,7 +7,7 @@
   </head>
   <body>
     <div id="app" class="app-shell">
-      <main class="stage-panel" aria-label="Escena 3D del avatar">
+      <main class="stage-panel" aria-label="Escena de silueta reactiva Pulso Austral">
         <div id="canvas-container" class="canvas-container"></div>
 
         <header class="stage-overlay-top">
@@ -15,14 +15,22 @@
             <span class="brand-dot" aria-hidden="true"></span>
             <div>
               <h1>Avatar Reactivo</h1>
-              <p class="subtitle">Prototipo experimental · Three.js + Web Audio</p>
+              <p class="subtitle">Silueta luminosa · Pulso Austral + Web Audio</p>
             </div>
           </div>
 
-          <div class="avatar-telemetry" aria-live="polite">
-            <span class="pill" id="pill-state">Estado: idle</span>
-            <span class="pill pill-muted" id="pill-emotion">Emoción: calm</span>
-            <span class="pill pill-muted" id="pill-tier" hidden>Nivel baile: b0</span>
+          <div class="stage-controls-right">
+            <div class="avatar-telemetry" aria-live="polite">
+              <span class="pill" id="pill-state">Estado: idle</span>
+              <span class="pill pill-muted" id="pill-emotion">Emoción: calm</span>
+              <span class="pill pill-muted" id="pill-tier" hidden>Nivel baile: b0</span>
+            </div>
+            <div class="silhouette-switcher" role="group" aria-label="Silueta y paleta">
+              <button id="btn-gender-man" class="chip-btn is-active" type="button">Hombre</button>
+              <button id="btn-gender-woman" class="chip-btn" type="button">Mujer</button>
+              <button id="btn-color-austral" class="chip-btn is-active" type="button">Austral</button>
+              <button id="btn-color-chakra" class="chip-btn" type="button">Chakras</button>
+            </div>
           </div>
         </header>
 

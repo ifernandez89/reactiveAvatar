@@ -1,4 +1,9 @@
-import { EMPTY_AUDIO_FRAME, type AnalysisAvailability, type AudioAnalysisFrame } from '../types/audio';
+import {
+  EMPTY_AUDIO_FRAME,
+  SPECTRUM_BAND_COUNT,
+  type AnalysisAvailability,
+  type AudioAnalysisFrame,
+} from '../types/audio';
 
 export type PlaybackStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'error';
 
@@ -42,6 +47,7 @@ export class AudioEngine {
   private smoothBass = 0;
   private smoothMid = 0;
   private smoothTreble = 0;
+  private smoothBands: number[] = new Array<number>(SPECTRUM_BAND_COUNT).fill(0);
   private silentFramesWhilePlaying = 0;
   private hasWarnedSilentCors = false;
   private playbackGeneration = 0;
@@ -138,6 +144,7 @@ export class AudioEngine {
     this.smoothBass = 0;
     this.smoothMid = 0;
     this.smoothTreble = 0;
+    this.smoothBands.fill(0);
     this.silentFramesWhilePlaying = 0;
   }
 
@@ -286,6 +293,7 @@ export class AudioEngine {
       this.smoothBass *= 0.85;
       this.smoothMid *= 0.85;
       this.smoothTreble *= 0.85;
+      for (let k = 0; k < this.smoothBands.length; k++) this.smoothBands[k] *= 0.85;
       return {
         ...EMPTY_AUDIO_FRAME,
         availability: this.availability,
@@ -294,10 +302,7 @@ export class AudioEngine {
 
     if (this.activeElement !== this.corsAudio || !this.analyser || !this.audioContext) {
       return {
-        envelope: 0,
-        bass: 0,
-        mid: 0,
-        treble: 0,
+        ...EMPTY_AUDIO_FRAME,
         isPlaying: true,
         hasReadableSignal: false,
         availability: 'unavailable-cors',
@@ -341,10 +346,7 @@ export class AudioEngine {
         );
       }
       return {
-        envelope: 0,
-        bass: 0,
-        mid: 0,
-        treble: 0,
+        ...EMPTY_AUDIO_FRAME,
         isPlaying: true,
         hasReadableSignal: false,
         availability: 'unavailable-cors',
@@ -365,11 +367,22 @@ export class AudioEngine {
     this.smoothMid += (midRaw - this.smoothMid) * alpha;
     this.smoothTreble += (trebleRaw - this.smoothTreble) * alpha;
 
+    const maxBin = Math.min(this.freqData.length - 1, 220);
+    for (let k = 0; k < SPECTRUM_BAND_COUNT; k++) {
+      const a = Math.max(1, Math.floor(Math.pow(maxBin, k / SPECTRUM_BAND_COUNT)));
+      const b = Math.max(a + 1, Math.floor(Math.pow(maxBin, (k + 1) / SPECTRUM_BAND_COUNT)));
+      let sum = 0;
+      for (let i = a; i < b; i++) sum += this.freqData[i];
+      const v = Math.min(1, sum / (b - a) / 210);
+      this.smoothBands[k] = this.smoothBands[k] * 0.58 + v * 0.42;
+    }
+
     return {
       envelope: this.smoothEnvelope,
       bass: this.smoothBass,
       mid: this.smoothMid,
       treble: this.smoothTreble,
+      bands: this.smoothBands,
       isPlaying: true,
       hasReadableSignal: true,
       availability: 'realtime',

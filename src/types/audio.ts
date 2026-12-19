@@ -9,6 +9,8 @@ export interface AudioAnalysisFrame {
   mid: number;
   /** Smoothed high frequency energy (2000–8000 Hz) in [0, 1] */
   treble: number;
+  /** 32 log-spaced smoothed spectrum bands in [0, 1] for Pulso Austral contour */
+  bands: number[];
   /** True when the audio element is actively playing */
   isPlaying: boolean;
   /** True when real non-zero frequency/time-domain data is readable */
@@ -17,11 +19,14 @@ export interface AudioAnalysisFrame {
   availability: AnalysisAvailability;
 }
 
+export const SPECTRUM_BAND_COUNT = 32;
+
 export const EMPTY_AUDIO_FRAME: AudioAnalysisFrame = {
   envelope: 0,
   bass: 0,
   mid: 0,
   treble: 0,
+  bands: new Array<number>(SPECTRUM_BAND_COUNT).fill(0),
   isPlaying: false,
   hasReadableSignal: false,
   availability: 'idle',

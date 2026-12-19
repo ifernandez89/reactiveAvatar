@@ -4,6 +4,12 @@ Todos los cambios relevantes de **Avatar Reactivo** se documentan en este archiv
 
 ## Sin publicar · 2026-12-19
 
+### Cambiado
+- **Bailarín de siluetas Pulso Austral en el laboratorio principal** (`src/scene/AvatarScene.ts`, `src/avatar/AvatarController.ts`, `index.html`):
+  - Descartado el maniquí 3D de cápsulas con ojos, cejas y boca (`HumanoidSkeleton.ts`, `poses.ts` y bundle Three.js) que cruzaba los brazos dentro del torso.
+  - Reemplazado por una silueta luminosa **Pulso Austral** en Canvas 2D (sin rostro ni línea naranja), con brazos siempre proyectados hacia los costados del torso y coreografía reactiva al espectro real de 32 bandas (`AudioEngine`), graves y envolvente.
+  - Selector en vivo de silueta (**Hombre** / **Mujer**) y paleta (**Austral** / **Chakras**), conservando el anillo de 6 nodos luminosos reactivos y el manejo estricto de CORS.
+
 ### Agregado
 - **Pulso Austral 2D** (`public/relato/pulso.mjs`), portado de la escena homónima de AetherWalls sin la línea naranja de eco:
   - Nueva entidad `pulse` (y soporte `style: "pulse"` en `person`) con catálogo de 25 formas en español e inglés: básicas, geometría sagrada (`vesica`, semilla/flor de la vida, Metatrón), sólidos platónicos 3D girando + merkaba + esfera, siluetas humanoides `hombre` y `mujer` (poses `stand`, `meditate`/`loto`, `walk` y brazos/piernas animables) y contornos libres mediante `svgPath`.

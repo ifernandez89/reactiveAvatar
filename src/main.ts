@@ -28,6 +28,10 @@ function bootstrap(): void {
   const pillState = byId<HTMLSpanElement>('pill-state');
   const pillEmotion = byId<HTMLSpanElement>('pill-emotion');
   const pillTier = byId<HTMLSpanElement>('pill-tier');
+  const btnGenderMan = byId<HTMLButtonElement>('btn-gender-man');
+  const btnGenderWoman = byId<HTMLButtonElement>('btn-gender-woman');
+  const btnColorAustral = byId<HTMLButtonElement>('btn-color-austral');
+  const btnColorChakra = byId<HTMLButtonElement>('btn-color-chakra');
   const statusBanner = byId<HTMLDivElement>('status-banner');
 
   const tabNarration = byId<HTMLButtonElement>('tab-narration');
@@ -71,7 +75,33 @@ function bootstrap(): void {
   let lastCueId: string | null = null;
 
   const scene = new AvatarScene(canvasContainer);
-  const avatar = new AvatarController(scene.rig, { transitionDurationSec: 0.36 });
+  const avatar = new AvatarController({ transitionDurationSec: 0.36 });
+
+  function syncSilhouetteButtons(): void {
+    const snap = avatar.getSnapshot();
+    btnGenderMan.classList.toggle('is-active', snap.gender === 'man');
+    btnGenderWoman.classList.toggle('is-active', snap.gender === 'woman');
+    btnColorAustral.classList.toggle('is-active', snap.colorMode === 'austral');
+    btnColorChakra.classList.toggle('is-active', snap.colorMode === 'chakra');
+  }
+
+  btnGenderMan.addEventListener('click', () => {
+    avatar.setGender('man');
+    syncSilhouetteButtons();
+  });
+  btnGenderWoman.addEventListener('click', () => {
+    avatar.setGender('woman');
+    syncSilhouetteButtons();
+  });
+  btnColorAustral.addEventListener('click', () => {
+    avatar.setColorMode('austral');
+    syncSilhouetteButtons();
+  });
+  btnColorChakra.addEventListener('click', () => {
+    avatar.setColorMode('chakra');
+    syncSilhouetteButtons();
+  });
+  syncSilhouetteButtons();
 
   function setStatusBanner(message: string, variant: 'idle' | 'loading' | 'playing' | 'paused' | 'warn' | 'error'): void {
     statusBanner.textContent = message;
@@ -425,7 +455,7 @@ function bootstrap(): void {
 
     avatar.update(dt, frame, activeMode === 'narration' && audioEngine.isSameSource(narrationSourceUrl));
     scene.updateAmbiance(dt, frame, activeMode === 'music');
-    scene.render();
+    scene.render(avatar.getPose());
 
     // Update live telemetry pills & audio meters
     const snap = avatar.getSnapshot();

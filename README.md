@@ -23,13 +23,13 @@ Con `npm ci` y `npm run dev`, abrí [el relato local](http://localhost:5173/rela
 
 El próximo paso en el backend es proponer un resumen original de 15 a 30 minutos por capítulos, revisar el guion, sintetizar el texto definitivo y derivar los tiempos de cada WAV válido. Conservar la referencia a los bloques del libro por separado. Para la maqueta se puede concatenar la voz externamente y cargar el archivo resultante. Aún no hay llamadas al lector ni generación automática de escenarios. Este primer dibujo está especializado en la habitación y el vuelo.
 
-## Laboratorio de avatar y música
+## Laboratorio de silueta y música
 
-Avatar humanoide 3D minimalista que reacciona en tiempo real a **relato/voz** y **música** usando **TypeScript**, **Three.js** y **Web Audio API**.
+Bailarín de silueta luminosa **Pulso Austral** (sin rostro, ojos ni boca) que reacciona en tiempo real a **relato/voz** y **música** usando **TypeScript**, **Canvas 2D** y **Web Audio API**.
 
-## Características incluidas en v1
+## Características incluidas
 
-- **Escena 3D minimalista**: avatar humanoide de formas simples con jerarquía de huesos estándar (`Hips`, `Spine`, `Chest`, `Neck`, `Head`, hombros, brazos y piernas) preparada para migrar luego a `.glb` / `.vrm`.
+- **Escena de silueta luminosa**: silueta **Hombre** / **Mujer** con selector de paleta **Austral** / **Chakras**, brazos siempre abiertos hacia los costados y contorno reactivo a 32 bandas reales de frecuencia.
 - **Modo Relato**:
   - Muestra el párrafo de prueba y reproduce el clip local [`public/audio/relato-viajera.wav`](public/audio/relato-viajera.wav) a través de `HTMLAudioElement` → `AnalyserNode`.
   - Sincroniza la energía de la voz con cues locales de dirección actoral (`calm`, `attentive`, `tension`/`cautious`) y vuelve automáticamente a `idle` al terminar.
