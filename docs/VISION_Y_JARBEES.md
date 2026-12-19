@@ -22,6 +22,25 @@ La referencia musical de Bear y LHDance inspira la respuesta al sonido. La anima
 
 ## Punto de partida comprobable
 
+El piloto actual es [El Ser Uno](../public/relato/el-ser-uno-libro-1.json), con 30 fragmentos y 7 min 18 s nominales. La primera reproducción con voz conserva el criterio anterior (es-AR y luego español) y guarda identificador, nombre e idioma en el almacenamiento local del navegador. Si falta la voz guardada, se detiene. No cambiarla sin pedido explícito de Ignacio. Otro perfil, puerto o dominio no comparte esa selección.
+
+### Maquetador en Pages
+
+Usar el cliente autenticado de JarBees para enviar `POST /api/jarbees/producer/episodes` con `{"documentId":42,"focus":"el viaje de regreso"}`. El enfoque es opcional. Guardar la respuesta JSON e importarla en Relato. El GET de la misma ruta con `/42` reconstruye el borrador base desde la ficha, sin recuperar ediciones. Guardarlas en el equipo.
+
+Escuchar la voz y editar en JarBees Producer. Descargar la solicitud aprobada para narración. Solo tras verificar la equivalencia de voz, configurar en el servidor `PRODUCER_BROWSER_URI` con el identificador de la solicitud y `PRODUCER_EDGE_VOICE` con el nombre Edge correspondiente. El texto de locución se envía a Edge TTS en línea. Sin equivalencia, usar un archivo local de la voz original.
+
+Enviar la solicitud JSON a `POST /api/jarbees/producer/episodes/42/narration` (usar `pilot` para el episodio integrado). Importar la respuesta JSON con el mismo selector. Revisar diferencias, audio y animación. La aprobación de montaje habilita la exportación manual en el navegador. No se sube a YouTube. No guardar credenciales ni archivos privados en este repositorio.
+
+### Plan de producción a futuro
+
+Probar estas rutas nuevas con un capítulo antes de producir un libro entero.
+
+1. `POST /jarvis/producer/episodes` recibe documento, secciones, enfoque y duración. Reutiliza la síntesis documental y el modelo local. Devuelve un borrador editable con referencias por fragmento y distingue libro, interpretación y analogías.
+2. `POST /jarvis/producer/episodes/:id/narration` recibe la revisión aprobada y la voz verificada. Sintetiza por fragmento y conserva la ortografía original para subtítulos. Una voz del navegador puede no existir en Edge TTS. Detener el trabajo si no hay equivalencia confirmada. El servicio general permite sustitución por SAPI y necesita una opción estricta para este flujo.
+3. `GET /jarvis/producer/episodes/:id` devuelve estado, audio, guion v2 y discrepancias de la transcripción con Whisper. Acumular duraciones reales y pausas para ajustar escenas y pistas internas. Revisar nombres de oído, incluso si coincide la transcripción.
+4. `POST /jarvis/producer/episodes/:id/render` genera el video por secciones. Usar formas conocidas y solicitar imágenes o recursos de Blender donde aclaren una idea. Precalcular las bandas de frecuencia del audio definitivo. Revisar sincronía al inicio, en el medio y al final. Mantener la publicación separada.
+
 [La segunda silueta](../public/relato/guion.json) es una ficción original de 75 segundos y ocho fragmentos inspirada en el tema del cuerpo astral. La figura luminosa aparece, se separa del cuerpo dormido y se eleva. Es una representación ilustrativa de una idea, no una cita ni una afirmación científica.
 
 - [player.mjs](../public/relato/player.mjs) reproduce, permite saltar entre escenas y exporta WebM en tiempo real con audio local. La voz del navegador sirve para ensayar y queda fuera de la grabación.

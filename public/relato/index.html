@@ -38,12 +38,21 @@ summary{cursor:pointer;color:#dff6f1;font-weight:600}
 <canvas width="1280" height="720" aria-label="Relato ilustrado con subtítulos"></canvas>
 <section><button id="play">▶ Reproducir</button><button id="reset">Inicio</button>
 <input type="range" id="seek" aria-label="Posición" min="0" value="0" step="0.01">
-<time></time><label><input type="checkbox" id="voice" checked>Voz del navegador</label></section>
+<time></time><label><input type="checkbox" id="voice" checked><span id="voice-name">Voz del navegador</span></label></section>
 <nav aria-label="Escenas"></nav>
 <p id="status" role="status">Preparando la escena…</p>
 <details><summary>Usar narración propia y exportar WebM</summary>
 <p>Elegí un audio completo (por ejemplo, el generado por JarBees). La escena se ajusta a su duración. La exportación en tiempo real incluye el audio cargado y los subtítulos. Mantené esta pestaña visible hasta el final.</p>
-<footer><input aria-label="Narración" id="file" type="file" accept="audio/*"><button id="export" disabled>Exportar WebM</button><button id="clear">Volver a voz del navegador</button></footer>
+<footer><input aria-label="Narración" id="file" type="file" accept="audio/*"><label><input type="checkbox" id="approved"> Apruebo este montaje y su audio</label><button id="export" disabled>Exportar WebM</button><button id="clear">Volver a voz del navegador</button></footer>
+</details>
+<details><summary>JarBees Producer · Revisar guion</summary>
+<p>Editá los fragmentos y aplicá los cambios antes de escuchar. Se descartará el audio anterior. Guardá el borrador antes de cerrar.</p>
+<div id="editor"></div>
+<button id="apply">Aplicar cambios</button>
+<button id="save">Guardar borrador</button>
+<button id="request">Aprobar para narración y descargar solicitud</button>
+<p>La solicitud contiene el texto y la voz. Enviarla a JarBees usa Edge TTS en línea. Importá la respuesta con el selector de guion JSON. La aprobación del video es independiente.</p>
+<div id="review"></div>
 </details>
 <p id="story-note">Ejercicio de ficción inspirado en la tradición teosófica. El texto es original y no reproduce un pasaje del libro.</p>
 <div class="copyright-notice" role="contentinfo">

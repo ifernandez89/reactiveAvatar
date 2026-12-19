@@ -1,5 +1,7 @@
 import { prepareSpokenText, validate } from './timeline.mjs';
 import { draw } from './scene.mjs';
+import { narrationVoice } from './voice.mjs';
+import { assemble } from './producer.mjs';
 
 const $ = (s) => document.querySelector(s);
 const status = (msg) => ($('#status').textContent = msg);
@@ -88,23 +90,6 @@ async function init() {
     return live;
   }
 
-  let cachedVoice = null;
-  function pickDefaultVoice() {
-    if (!speech) return null;
-    const voices = speech.getVoices();
-    if (!voices.length) return cachedVoice;
-    // Conserva la voz femenina predeterminada en español (es-AR prioritaria, luego es*).
-    cachedVoice =
-      voices.find((v) => v.lang.toLowerCase() === 'es-ar') ||
-      voices.find((v) => v.lang.toLowerCase().startsWith('es')) ||
-      null;
-    return cachedVoice;
-  }
-  if (speech) {
-    pickDefaultVoice();
-    speech.addEventListener?.('voiceschanged', pickDefaultVoice);
-  }
-
   function paint() {
     if (!script) return;
     const i = draw(ctx, script, t, audioLevels());
@@ -114,15 +99,28 @@ async function init() {
     last = i;
     buttons.forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
     if (running && !audio && voice.checked && speech && t < script.duration) {
+      let chosen;
+      try {
+        chosen = narrationVoice(speech.getVoices(), window.localStorage);
+      } catch {
+        status('No se pudo conservar la voz. Habilitá el almacenamiento local para narrar.');
+        stop();
+        return;
+      }
+      if (!chosen) {
+        status('Voz no disponible. Volvé a intentar cuando se cargue o usá subtítulos.');
+        stop();
+        return;
+      }
+      $('#voice-name').textContent = chosen.name;
       if (speech.speaking || speech.pending) speech.cancel();
       const token = ++speechToken;
       speechBusy = true;
       speechHoldUntil = 0;
       speechStartedAt = performance.now();
       const u = new SpeechSynthesisUtterance(prepareSpokenText(script.cues[i]));
-      const chosen = pickDefaultVoice();
       u.voice = chosen;
-      u.lang = chosen?.lang || 'es-AR';
+      u.lang = chosen.lang;
       u.onend = () => {
         if (token !== speechToken) return;
         speechBusy = false;
@@ -175,6 +173,7 @@ async function init() {
       t = Math.min(script.duration, nextT);
     }
     paint();
+    if (!running) return;
     const stillSpeakingEnd =
       !audio &&
       voice.checked &&
@@ -226,6 +225,20 @@ async function init() {
     if (recording) abortExport();
     stop();
     const validated = validate(rawScript);
+    if (audio) resetAudio();
+    $('#approved').checked = false;
+    $('#review').replaceChildren();
+    $('#editor').replaceChildren(...validated.cues.map((cue,i) => {
+      const row = document.createElement('label');
+      row.textContent = (i+1) + ' · ' + cue.label;
+      const input = document.createElement('textarea');
+      input.style.cssText = 'display:block;width:98%;margin:6px 0 16px;padding:8px';
+      input.rows = 4;
+      input.value = cue.text;
+      input.oninput = () => { $('#approved').checked = false; };
+      row.append(input);
+      return row;
+    }));
     script = validated;
 
     const series = (script.series || (script.version === 1 ? 'VISLUMBRE' : 'RELATO')).toUpperCase();
@@ -282,13 +295,55 @@ async function init() {
     loadBuiltInStory(storySelect.value).catch((e) => status(e.message));
   };
 
+  function edited() {
+    const copy = structuredClone(script);
+    $('#editor').querySelectorAll('textarea').forEach((input,i) => {
+      const cue = copy.cues[i];
+      if (cue.text !== input.value.trim()) {
+        cue.text = input.value.trim();
+        delete cue.spoken;
+      }
+    });
+    return validate(copy);
+  }
+
+  for (const action of ['apply','save','request']) {
+    $('#' + action).onclick = () => {
+      try {
+        const draft = edited();
+        if (action === 'apply') return applyScript(draft, 'Edición local');
+        let payload = draft;
+        if (action === 'request') {
+          if (draft.version !== 2) throw Error('Producer requiere guion v2');
+          const selected = speech && narrationVoice(speech.getVoices(),localStorage);
+          if (!selected) throw Error('Voz no disponible');
+          for (const cue of draft.cues) cue.spoken = prepareSpokenText(cue);
+          payload = {script:draft, voiceURI:selected.voiceURI, approveNarration:true};
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+        a.download = slugify(draft.title) + '-' + action + '.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href),60000);
+      } catch (e) { status(e.message); }
+    };
+  }
+
   scriptFile.onchange = async () => {
     const f = scriptFile.files?.[0];
     if (!f) return;
     try {
       const text = await f.text();
       const parsed = JSON.parse(text);
-      applyScript(parsed, f.name);
+      if (parsed.clips) {
+        const selected = speech && narrationVoice(speech.getVoices(),localStorage);
+        if (!selected || selected.voiceURI !== parsed.voiceURI) throw Error('La voz no coincide');
+        const mix = assemble(parsed);
+        applyScript(mix.script,f.name);
+        loadAudio(new File([mix.audio],'JarBees.wav',{type:'audio/wav'}));
+        $('#review').innerText = parsed.voice + '\n' + parsed.clips.map((c,i) =>
+          (i+1) + (c.review ? ' · Revisar · ' : ' · ') + c.transcript).join('\n');
+      } else applyScript(parsed, f.name);
     } catch (e) {
       status(`Guion JSON inválido (${f.name}): ${e.message}`);
     } finally {
@@ -297,6 +352,8 @@ async function init() {
   };
 
   function resetAudio() {
+    $('#approved').checked = false;
+    $('#review').replaceChildren();
     stop();
     source?.disconnect();
     source = null;
@@ -318,6 +375,10 @@ async function init() {
   file.onchange = () => {
     const f = file.files[0];
     if (!f) return;
+    loadAudio(f);
+  };
+
+  function loadAudio(f) {
     resetAudio();
     const clip = new Audio(URL.createObjectURL(f));
     audio = clip;
@@ -347,7 +408,7 @@ async function init() {
   };
 
   function lock(on) {
-    for (const el of document.querySelectorAll('button,input,select')) el.disabled = on;
+    for (const el of document.querySelectorAll('button,input,select,textarea')) el.disabled = on;
     voice.disabled = on || !!audio || !speech;
     $('#export').disabled = !audio || !canRecord;
     $('#export').textContent = on ? 'Cancelar exportación' : 'Exportar WebM';
@@ -366,6 +427,9 @@ async function init() {
   $('#export').onclick = async () => {
     if (recording) return abortExport();
     if (!script || !audio) return;
+    if (!$('#approved').checked) return status('Primero aprobá el montaje y su audio.');
+    if ([...$('#editor').querySelectorAll('textarea')].some((v,i) => v.value !== script.cues[i].text))
+      return status('Hay cambios pendientes en el guion.');
     stop();
     jump(0);
     let stream;

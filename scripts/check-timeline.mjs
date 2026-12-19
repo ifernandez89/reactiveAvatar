@@ -1,4 +1,31 @@
 import test from 'node:test';
+import { assemble } from '../public/relato/producer.mjs';
+
+test('montaje WAV ajusta escenas, pausas y tiempos sin modificar el original', async () => {
+  const wav = Buffer.alloc(48044);
+  wav.write('RIFF'); wav.write('WAVEfmt ',8);
+  wav.writeUInt32LE(16,16); wav.writeUInt32LE(65537,20);
+  wav.writeUInt32LE(24000,24); wav.writeUInt16LE(16,34);
+  wav.write('data',36); wav.writeUInt32LE(48000,40);
+  const clips = libro1.cues.map(() => ({wav:wav.toString('base64')}));
+  const mix = assemble({script:libro1,clips});
+  assert.equal(mix.script.cues[1].at,1.38);
+  assert.equal(mix.audio.size,44+48000*mix.script.duration);
+  assert.equal(libro1.duration,438);
+  assert.throws(() => assemble({script:libro1,clips:[]}));
+});
+import { narrationVoice } from '../public/relato/voice.mjs';
+
+test('la voz elegida persiste aunque se reordenen o desaparezcan voces', () => {
+  const data = new Map();
+  const storage = { getItem: k => data.get(k) ?? null, setItem: (k,v) => data.set(k,v) };
+  const a = { name: 'A', lang: 'es-AR', voiceURI: 'a' };
+  const b = { name: 'B', lang: 'es-ES', voiceURI: 'b' };
+  assert.equal(narrationVoice([], storage), undefined);
+  assert.equal(narrationVoice([b,a], storage), a);
+  assert.equal(narrationVoice([{ ...a, voiceURI: 'c' },a], storage), a);
+  assert.equal(narrationVoice([b], storage), undefined);
+});
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { frame, prepareSpokenText, validate } from '../public/relato/timeline.mjs';

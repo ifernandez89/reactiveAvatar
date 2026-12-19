@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19 · JarBees Producer
+
+- Revisión del episodio piloto y conservación local de la voz del navegador.
+- Editor por fragmentos, descarga de borradores y solicitudes de narración.
+- Montaje WAV con reajuste de pistas, revisión de transcripciones y aprobación explícita antes de exportar WebM.
+
 Todos los cambios relevantes de **Avatar Reactivo** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Sin publicar · 2026-12-19
