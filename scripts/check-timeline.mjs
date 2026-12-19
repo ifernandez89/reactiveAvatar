@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { frame, validate } from '../public/relato/timeline.mjs';
 import {
+  POSES,
   SHAPES,
   buildShape,
   morphShapes,
+  normalizePose,
   normalizeShape,
   parseSvgPath,
   resolveChakra,
@@ -23,6 +25,9 @@ const v2 = validate(
 
 const pulso = validate(
   JSON.parse(readFileSync(new URL('../public/relato/pulso-geometrias.json', import.meta.url), 'utf8'))
+);
+const libro1 = validate(
+  JSON.parse(readFileSync(new URL('../public/relato/el-ser-uno-libro-1.json', import.meta.url), 'utf8'))
 );
 
 test('pulso: chakras por nombre, elemento, color o número', () => {
@@ -87,6 +92,38 @@ test('pulso: siluetas humanoides cerradas, simétricas y con pies en el suelo', 
   const lotusYs = lotus.polys[0].pts.map((p) => p[1]);
   assert.ok(Math.max(...lotusYs) > -0.1 && Math.max(...lotusYs) < 0.1, 'loto apoyado en y=0');
   assert.ok(Math.min(...lotusYs) > -1.65 && Math.min(...lotusYs) < -1.35, 'loto más bajo que de pie');
+
+  // Todas las plantillas de poses (caminar, correr, saltar, acostado, volar, loto, arrodillado, abierto)
+  assert.equal(normalizePose('caminar'), 'walk');
+  assert.equal(normalizePose('correr'), 'run');
+  assert.equal(normalizePose('saltar'), 'jump');
+  assert.equal(normalizePose('acostado'), 'lie');
+  assert.equal(normalizePose('volar'), 'fly');
+  assert.equal(normalizePose('arrodillado'), 'kneel');
+  assert.equal(normalizePose('despertar'), 'open');
+  for (const kind of ['man', 'woman']) {
+    for (const pose of POSES) {
+      const g = buildShape(kind, { pose, time: 1.7 });
+      assert.equal(g.chakraPoints.length, 7, `${kind}:${pose} chakras`);
+      assert.ok(g.polys[0].pts.length > 40, `${kind}:${pose} contorno`);
+      for (const [x, y] of g.polys[0].pts) assert.ok(Number.isFinite(x) && Number.isFinite(y));
+    }
+  }
+  const lieGeo = buildShape('man', { pose: 'acostado' });
+  const lieXs = lieGeo.polys[0].pts.map((p) => p[0]);
+  const lieYs = lieGeo.polys[0].pts.map((p) => p[1]);
+  assert.ok(Math.max(...lieXs) - Math.min(...lieXs) > Math.max(...lieYs) - Math.min(...lieYs), 'acostado es horizontal');
+});
+
+test('libro 1: El Ser Uno valida completo y reconstruye cualquier instante al retroceder', () => {
+  assert.equal(libro1.duration, 360);
+  assert.equal(libro1.cues.length, 29);
+  libro1.cues.forEach((c, i) => assert.equal(frame(libro1, c.at).index, i));
+  const f1 = frame(libro1, 175);
+  const f2 = frame(libro1, 275);
+  assert.ok(f1.entities.some((e) => e.id === 'p5-tera' && e.opacity > 0.9));
+  assert.ok(f2.entities.some((e) => e.id === 'p8-puente' && e.opacity > 0.9));
+  assert.deepEqual(frame(libro1, 175), f1);
 });
 
 test('pulso: morphing suave entre formas y carga de contornos SVG', () => {

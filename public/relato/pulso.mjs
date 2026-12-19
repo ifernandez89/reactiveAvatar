@@ -496,9 +496,8 @@ function profile(ws, ts, t) {
   return ws[ws.length - 1];
 }
 
-function bodyHalf(B, arm, leg, breath, poseName) {
+function bodyHalf(B, arm, leg, breath, poseName, legScale = 1) {
   const pts = [];
-  const seated = poseName === 'meditate';
   const endAng = Math.acos(clamp(B.neck / B.headR, 0, 1));
   for (let k = 0; k <= 8; k++) {
     const a = -Math.PI / 2 + ((endAng + Math.PI / 2) * k) / 8;
@@ -507,8 +506,8 @@ function bodyHalf(B, arm, leg, breath, poseName) {
   pts.push([B.neck, B.neckY]);
   pts.push([B.shoulder * 0.62, B.shoulderY + 0.02 - breath]);
 
-  // Brazo: ángulo medido desde la vertical (0 = colgando, π/2 = horizontal).
-  const th = lerp(0.26, 2.45, clamp(arm, 0, 1));
+  // Brazo: ángulo medido desde la vertical (0 = colgando afuera, π/2 = horizontal).
+  const th = lerp(0.32, 2.45, clamp(arm, 0, 1));
   const P = [B.armX, B.armY - breath];
   let d = [Math.sin(th), Math.cos(th)];
   let n = [d[1], -d[0]];
@@ -518,28 +517,36 @@ function bodyHalf(B, arm, leg, breath, poseName) {
   pts.push([hand[0] + d[0] * B.hand * 0.9 + n[0] * B.hand * 0.75, hand[1] + d[1] * B.hand * 0.9 + n[1] * B.hand * 0.75]);
   pts.push([hand[0] + d[0] * B.hand * 1.55, hand[1] + d[1] * B.hand * 1.55]);
   pts.push([hand[0] + d[0] * B.hand * 0.9 - n[0] * B.hand * 0.75, hand[1] + d[1] * B.hand * 0.9 - n[1] * B.hand * 0.75]);
-  for (const t of [1, 0.66, 0.33, 0.12]) pts.push(at(P, t, B.armLen, profile(B.armW, ARM_T, t), -1));
+  for (const t of [1, 0.66, 0.33, 0.14]) pts.push(at(P, t, B.armLen, profile(B.armW, ARM_T, t), -1));
   pts.push([B.pitX, B.pitY]);
   for (const [x, y] of B.torso) pts.push([x + (y < -1.15 ? breath * 0.6 : 0), y]);
 
-  if (seated) {
+  if (poseName === 'meditate') {
     // Postura de loto / meditación: piernas cruzadas apoyadas en y = 0 tras desplazar +0.46.
     const kneeX = B.legX + 0.36;
     pts.push([kneeX * 0.78, -0.74], [kneeX, -0.58], [kneeX + 0.03, -0.49], [kneeX * 0.72, -0.46], [0.16, -0.46], [0, -0.46]);
     return pts.map(([x, y]) => [x, y + 0.46]);
   }
 
+  if (poseName === 'kneel') {
+    // Postura arrodillada / recogimiento: rodillas flexionadas apoyadas en y = 0 tras desplazar +0.40.
+    const kneeX = B.legX + 0.15;
+    pts.push([kneeX * 1.05, -0.68], [kneeX, -0.46], [kneeX * 0.85, -0.40], [0.06, -0.40], [0, -0.44]);
+    return pts.map(([x, y]) => [x, y + 0.40]);
+  }
+
   // Pierna
-  const ph = lerp(0.03, 0.42, clamp(leg, 0, 1));
+  const ph = lerp(0.05, 0.50, clamp(leg, 0, 1));
   const Q = [B.legX, B.legY];
+  const L = B.legLen * legScale;
   d = [Math.sin(ph), Math.cos(ph)];
   n = [d[1], -d[0]];
-  for (const t of [0.12, 0.45, 0.7, 1]) pts.push(at(Q, t, B.legLen, profile(B.legW, LEG_T, t), 1));
-  const foot = [Q[0] + d[0] * B.legLen, Q[1] + d[1] * B.legLen];
+  for (const t of [0.12, 0.45, 0.7, 1]) pts.push(at(Q, t, L, profile(B.legW, LEG_T, t), 1));
+  const foot = [Q[0] + d[0] * L, Q[1] + d[1] * L];
   pts.push([foot[0] + d[0] * B.foot * 0.8 + n[0] * B.foot * 1.1, foot[1] + d[1] * B.foot * 0.8 + n[1] * B.foot * 1.1]);
   pts.push([foot[0] + d[0] * B.foot * 1.35, foot[1] + d[1] * B.foot * 1.35]);
   pts.push([foot[0] + d[0] * B.foot * 0.8 - n[0] * B.foot * 0.6, foot[1] + d[1] * B.foot * 0.8 - n[1] * B.foot * 0.6]);
-  for (const t of [1, 0.7, 0.45, 0.14]) pts.push(at(Q, t, B.legLen, profile(B.legW, LEG_T, t), -1));
+  for (const t of [1, 0.7, 0.45, 0.14]) pts.push(at(Q, t, L, profile(B.legW, LEG_T, t), -1));
   pts.push([0, B.crotchY]);
   return pts;
 }
@@ -575,31 +582,158 @@ function smoothClosed(ctrl, step = 0.03) {
   return out;
 }
 
-function normalizePose(p) {
-  const k = norm(p ?? '');
-  if (['meditate', 'meditacion', 'meditando', 'loto', 'lotus', 'sentado', 'sentada'].includes(k)) return 'meditate';
-  if (['walk', 'walking', 'caminar', 'caminando'].includes(k)) return 'walk';
-  return 'stand';
+export const POSES = ['stand', 'walk', 'run', 'jump', 'lie', 'fly', 'meditate', 'kneel', 'open'];
+
+const POSE_ALIASES = {
+  stand: ['stand', 'pie', 'parado', 'parada', 'reposo', 'idle'],
+  walk: ['walk', 'walking', 'caminar', 'caminando', 'paso'],
+  run: ['run', 'running', 'correr', 'corriendo', 'carrera'],
+  jump: ['jump', 'jumping', 'saltar', 'saltando', 'salto'],
+  lie: ['lie', 'lying', 'acostado', 'acostada', 'acostarse', 'dormir', 'dormido', 'dormida', 'descansar', 'horizontal'],
+  fly: ['fly', 'flying', 'volar', 'volando', 'vuelo', 'flotar', 'flotando', 'elevarse', 'ascender', 'levitar'],
+  meditate: ['meditate', 'meditacion', 'meditando', 'meditar', 'loto', 'lotus', 'sentado', 'sentada'],
+  kneel: ['kneel', 'kneeling', 'arrodillado', 'arrodillada', 'rodillas', 'reverencia', 'caida'],
+  open: ['open', 'abierto', 'abierta', 'despertar', 'expansion', 'vitruvio'],
+};
+const POSE_LOOKUP = new Map();
+for (const [id, names] of Object.entries(POSE_ALIASES)) names.forEach((n) => POSE_LOOKUP.set(n, id));
+
+export function normalizePose(p) {
+  return POSE_LOOKUP.get(norm(p ?? '')) ?? 'stand';
+}
+
+function transformPt(pt, { tilt = 0, pivotY = -1.0, shiftX = 0, shiftY = 0, lie = false }) {
+  let [x, y] = pt;
+  if (lie) {
+    // Rotación -90° alrededor de (0, -1): cabeza a la izquierda, pies a la derecha, apoyado en y = 0.
+    const dx = x;
+    const dy = y - pivotY;
+    x = dy;
+    y = -dx - 0.34;
+    return [x + shiftX, y + shiftY];
+  }
+  if (tilt) {
+    const dx = x;
+    const dy = y - pivotY;
+    const c = Math.cos(tilt);
+    const s = Math.sin(tilt);
+    x = dx * c - dy * s;
+    y = pivotY + dx * s + dy * c;
+  }
+  return [x + shiftX, y + shiftY];
+}
+
+/**
+ * Construye la silueta humanoide + puntos transformados de chakras para cualquier pose plantilla:
+ * `stand`, `walk`, `run`, `jump`, `lie`, `fly`, `meditate`, `kneel`, `open`.
+ */
+export function humanoidGeometry(kind, pose = {}) {
+  const B = BODY[kind] || BODY.man;
+  const mode = normalizePose(pose.pose);
+  const time = pose.time ?? 0;
+  const breath = pose.breath ?? 0;
+
+  let armR = pose.armR ?? pose.arms;
+  let armL = pose.armL ?? pose.arms;
+  let legR = pose.legs;
+  let legL = pose.legs;
+  let legScaleR = 1;
+  let legScaleL = 1;
+  let tilt = 0;
+  let shiftY = 0;
+  let chakraShift = 0;
+
+  if (mode === 'walk') {
+    const cyc = Math.sin(time * 5.2);
+    armR = armR ?? clamp(0.24 + cyc * 0.17, 0.08, 0.9);
+    armL = armL ?? clamp(0.24 - cyc * 0.17, 0.08, 0.9);
+    legR = legR ?? clamp(0.32 - cyc * 0.18, 0.08, 0.85);
+    legL = legL ?? clamp(0.32 + cyc * 0.18, 0.08, 0.85);
+    legScaleR = 1 - Math.max(0, cyc) * 0.07;
+    legScaleL = 1 - Math.max(0, -cyc) * 0.07;
+    shiftY = -Math.abs(cyc) * 0.035;
+    tilt = 0.04;
+  } else if (mode === 'run') {
+    const cyc = Math.sin(time * 8.6);
+    armR = armR ?? clamp(0.42 + cyc * 0.30, 0.12, 0.95);
+    armL = armL ?? clamp(0.42 - cyc * 0.30, 0.12, 0.95);
+    legR = legR ?? clamp(0.52 - cyc * 0.32, 0.12, 0.95);
+    legL = legL ?? clamp(0.52 + cyc * 0.32, 0.12, 0.95);
+    legScaleR = 1 - Math.max(0, cyc) * 0.16;
+    legScaleL = 1 - Math.max(0, -cyc) * 0.16;
+    shiftY = -0.04 - Math.abs(cyc) * 0.11;
+    tilt = 0.15;
+  } else if (mode === 'jump') {
+    const hop = Math.abs(Math.sin(time * 3.4));
+    armR = armR ?? clamp(0.72 + hop * 0.22, 0.2, 1);
+    armL = armL ?? clamp(0.72 + hop * 0.22, 0.2, 1);
+    legR = legR ?? clamp(0.36 + hop * 0.28, 0.15, 0.85);
+    legL = legL ?? clamp(0.36 + hop * 0.28, 0.15, 0.85);
+    legScaleR = 0.96 - hop * 0.12;
+    legScaleL = 0.96 - hop * 0.12;
+    shiftY = -0.14 - hop * 0.24;
+  } else if (mode === 'fly') {
+    const hover = Math.sin(time * 2.1);
+    armR = armR ?? clamp(0.58 + 0.09 * Math.sin(time * 2.8), 0.25, 0.92);
+    armL = armL ?? clamp(0.58 + 0.09 * Math.sin(time * 2.8), 0.25, 0.92);
+    legR = legR ?? 0.12;
+    legL = legL ?? 0.14;
+    legScaleL = 0.94;
+    shiftY = -0.16 - 0.08 * hover;
+    tilt = 0.20 + 0.05 * Math.sin(time * 1.4);
+  } else if (mode === 'lie') {
+    armR = armR ?? 0.06;
+    armL = armL ?? 0.06;
+    legR = legR ?? 0.08;
+    legL = legL ?? 0.08;
+  } else if (mode === 'meditate') {
+    armR = armR ?? 0.24;
+    armL = armL ?? 0.24;
+    legR = legR ?? 0.2;
+    legL = legL ?? 0.2;
+    chakraShift = 0.46;
+  } else if (mode === 'kneel') {
+    armR = armR ?? 0.14;
+    armL = armL ?? 0.14;
+    legR = legR ?? 0.18;
+    legL = legL ?? 0.18;
+    chakraShift = 0.40;
+  } else if (mode === 'open') {
+    armR = armR ?? 0.78;
+    armL = armL ?? 0.78;
+    legR = legR ?? 0.52;
+    legL = legL ?? 0.52;
+  } else {
+    armR = armR ?? 0.15;
+    armL = armL ?? 0.15;
+    legR = legR ?? 0.20;
+    legL = legL ?? 0.20;
+  }
+
+  const right = bodyHalf(B, armR, legR, breath, mode, legScaleR);
+  const left = bodyHalf(B, armL, legL, breath, mode, legScaleL).map(([x, y]) => [-x, y]);
+  const ctrl = right.concat(left.slice(1, -1).reverse());
+  const xform = { tilt, shiftY, lie: mode === 'lie' };
+  const pts = smoothClosed(ctrl).map((p) => transformPt(p, xform));
+  const baseCenter = [0, mode === 'meditate' ? -0.78 : mode === 'kneel' ? -0.82 : -1.05];
+  const center = transformPt(baseCenter, xform);
+  const chakraPoints = CHAKRA_HEIGHTS.map((h) => transformPt([0, h + chakraShift], xform));
+  return {
+    pts,
+    center,
+    chakraPoints,
+    pose: mode,
+    seated: mode === 'meditate' || mode === 'kneel',
+    horizontal: mode === 'lie',
+  };
 }
 
 /**
  * Silueta humanoide cerrada. `pose` admite arms/armL/armR (0 colgando → 1 arriba),
- * legs (0 juntas → 1 abiertas), breath (respiración) y pose ('stand' | 'meditate' | 'walk').
+ * legs (0 juntas → 1 abiertas), breath (respiración) y pose (ver `POSES`).
  */
 export function humanoidContour(kind, pose = {}) {
-  const B = BODY[kind] || BODY.man;
-  const mode = normalizePose(pose.pose);
-  const swing = mode === 'walk' ? Math.sin((pose.time ?? 0) * 5.2) : 0;
-  const defaultArms = mode === 'meditate' ? 0.24 : 0.15;
-  const arms = pose.arms ?? defaultArms;
-  const armR = pose.armR ?? clamp(arms + swing * 0.14, 0, 1);
-  const armL = pose.armL ?? clamp(arms - swing * 0.14, 0, 1);
-  const legs = pose.legs ?? (mode === 'walk' ? 0.28 + Math.abs(swing) * 0.22 : 0.2);
-  const breath = pose.breath ?? 0;
-  const right = bodyHalf(B, armR, legs, breath, mode);
-  const left = bodyHalf(B, armL, legs, breath, mode).map(([x, y]) => [-x, y]);
-  const ctrl = right.concat(left.slice(1, -1).reverse());
-  return smoothClosed(ctrl);
+  return humanoidGeometry(kind, pose).pts;
 }
 
 /** Altura (en unidades del cuerpo) de cada chakra sobre la línea media. */
@@ -732,14 +866,17 @@ export function buildShape(name, { time = 0, spin = 1, arms, armL, armR, legs, b
   }
   const id = normalizeShape(name);
   if (id === 'man' || id === 'woman') {
-    const seated = normalizePose(pose) === 'meditate';
+    const h = humanoidGeometry(id, { arms, armL, armR, legs, breath, pose, time });
     return {
       id,
       human: true,
-      seated,
-      polys: [{ pts: humanoidContour(id, { arms, armL, armR, legs, breath, pose, time }), closed: true }],
+      seated: h.seated,
+      horizontal: h.horizontal,
+      pose: h.pose,
+      polys: [{ pts: h.pts, closed: true }],
       dots: [],
-      center: [0, seated ? -0.78 : -1.05],
+      center: h.center,
+      chakraPoints: h.chakraPoints,
     };
   }
   if (SOLIDS.includes(id)) return { id, human: false, seated: false, solid: true, center: [0, 0], ...shape3D(id, time, spin) };
@@ -797,6 +934,7 @@ export function morphShapes(geoA, geoB, t) {
     id: k < 0.5 ? geoA.id : geoB.id,
     human: geoA.human || geoB.human,
     seated: k < 0.5 ? geoA.seated : geoB.seated,
+    chakraPoints: geoB.chakraPoints || geoA.chakraPoints,
     solid: false,
     polys: [{ pts, closed: true }],
     dots: [],
@@ -924,7 +1062,7 @@ export function drawPulse(c, ent, time, levels) {
     geo = morphShapes(geo, targetGeo, morph);
   }
   const isHuman = geo.human;
-  const chakraShift = geo.seated ? 0.46 : 0;
+  const chakraPoints = geo.chakraPoints || CHAKRA_HEIGHTS.map((h) => [0, h]);
 
   let chakra = ent.chakra === 'austral' ? null : resolveChakra(ent.chakra ?? ent.element);
   if (chakra === null && ent.chakra === undefined && ent.element === undefined) chakra = defaultChakraForShape(id);
@@ -985,22 +1123,23 @@ export function drawPulse(c, ent, time, levels) {
     }
   }
 
-  // Chakras sobre la línea media del cuerpo.
+  // Chakras sobre la línea media del cuerpo (adaptados a cualquier pose, incluso horizontal o volando).
   if (isHuman && ent.chakras !== false && ent.chakras !== 'none') {
     const showAll = ent.chakras === 'all';
-    CHAKRA_HEIGHTS.forEach((h, i) => {
+    chakraPoints.forEach(([px, py], i) => {
       const weight = chakra === null ? 0 : Math.max(0, 1 - Math.abs(chakra - i));
       if (!showAll && weight <= 0.01) return;
       const col = chakraColor(i);
-      const y = (h + chakraShift) * size;
+      const x = px * size;
+      const y = py * size;
       const r = size * (0.035 + 0.04 * weight * (1 + 0.6 * energy));
-      const halo = c.createRadialGradient(0, y, 0, 0, y, r * 3.2);
+      const halo = c.createRadialGradient(x, y, 0, x, y, r * 3.2);
       halo.addColorStop(0, css(lighten(col, 0.5), (showAll ? 0.35 : 0) + 0.65 * weight));
       halo.addColorStop(0.35, css(col, (showAll ? 0.18 : 0) + 0.4 * weight));
       halo.addColorStop(1, css(col, 0));
       c.fillStyle = halo;
       c.beginPath();
-      c.arc(0, y, r * 3.2, 0, TAU);
+      c.arc(x, y, r * 3.2, 0, TAU);
       c.fill();
     });
   }

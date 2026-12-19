@@ -11,6 +11,12 @@ Todos los cambios relevantes de **Avatar Reactivo** se documentan en este archiv
   - Selector en vivo de silueta (**Hombre** / **Mujer**) y paleta (**Austral** / **Chakras**), conservando el anillo de 6 nodos luminosos reactivos y el manejo estricto de CORS.
 
 ### Agregado
+- **Episodio 01 · Libro I — El Ser Uno: Los Arcanos de Thoth** (`public/relato/el-ser-uno-libro-1.json`):
+  - Primer guion completo (29 fragmentos, 6 minutos) basado en la síntesis temática del Libro I, puesto como relato principal por defecto en `public/relato/index.html` y enlazado desde `index.html`.
+  - Recorre el Principio Único, las siete manifestaciones, El Ser Uno como organismo viviente, las nueve dimensiones con su correspondencia corporal, nimeos y energías-pensamientos, Ayaplianos y T·E·R·A, la Gran Distorsión y los siete mundos aislados, Luzbel y la sombra universal, ser energético (evolución vs. elevación), los tres pilares (Conocimiento, Entendimiento, Amor) y el cierre filosófico.
+- **Plantillas completas de poses humanoides en Pulso Austral** (`public/relato/pulso.mjs`):
+  - 9 poses reutilizables para `hombre` y `mujer` (aceptando español e inglés): `stand` (`pie`), `walk` (`caminar`), `run` (`correr`), `jump` (`saltar`), `lie` (`acostado`), `fly` (`volar`), `meditate` (`loto`), `kneel` (`arrodillado`) y `open` (`despertar`), con los 7 chakras alineados automáticamente en cualquier inclinación u orientación (incluso horizontal o en vuelo).
+  - Ajuste automático de subtítulos en `public/relato/scene.mjs` (2 o 3 líneas sin recortes) y barra de capítulos con desplazamiento para guiones extensos.
 - **Pulso Austral 2D** (`public/relato/pulso.mjs`), portado de la escena homónima de AetherWalls sin la línea naranja de eco:
   - Nueva entidad `pulse` (y soporte `style: "pulse"` en `person`) con catálogo de 25 formas en español e inglés: básicas, geometría sagrada (`vesica`, semilla/flor de la vida, Metatrón), sólidos platónicos 3D girando + merkaba + esfera, siluetas humanoides `hombre` y `mujer` (poses `stand`, `meditate`/`loto`, `walk` y brazos/piernas animables) y contornos libres mediante `svgPath`.
   - *Morphing* suave entre contornos mediante `morphTo` y pista `morph` (`0..1`).

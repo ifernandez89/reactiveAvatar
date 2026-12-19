@@ -13,18 +13,34 @@ function drawSubtitleBand(c, script, index, time) {
   c.fillText(`${series}     /     ${String(index + 1).padStart(2, '0')}     ${cue.label.toUpperCase()}`, 55, 612);
 
   c.fillStyle = '#fffaf0';
-  c.font = '27px Georgia';
-  let row = '';
-  let y = 652;
-  for (const word of cue.text.split(' ')) {
-    if (c.measureText(row + word).width > 1160) {
-      c.fillText(row, 55, y);
-      row = '';
-      y += 35;
+  const wrap = (fontSize, maxW) => {
+    c.font = `${fontSize}px Georgia`;
+    const lines = [];
+    let row = '';
+    for (const word of cue.text.split(' ')) {
+      const candidate = row ? row + ' ' + word : word;
+      if (row && c.measureText(candidate).width > maxW) {
+        lines.push(row);
+        row = word;
+      } else {
+        row = candidate;
+      }
     }
-    row += word + ' ';
+    if (row) lines.push(row);
+    return lines;
+  };
+  let lines = wrap(26, 1170);
+  let y = 650;
+  let step = 34;
+  if (lines.length >= 3) {
+    lines = wrap(21, 1175);
+    y = 640;
+    step = 26;
   }
-  c.fillText(row, 55, y);
+  for (const line of lines.slice(0, 3)) {
+    c.fillText(line, 55, y);
+    y += step;
+  }
 
   c.fillStyle = '#84ead6';
   c.fillRect(0, 716, (1280 * time) / script.duration, 4);

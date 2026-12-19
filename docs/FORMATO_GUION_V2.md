@@ -85,7 +85,7 @@ Es el efecto **Pulso Austral** de AetherWalls sin la línea naranja de eco. Solo
 | Básicas | `circulo`, `triangulo`, `cuadrado`, `rombo`, `pentagono`, `hexagono`, `octogono`, `estrella`, `hexagrama`, `corazon`, `infinito`, `espiral` |
 | Geometría sagrada | `vesica`, `semilla de la vida`, `flor de la vida`, `metatron` |
 | Sólidos 3D (giran solos, `spin` regula la velocidad) | `tetraedro`, `cubo`, `octaedro`, `dodecaedro`, `icosaedro`, `merkaba`, `esfera` |
-| Humanoides (origen en los pies, como `person`) | `hombre`, `mujer` (silueta con cintura más angosta y caderas más amplias). `pose` opcional: `stand`, `meditate`/`loto`, `walk` |
+| Humanoides (origen en los pies, como `person`) | `hombre`, `mujer` (silueta con cintura más angosta y caderas más amplias). Plantillas en `pose`: `stand` (`pie`), `walk` (`caminar`), `run` (`correr`), `jump` (`saltar`), `lie` (`acostado`), `fly` (`volar`), `meditate` (`loto`), `kneel` (`arrodillado`) y `open` (`despertar`) |
 | Contorno libre SVG | Cualquier trazado SVG en `svgPath` (`M/L/H/V/Q/C/Z`), normalizado automáticamente al tamaño de la entidad |
 
 `chakra` acepta número (`1..7`), nombre, elemento o color. Sin `chakra`, los sólidos toman el chakra de su elemento y el resto usa la paleta Austral original. Con `"chakra": "austral"` se fuerza la paleta original.
@@ -113,7 +113,7 @@ En los humanoides, el chakra activo brilla sobre la línea media del cuerpo. Us�
 }
 ```
 
-Ejemplo completo: [`pulso-geometrias.json`](../public/relato/pulso-geometrias.json).
+Ejemplos completos: [`el-ser-uno-libro-1.json`](../public/relato/el-ser-uno-libro-1.json) (Episodio 01 · Libro I — El Ser Uno) y [`pulso-geometrias.json`](../public/relato/pulso-geometrias.json).
 
 ## Flujo rápido para probar un corto de 5 minutos con JarBees
 

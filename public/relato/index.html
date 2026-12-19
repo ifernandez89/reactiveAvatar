@@ -12,7 +12,7 @@ canvas{display:block;width:100%;border-radius:14px 14px 0 0}section{background:#
 button,label{color:inherit;border:1px solid #39506b;background:#172741;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
 button:hover,label:hover,button[aria-current=true]{border-color:#8ce7d3;color:#8ce7d3}button:disabled,select:disabled{opacity:.5;cursor:not-allowed}
 #play{background:#88e5d2;color:#08182a;font-weight:600}input{accent-color:#89e7d4}#seek{flex:1;min-width:110px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}nav button{font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;max-height:150px;overflow-y:auto;padding-right:4px}nav button{font-size:13px;padding:7px 11px}
 p,time{color:#bacadc;font-size:14px}time{font-variant-numeric:tabular-nums}label{display:inline-flex;gap:6px;align-items:center}
 input[type=file]{max-width:100%}footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 details{margin-top:8px;background:#0e192d;border:1px solid #243652;border-radius:10px;padding:12px 14px}
@@ -23,9 +23,10 @@ summary{cursor:pointer;color:#dff6f1;font-weight:600}
 <div class="story-bar">
   <label for="story">Relato:
     <select id="story" aria-label="Elegir relato">
-      <option value="./guion.json">01 · La segunda silueta (escena v1)</option>
-      <option value="./viaje-montana.json">02 · El camino a la montaña (declarativo v2)</option>
-      <option value="./pulso-geometrias.json">03 · Pulso Austral: geometrías y chakras</option>
+      <option value="./el-ser-uno-libro-1.json">01 · Libro I — El Ser Uno: Los Arcanos de Thoth</option>
+      <option value="./pulso-geometrias.json">02 · Pulso Austral: geometrías y chakras</option>
+      <option value="./viaje-montana.json">03 · El camino a la montaña (declarativo v2)</option>
+      <option value="./guion.json">04 · La segunda silueta (escena v1)</option>
     </select>
   </label>
   <label for="script-file">Cargar guion JSON
