@@ -1,3 +1,5 @@
+import { validateEpisode } from '../public/relato/episodio.mjs';
+import { stage } from './pulso-ep2.mjs';
 import { blocks } from './ep2-revision.mjs';
 import test from 'node:test';
 import { assemble } from '../public/relato/producer.mjs';
@@ -299,14 +301,15 @@ test('Episodio 02 conserva la narración y el motivo visual de cada escena', () 
   assert.deepEqual(story.cues.map(c => c.label), blocks.flatMap(b => b.lines.map(() => b.topic)));
   assert.ok(story.duration >= 720 && story.duration <= 900);
   assert.ok(readFileSync(new URL('../public/relato/ep2-pulso.mp3', import.meta.url)).length > 0);
-  assert.equal(story.entities.length, story.cues.length);
+  validateEpisode(story);
   for (const [i, cue] of story.cues.entries()) {
     assert.ok(prepareSpokenText(cue).length <= 450);
-    const plate = story.entities[i];
-    assert.equal(plate.type, 'doctrina');
-    assert.equal(plate.cue, i);
-    assert.equal(plate.motif, blocks.flatMap(b => b.shots)[i]);
-    assert.ok(cue.text.toLowerCase().includes(plate.motif.toLowerCase()), plate.motif);
+    const motif = blocks.flatMap(b => b.shots)[i];
+    assert.ok(cue.text.toLowerCase().includes(motif.toLowerCase()), motif);
+    const end = story.cues[i+1]?.at ?? story.duration;
+    const expected = stage(i, motif, cue.at, end);
+    assert.deepEqual(story.entities.filter(e => e.cue === i), JSON.parse(JSON.stringify(expected)));
+    assert.ok(frame(story,(cue.at+end)/2).entities.some(e => e.cue === i && e.opacity > .5));
   }
 });
 
@@ -317,6 +320,7 @@ test('cada relato nuevo documenta la comparación, el reúso y el arte nuevo', a
     'pulso-geometrias.json', 'viaje-montana.json']);
   const reviews = JSON.parse(readFileSync(new URL('../docs/revision-visual.json', import.meta.url)));
   for (const file of files.filter(f => f.endsWith('.json') && !previous.has(f))) {
+    validateEpisode(JSON.parse(readFileSync(new URL('../public/relato/' + file, import.meta.url))));
     const review = reviews[file];
     assert.ok(review?.comparacion?.trim() && review.reutilizacion?.trim(), 'Falta revisión visual de ' + file);
     assert.ok(Array.isArray(review.nuevos) && review.nuevos.length && review.nuevos.every(s => s.trim()),
@@ -324,20 +328,40 @@ test('cada relato nuevo documenta la comparación, el reúso y el arte nuevo', a
   }
 });
 
-test('el primer plano muestra una circunferencia completa sin deformación y luego marca el centro', async () => {
-  const { draw } = await import('../public/relato/scene.mjs');
-  const story = validate(JSON.parse(readFileSync(new URL('../public/relato/ep2-pulso.json', import.meta.url))));
-  const ellipses = [];
-  const ctx = new Proxy({
-    canvas: {width:1280,height:720},
-    createLinearGradient: () => ({addColorStop(){}}),
-    ellipse: (...args) => ellipses.push(args),
-  }, {get: (target, key) => target[key] ?? (() => {})});
-  for (const t of [0, 1, story.cues[1].at * .5]) {
-    ellipses.length = 0;
-    draw(ctx, story, t, {bass:1,mid:1,treble:1}, {subtitles:false});
-    const large = ellipses.filter(e => e[2] > 100);
-    assert.deepEqual(large, [[640,360,188,188,0,0,Math.PI*2]]);
-    assert.equal(ellipses.some(([x,y,r]) => x === 640 && y === 360 && r === 8), t > 1);
+test('la producción rechaza dibujantes alternativos, formas ausentes y ondas anuladas', () => {
+  const story = JSON.parse(readFileSync(new URL('../public/relato/ep2-pulso.json', import.meta.url)));
+  for (const patch of [{type:'doctrina'}, {shape:'no-existe'}, {wave:0}]) {
+    assert.throws(() => validateEpisode({...story, entities:[{id:'x', type:'pulse', shape:'circle', ...patch}]}));
   }
+});
+
+test('el círculo inicial de Pulso Austral mantiene su forma y responde a las bandas reales', async t => {
+  const { draw } = await import('../public/relato/scene.mjs');
+  const story = validateEpisode(JSON.parse(readFileSync(new URL('../public/relato/ep2-pulso.json', import.meta.url))));
+  const first = frame(story,0).entities.filter(e=>e.opacity>0);
+  assert.deepEqual(first.map(e=>e.symbol), ['hoja','circle','lapiz']);
+  const ring = first[1];
+  assert.equal(ring.shape,'circle');
+  assert.equal(ring.size,175);
+  assert.ok(frame(story,5).entities.some(e=>e.size===8 && e.opacity>0));
+  const original = globalThis.Path2D;
+  t.after(()=>{if(original) globalThis.Path2D=original; else delete globalThis.Path2D});
+  globalThis.Path2D=class {
+    points=[];
+    moveTo(x,y){this.points.push([x,y])}
+    lineTo(x,y){this.points.push([x,y])}
+    closePath(){}
+  };
+  function trace(bands) {
+    const passes=[];
+    const gradient=()=>({addColorStop(){}});
+    const ctx=new Proxy({canvas:{width:1280,height:720},createRadialGradient:gradient,
+      createLinearGradient:gradient,createConicGradient:gradient,stroke(path){if(path)passes.push(path.points)}},
+      {get:(ctx,k)=>ctx[k]??(()=>{})});
+    draw(ctx,{...story,entities:[ring]},0,{energy:.3,bass:.2,bands},{subtitles:false});
+    assert.equal(passes.length,4);
+    for(const [x,y] of passes[0]) assert.ok(Math.abs(Math.hypot(x,y)-175)<4);
+    return passes[0];
+  }
+  assert.notDeepEqual(trace(Array(32).fill(0)),trace(Array(32).fill(1)));
 });

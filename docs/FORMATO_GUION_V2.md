@@ -1,5 +1,8 @@
 # Formato de guion declarativo v2 (para JarBees)
 
+**Regla fundamental para los episodios de ReactiveAvatar.** Usar exclusivamente [Pulso Austral 2D](PULSO-AUSTRAL-2D.md). Toda simbología nueva debe ser geometría de entidades `pulse` reactiva al audio mediante `drawPulse`. Prohibido sustituirlo por otro dibujante. Esta regla se aplica a personas, IA y automatizaciones.
+
+
 Este contrato permite que **JarBees** (u otra herramienta editorial) genere un archivo `.json` reproducible directamente en [`/relato/index.html`](../public/relato/index.html) sin escribir JavaScript específico para cada historia.
 
 El lienzo lógico es siempre **`1280 × 720`**. La franja inferior (`y: 578..720`) está reservada a subtítulos y barra de progreso, por lo que la escena visual útil va de **`x: 0..1280`**, **`y: 0..578`**.

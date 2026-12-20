@@ -1,6 +1,7 @@
+import { stage } from './pulso-ep2.mjs';
 ﻿import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { validate } from '../public/relato/timeline.mjs';
+import { validateEpisode as validate } from '../public/relato/episodio.mjs';
 import { blocks, dir } from './ep2-revision.mjs';
 const story = {
   version: 2,
@@ -30,7 +31,7 @@ for (let i = 0; i < 56; i++) {
   const at = story.duration;
   story.duration += (pcm.length + gap.length) / 48000;
   story.cues.push({ at, label: topic, text });
-  story.entities.push({id: 'lamina-' + i, type: 'doctrina', motif: shots[k], cue: i});
+  story.entities.push(...stage(i, shots[k], at, story.duration));
 }
 validate(story);
 const base = 'public/relato/ep2-pulso';

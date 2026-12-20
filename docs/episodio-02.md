@@ -1,5 +1,8 @@
 # La doctrina secreta · Episodio 02 en revisión
 
+**Regla fundamental para los episodios de ReactiveAvatar.** Usar exclusivamente [Pulso Austral 2D](PULSO-AUSTRAL-2D.md). Toda simbología nueva debe ser geometría de entidades `pulse` reactiva al audio mediante `drawPulse`. Prohibido sustituirlo por otro dibujante. Esta regla se aplica a personas, IA y automatizaciones.
+
+
 [Abrir el episodio con Tomás](https://ifernandez89.github.io/reactiveAvatar/relato/?story=ep2-pulso.json) · [Leer la locución](ep2-locucion.txt)
 
 En «Recorrer los ocho capítulos» se puede saltar al inicio de cada bloque. La prueba inicial de JarBees de 52 segundos sigue en el selector. La versión anterior del ensayo está en el commit d415aeb. La aprobación del reproductor habilita una exportación local. No registra una decisión editorial en el servidor.
@@ -21,7 +24,7 @@ El punto de partida fue el borrador de Qwen 3 8B y la selección local de pasaje
 
 ## Regenerar la revisión
 
-1. Usar Node 24, Python con edge-tts, FFmpeg y el repositorio hermano productos_crud_bkd. Editar el TXT en ocho bloques, cada uno con título y siete líneas de locución. Ajustar los motivos y planos en public/relato/doctrina.mjs y actualizar la [revisión visual](revision-visual.json) según la [regla de producción](../AGENTS.md).
+1. Usar Node 24, Python con edge-tts, FFmpeg y el repositorio hermano productos_crud_bkd. Editar el TXT en ocho bloques, cada uno con título y siete líneas de locución. Ajustar los motivos y planos en scripts/pulso-ep2.mjs y actualizar la [revisión visual](revision-visual.json) según la [regla de producción](../AGENTS.md).
 2. Con permiso para enviar la locución a Microsoft Edge TTS, ejecutar `node scripts/narrate-ep2.mjs`. La caché local se guarda en exports/ep2-revision. Los pasajes originales de exports/ep2 quedan fuera de Git.
 3. Ejecutar `node scripts/compose-ep2.mjs` para montar el MP3 y el JSON y después `node --test scripts/check-timeline.mjs`, `npm test` y `npm run build`. Pages reproduce el MP3 con Canvas. No hace falta renderizar un MP4.
 4. Antes de exportar, escuchar en especial la pausa de la escena 15, los términos en las escenas 17 y 31 y los nombres de las escenas 50 y 51. Confirmar el ritmo del cierre y la correspondencia de la voz con el texto.

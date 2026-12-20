@@ -1,5 +1,6 @@
+import { validateEpisode } from './episodio.mjs';
 import { prepareSpokenText, validate } from './timeline.mjs';
-import { draw } from './scene.mjs?arte=2';
+import { draw } from './scene.mjs?arte=3';
 import { narrationVoice } from './voice.mjs';
 import { assemble } from './producer.mjs';
 
@@ -94,7 +95,7 @@ async function init() {
 
   function paint() {
     if (!script) return;
-    const preview = script.fullCanvas && script.entities[0]?.type !== 'doctrina' && !running && t === 0;
+    const preview = script.fullCanvas && script.entities[0]?.type !== 'pulse' && !running && t === 0;
     const i = draw(ctx, script, preview ? 1 : t, audioLevels(), { subtitles: !script.fullCanvas });
     seek.value = t;
     $('time').textContent = clock((t / script.duration) * duration()) + ' / ' + clock(duration());
@@ -229,7 +230,7 @@ async function init() {
   function applyScript(rawScript, sourceLabel) {
     if (recording) abortExport();
     stop();
-    const validated = validate(rawScript);
+    const validated = rawScript.fullCanvas ? validateEpisode(rawScript) : validate(rawScript);
     $('#readings').hidden = true;
     if (audio) resetAudio();
     $('#approved').checked = false;

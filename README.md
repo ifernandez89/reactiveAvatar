@@ -1,5 +1,8 @@
 # Avatar Reactivo
 
+**Regla fundamental para los episodios de ReactiveAvatar.** Usar exclusivamente [Pulso Austral 2D](docs/PULSO-AUSTRAL-2D.md). Toda simbología nueva debe ser geometría de entidades `pulse` reactiva al audio mediante `drawPulse`. Prohibido sustituirlo por otro dibujante. Esta regla se aplica a personas, IA y automatizaciones.
+
+
 **El objetivo final de ReactiveAvatar es crear animaciones reactivas en tiempo real para videos de redes sociales a partir de contenido resumido y guionado.**
 
 La primera aplicación será producir episodios para YouTube de 15 a 30 minutos. Ignacio elige las ideas que quiere compartir, JarBees propone un guion y, al pulsar **Reproducir**, las ilustraciones representan los acontecimientos al ritmo de la narración. La meta es poder revisar y exportar ese mismo episodio para publicarlo.

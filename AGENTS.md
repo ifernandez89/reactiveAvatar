@@ -1,5 +1,8 @@
 # Regla obligatoria de dirección visual
 
+**Regla fundamental para los episodios de ReactiveAvatar.** Usar exclusivamente [Pulso Austral 2D](docs/PULSO-AUSTRAL-2D.md). Toda simbología nueva debe ser geometría de entidades `pulse` reactiva al audio mediante `drawPulse`. Prohibido sustituirlo por otro dibujante. Esta regla se aplica a personas, IA y automatizaciones.
+
+
 Para cada video nuevo o revisado, antes de publicar o exportar:
 
 1. Leer la locución escena por escena. Identificar el objeto, la acción y el momento en que se nombran. Mostrar literalmente lo concreto. Si se pide dibujar un círculo, el primer cuadro y la reproducción deben mostrar una circunferencia reconocible. La música nunca debe deformar una geometría que el relato necesita precisa.

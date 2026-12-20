@@ -3,7 +3,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { resolve } from 'node:path';
-import { validate } from '../public/relato/timeline.mjs';
+import { validateEpisode as validate } from '../public/relato/episodio.mjs';
 const script = validate(JSON.parse(readFileSync('public/relato/ep2-pulso.json')));
 const fps = 24,
   duration = Math.ceil(script.duration * fps) / fps;
