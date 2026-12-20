@@ -1,3 +1,4 @@
+import { blocks } from './ep2-revision.mjs';
 import test from 'node:test';
 import { assemble } from '../public/relato/producer.mjs';
 
@@ -294,6 +295,8 @@ test('v2: valida entidades y tolera tipos desconocidos para fallback seguro a sÃ
 test('Episodio 02 conserva la narraciÃ³n y el movimiento de cada escena', () => {
   const story = validate(JSON.parse(readFileSync(new URL('../public/relato/ep2-pulso.json', import.meta.url))));
   assert.equal(story.cues.length, 56);
+  assert.deepEqual(story.cues.map(c => c.text), blocks.flatMap(b => b.lines));
+  assert.deepEqual(story.cues.map(c => c.label), blocks.flatMap(b => b.lines.map(() => b.topic)));
   assert.ok(story.duration >= 720 && story.duration <= 900);
   assert.ok(readFileSync(new URL('../public/relato/ep2-pulso.mp3', import.meta.url)).length > 0);
   for (const cue of story.cues) {

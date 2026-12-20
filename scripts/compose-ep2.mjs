@@ -1,13 +1,12 @@
 ﻿import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { validate, frame } from '../public/relato/timeline.mjs';
-const dir = 'exports/ep2/';
-const read = (f) => JSON.parse(readFileSync(dir + f + '.json'));
+import { blocks, dir } from './ep2-revision.mjs';
 const story = {
   version: 2,
   title: 'La Doctrina Secreta',
   series: 'Episodio 02 · Pulso Austral',
-  note: 'Ensayo en revisión generado por Qwen 3 con fragmentos del tomo I de H. P. Blavatsky recuperados de JarBees. Lectura de una doctrina esotérica, sin valor de evidencia científica. Comparación con el guion del episodio 01.',
+  note: 'Revisión editorial del tomo I de Helena Blavatsky a partir de pasajes de JarBees. Ensayo sobre una doctrina esotérica. La comparación con El Ser Uno se limita a la apertura del episodio 01.',
   backdrop: { style: 'cosmos' },
   cues: [],
   entities: [],
@@ -69,10 +68,8 @@ function stage({ figura, segunda, accion }, start, end, i) {
 for (let i = 0; i < 56; i++) {
   const b = Math.floor(i / 7),
     k = i % 7;
-  const { topic, lines } = read('final-' + b);
-  const board = read('stage-' + b);
+  const { topic, lines, shots } = blocks[b];
   const text = lines[k];
-  if (board.lines[k] !== text) throw Error('Storyboard desactualizado');
   const path = dir + i + '.wav';
   if (!existsSync(path) || readFileSync(dir + i + '.txt', 'utf8') !== text) throw Error('Revisar audio ' + i);
   const pcm = execFileSync(
@@ -85,7 +82,7 @@ for (let i = 0; i < 56; i++) {
   const at = story.duration;
   story.duration += (pcm.length + gap.length) / 48000;
   story.cues.push({ at, label: topic, text });
-  stage(board.shots[k], at, story.duration, i);
+  stage(shots[k], at, story.duration, i);
 }
 validate(story);
 for (const c of story.cues) {

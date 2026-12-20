@@ -1,54 +1,29 @@
-# La Doctrina Secreta · revisión del episodio 02
+# La doctrina secreta · Episodio 02 en revisión
 
-El reproductor ofrece la prueba inicial de JarBees y una segunda versión en
-`relato/?story=ep2-pulso.json`. Ambas son borradores. El botón de aprobación
-del reproductor habilita una exportación local. No registra una aprobación
-editorial en el servidor.
+[Abrir el episodio con Tomás](https://ifernandez89.github.io/reactiveAvatar/relato/?story=ep2-pulso.json) · [Leer la locución](ep2-locucion.txt)
 
-## Procedencia
+En «Recorrer los ocho capítulos» se puede saltar al inicio de cada bloque. La prueba inicial de JarBees de 52 segundos sigue en el selector. La versión anterior del ensayo está en el commit d415aeb. La aprobación del reproductor habilita una exportación local. No registra una decisión editorial en el servidor.
 
-JarBees aporta el documento 21, el tomo I de La Doctrina Secreta. El buscador
-local ordena los fragmentos por frecuencia de términos de cada tema. Se
-seleccionaron tres pasajes por bloque entre los seis candidatos. La selección
-está ajustada a esta copia del libro. Revisar los índices en edit-ep2.mjs
-si cambia el corpus. La comparación usa las primeras siete intervenciones
-del episodio 01. No se consultó el texto íntegro de El Ser Uno.
+## Guía de lectura y fuentes
 
-Qwen 3 8B mediante Ollama redactó las intervenciones y eligió dos figuras y
-una acción por escena. La dirección editorial, las opciones de símbolos y los
-movimientos disponibles son decisiones de producción. ReactiveAvatar traduce
-las elecciones a curvas y fotogramas. No se ejecuta código generado por el modelo.
+El punto de partida fue el borrador de Qwen 3 8B y la selección local de pasajes del documento 21 de JarBees, tomo I de Helena Blavatsky. Esta edición reescribe la narración y los planos. Los números son identificadores de fragmentos de esa copia, no páginas. El ensayo recorre temas seleccionados. El papel, la panadería y la conversación del grupo son ejemplos editoriales.
 
-## Reproducción local
+| Escenas | Qué contrastar | Evidencia |
+| --- | --- | --- |
+| 1–7 | Círculo, punto y raíz. La consigna de dibujar es del guion. | 24211, 23977, 24064 |
+| 8–14 | Secuencia de las aguas, el rayo, el huevo y el germen. Diferencia entre verso y comentario. | 23993, 24064 |
+| 15–21 | Manvantara, pralaya y escalas de reposo. | 23954, 24006, 24369 |
+| 22–28 | Rondas y quinta raza. La crítica a la jerarquización es editorial. | 24334, 23910 |
+| 29–35 | Siete principios y tensión entre Kama y Manas. | 24331, 24567 |
+| 36–42 | Encadenamiento causal, mérito y consecuencias colectivas. El rechazo a culpabilizar a quien sufre expresa el criterio editorial. | 24014, 24238, 23970 |
+| 43–49 | Peregrinación de las almas en la doctrina. La pregunta por la memoria es nuestra. | 23970, 24521 |
+| 50–56 | Unidad y diversidad. La comparación se limita a las primeras siete intervenciones del [episodio 01](../public/relato/el-ser-uno-libro-1.json). | 24648, 23966, 23977 |
 
-Usar Node 24 desde la raíz. Los pasos guardan resultados en exports/ep2,
-fuera de Pages y de Git. Para otra prueba usar una carpeta de trabajo limpia.
-Se reutilizan bloques ya generados. No publicar el caché de pasajes.
+## Regenerar la revisión
 
-1. Con JarBees en localhost:4000 y JARBEES_TOKEN en el entorno local,
-   ejecutar `node scripts/produce-ep2.mjs`. El token solo se usa en este paso.
-2. Con qwen3:8b en Ollama local, ejecutar `node scripts/edit-ep2.mjs`
-   y `node scripts/storyboard-ep2.mjs`. Revisar los archivos final-N.json
-   contra los pasajes de N.json y revisar los planos stage-N.json.
-3. `node scripts/narrate-ep2.mjs` envía los textos narrados a Microsoft
-   Edge TTS mediante el script Python de JarBees del repo vecino. Usar solo
-   con permiso para compartir esos textos. Requiere edge-tts y FFmpeg.
-4. `node scripts/compose-ep2.mjs` ensambla la pista MP3 y el guion v2 en
-   public/relato. Verifica los tiempos y el desplazamiento de cada escena.
-   El montaje usa Tomás al 94 % de velocidad y pausas más largas entre temas.
-5. `node scripts/render-ep2.mjs` crea el MP4 de revisión en exports con
-   Chrome para Windows y FFmpeg. La vista de Pages usa Canvas y MP3 para
-   evitar subir el video pesado. Los analizadores de voz pueden producir
-   pequeñas diferencias de intensidad.
+1. Usar Node 24, Python con edge-tts, FFmpeg y el repositorio hermano productos_crud_bkd. Editar el TXT en ocho bloques, cada uno con título y siete líneas de locución. Ajustar los planos en scripts/ep2-revision.mjs.
+2. Con permiso para enviar la locución a Microsoft Edge TTS, ejecutar `node scripts/narrate-ep2.mjs`. La caché local se guarda en exports/ep2-revision. Los pasajes originales de exports/ep2 quedan fuera de Git.
+3. Ejecutar `node scripts/compose-ep2.mjs` para montar el MP3 y el JSON y después `node --test scripts/check-timeline.mjs`, `npm test` y `npm run build`. Pages reproduce el MP3 con Canvas. No hace falta renderizar un MP4.
+4. Antes de exportar, escuchar en especial la pausa de la escena 15, los términos en las escenas 17 y 31 y los nombres de las escenas 50 y 51. Confirmar el ritmo del cierre y la correspondencia de la voz con el texto.
 
-## Antes de aprobar
-
-- Revisar la comparación cosmológica en la escena 12. La descripción de una
-  explosión es imprecisa.
-- Revisar la atribución de las afirmaciones sobre karma y los principios
-  humanos a los pasajes seleccionados.
-- En las escenas 46 y 47 hay un error de artículo y una formulación que
-  presupone la supervivencia del alma. Distinguir creencia y evidencia.
-- Contrastar el cierre sobre Alfa Centauri con el episodio anterior.
-- Verificar la pronunciación de los términos en sánscrito. No hay validación
-  automática con Whisper en este flujo.
+Los scripts produce-ep2, edit-ep2 y storyboard-ep2 corresponden a la exploración anterior. Los datos de esa exploración no sobrescriben la nueva locución.

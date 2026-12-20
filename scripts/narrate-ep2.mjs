@@ -1,15 +1,13 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { prepareSpokenText } from '../public/relato/timeline.mjs';
-const dir = 'exports/ep2/';
+import { blocks, dir } from './ep2-revision.mjs';
+mkdirSync(dir, { recursive: true });
 for (let i = 0; i < 56; i++) {
-  const file = dir + 'final-' + Math.floor(i / 7) + '.json';
-  for (let n = 0; n < 150 && !existsSync(file); n++) await sleep(4000);
-  const line = JSON.parse(readFileSync(file)).lines[i % 7];
-  if (!line.trim() || line.length > 450) throw Error('Texto inválido');
+  const line = blocks[Math.floor(i / 7)].lines[i % 7];
   const base = dir + i;
-  if (existsSync(base + '.wav') && readFileSync(base + '.txt', 'utf8') === line) continue;
+  if (existsSync(base + '.wav') && existsSync(base + '.txt') && readFileSync(base + '.txt', 'utf8') === line) continue;
   const text = 'base64:' + Buffer.from(prepareSpokenText(line)).toString('base64');
   for (let attempt = 0; ; attempt++) {
     try {
