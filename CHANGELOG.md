@@ -1,5 +1,16 @@
 # Changelog
 
+## Registro de episodios aprobados
+
+Aprobaciones editoriales confirmadas el 20 de diciembre de 2026. La duración corresponde al guion sincronizado de cada revisión.
+
+| Episodio | Obra | Estado | Duración | Escenas | Revisión aprobada |
+| --- | --- | --- | ---: | ---: | --- |
+| 01 | [El Ser Uno · Libro I — Los Arcanos de Thoth](public/relato/el-ser-uno-libro-1.json) | Aprobado | 13:55 | 55 | [7a312c0](https://github.com/ifernandez89/reactiveAvatar/commit/7a312c0) |
+| 02 | [La doctrina secreta · Estancia VII de Dzyan y los antepasados lunares](public/relato/ep2-pulso.json) | Aprobado | 14:10 | 56 | [bb73c7b](https://github.com/ifernandez89/reactiveAvatar/commit/bb73c7b) |
+
+El 20 de diciembre de 2026 se exportó y verificó el episodio 02 en `exports/La-Doctrina-Secreta-v1.mp4` (H.264, 1920 × 1080, 24 fps, audio AAC a 48 kHz). El archivo se conserva localmente fuera de Git.
+
 ## 2026-12-19 · Revisión de locución y cierre del piloto
 
 - Narración colectiva con un nuevo cierre sobre la armonía, la malla y el reconocimiento, a partir de las tres primeras partes del audiolibro.
