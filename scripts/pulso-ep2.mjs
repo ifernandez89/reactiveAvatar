@@ -15,17 +15,19 @@ const paths = {
     'M0 10 H120 V103 H0 Z M0 30 H120 M26 0 V20 M94 0 V20 M20 49 H100 M20 68 H100 M20 87 H100 M40 40 V95 M80 40 V95',
   cinco: 'M85 5 H20 L13 49 Q92 15 88 77 C80 124 13 107 9 91',
   escalera: 'M0 90 H32 V60 H64 V30 H96 V0 H128',
-  telefono:
-    'M10 0 H70 Q80 0 80 10 V145 Q80 155 70 155 H10 Q0 155 0 145 V10 Q0 0 10 0 Z M30 9 H50 M33 145 H47 M10 24 H61 V50 H20 L10 58 Z M19 34 H51 M19 41 H39',
-  burbuja:
-    'M10 0 H110 Q120 0 120 10 V60 Q120 70 110 70 H37 L10 94 V70 Q0 70 0 60 V10 Q0 0 10 0 Z M19 24 H101 M19 45 H76',
-  enviar: 'M0 0 L120 36 L0 72 L20 36 Z M20 36 H120',
-  captura:
-    'M0 25 V0 H25 M75 0 H100 V25 M100 75 V100 H75 M25 100 H0 V75 M15 31 H85 V69 H15 Z M26 44 H74 M26 56 H59',
   borrar: 'M0 0 L60 60 M60 0 L0 60',
-  llamada: 'M0 8 L18 0 L35 30 L22 42 Q36 69 61 78 L72 65 L100 80 L92 100 Q16 92 0 8 Z',
-  eslabon: 'M20 0 H80 C110 0 110 40 80 40 H20 C-10 40 -10 0 20 0 Z',
-  foto: 'M0 0 H100 V120 H0 Z M10 10 H90 V88 H10 Z M10 75 L35 48 L60 68 L74 54 L90 74 M32 103 H68',
+  llama:
+    'M50 0 C88 32 34 42 85 27 C123 110 32 130 10 78 Q-2 58 17 35 Q20 57 36 48 Q56 34 50 0 Z M50 98 Q28 81 55 57 Q76 82 50 98 Z',
+  hilo: 'M0 0 Q50 14 100 0',
+  abanico: 'M0 0 H46 L100 -30 M46 0 L100 -14 M46 0 H100 M46 0 L100 14 M46 0 L100 30',
+  piedra: 'M0 63 L19 24 L66 12 L100 52 L70 85 L21 87 Z M0 63 L40 53 L66 12 M40 53 L70 85 M40 53 L100 52',
+  ciervo:
+    'M6 45 L60 46 L77 21 L84 24 L98 29 L94 35 L84 35 L73 64 L66 68 L68 99 H63 L54 67 L28 65 L17 80 L19 99 H14 L9 80 L15 63 Z M78 23 L64 12 L63 1 M68 15 L57 12 M81 21 L88 9 L86 1 M88 9 L98 4',
+  umbral:
+    'M0 100 H100 M10 100 V41 C10 -9 90 -9 90 41 V100 M21 100 V41 C21 5 79 5 79 41 V100 M6 49 H26 M74 49 H94',
+  templo:
+    'M0 30 L60 0 L120 30 Z M8 36 H112 M14 36 V88 H25 V36 M49 36 V88 H60 V36 M88 36 V88 H99 V36 M6 88 H114 M0 96 H120',
+  lira: 'M0 0 C46 45 -26 80 50 100 C126 80 54 45 100 0 M10 20 H90 M26 20 V87 M42 20 V95 M58 20 V95 M74 20 V87',
   estrella: 'M50 0 Q52 45 100 50 Q52 55 50 100 Q48 55 0 50 Q48 45 50 0 Z',
   camino: 'M0 85 C155 93 9 23 100 0 M60 85 C156 76 40 22 100 0',
 };
@@ -81,6 +83,7 @@ export function stage(i, motif, start, end) {
       cue: i,
       motif,
       symbol,
+      pose: opts.pose,
       ...(paths[symbol] ? { svgPath: paths[symbol] } : { shape: symbol }),
       x,
       y,
@@ -214,64 +217,98 @@ export function stage(i, motif, start, end) {
       people();
       break;
     case 27:
-      pair('heart', 'neuron');
+      pair('ship', 'book', ['El Ser Uno', 'Estancias de Dzyan']);
       break;
     case 28:
-      put('telefono', 640, 245, 160, { text: '23:00' });
-      put('burbuja', 669, 291, 51, { from: 0.32, chakra: 3 });
+      put('book', 640, 252, 183, { text: 'Estancia VII · Los padres del hombre en la Tierra' });
+      put('estrella', 640, 148, 38, { from: 0.28, dy: 86, chakra: 3 });
       break;
     case 29:
-      put('telefono', 640, 289, 200);
-      put('enviar', 682, 406, 32, { chakra: 4 });
+      put('abanico', 640, 290, 328, { to: 0.64 });
+      put('hilo', 640, 288, 384, { from: 0.6 });
+      for (let j = 0; j < 7; j++)
+        put('circle', 340 + j * 100, 314 - 20 * ((j - 3) / 3) ** 2, 36, {
+          from: 0.62 + j * 0.04,
+          chakra: j + 1,
+        });
       break;
     case 30:
-      pair('heart', 'neuron', ['Kama · Deseo', 'Manas · Mente']);
+      put('hilo', 640, 290, 389);
+      for (let j = 0; j < 7; j++)
+        put('circle', 340 + j * 100, 317 - 20 * ((j - 3) / 3) ** 2, 39, { chakra: j + 1 });
+      put('heart', 640, 316, 97, { from: 0.6, chakra: 4 });
       break;
     case 31:
-      pair('burbuja', 'lapiz');
+      put('luna', 640, 133, 80);
+      put('agua', 640, 380, 414);
+      for (let j = 0; j < 3; j++)
+        put('luna', 396 + j * 244, 380, 38, { from: 0.25 + j * 0.13, dy: 18, chakra: 6 });
       break;
     case 32:
-      pair('magnet', 'neuron');
+      put('llama', 640, 135, 94, { chakra: 2 });
+      put('hilo', 640, 300, 108, { turn: 0, from: 0.1 });
+      out.at(-1).rotation = 90;
+      put('estrella', 640, 410, 48, { chakra: 3, text: 'Fohat' });
       break;
     case 33:
-      pair('woman', 'man', ['Amistad']);
-      put('heart', 640, 246, 74, { from: 0.48, chakra: 4 });
+      put('piedra', 340, 295, 109, { chakra: 1 });
+      put('brote', 640, 295, 112, { from: 0.36, chakra: 4 });
+      put('ciervo', 940, 295, 119, { from: 0.68, chakra: 3 });
       break;
     case 34:
-      put('telefono', 360);
-      put('enviar', 382, 349, 47, { from: 0.51, dx: 553, dy: -117, scale: 1.7, chakra: 3 });
+      put('man', 640, 420, 149, { pose: 'meditate', text: 'Manu · El Pensador', chakra: 7 });
+      for (let j = 0; j < 7; j++)
+        put(
+          'estrella',
+          640 + 322 * Math.cos((j * Math.PI) / 6),
+          338 - 237 * Math.sin((j * Math.PI) / 6),
+          25,
+          { chakra: j + 1, dy: 29 },
+        );
       break;
     case 35:
+      put('planet', 640, 411, 117);
+      for (let j = -1; j <= 1; j++) put('man', 640 + j * 260, 146, 69, { dx: -j * 98, dy: 168, chakra: 6 });
+      break;
     case 36:
-    case 40:
-      pair('telefono', 'telefono');
-      put('captura', i === 35 ? 402 : 640, 298, 67, { dx: i === 35 ? 481 : 0, chakra: 3 });
-      if (i === 36) put('borrar', 373, 338, 44, { from: 0.25, chakra: 1 });
-      if (i === 40) put('barrier', 640, 297, 125, { from: 0.4, chakra: 1 });
+      put('luna', 640, 150, 95, { chakra: 6 });
+      for (const d of [-1, 1]) put('man', 640 + d * 180, 452, 118, { dx: d * 59, chakra: 7 });
       break;
     case 37:
-      for (let j = 0; j < 7; j++)
-        put('eslabon', 250 + j * 130, 289, 92, { from: j * 0.08, turn: j % 2 ? 28 : -28, chakra: j + 1 });
+      for (const d of [-1, 1]) put('man', 640, 444, 153, { dx: d * 210, chakra: d === 1 ? 6 : 4 });
       break;
     case 38:
-      for (let j = -1; j <= 1; j++) put('burbuja', 398, 290, 72, { dx: 427, dy: j * 180, chakra: 4 + j });
+      for (let j = 0; j < 7; j++)
+        put('planet', 190 + 150 * j, 285, j === 3 ? 84 : 54, {
+          from: j * 0.04,
+          chakra: j + 1,
+          text: j === 3 ? 'D · Tierra' : '',
+        });
       break;
     case 39:
-      pair('infinity', 'man');
+      put('man', 411, 439, 141, { chakra: 7, text: 'Primera ronda' });
+      put('man', 875, 439, 149, { from: 0.35, chakra: 2, text: 'Segunda ronda' });
+      break;
+    case 40:
+      put('woman', 469, 413, 174, { pose: 'meditate', chakra: 6 });
+      put('man', 578, 420, 134, { dx: 260, from: 0.44, chakra: 7 });
       break;
     case 41:
-      put('llamada', 640, 289, 133, { turn: 15, chakra: 4 });
-      put('circle', 640, 289, 173, { scale: 1.44 });
+      put('woman', 640, 461, 162, { chakra: 7 });
+      put('llama', 640, 80, 62, { dy: 173, scale: 0.45, chakra: 3 });
       break;
     case 42:
-      put('estrella', 640, 351, 98, { dy: -192, chakra: 3 });
-      put('horizon', 640, 377, 246);
+      put('umbral', 763, 282, 208, { chakra: 3 });
+      put('man', 435, 456, 157, { pose: 'meditate', chakra: 7 });
+      put('estrella', 765, 242, 55, { from: 0.3 });
       break;
     case 43:
-      pair('telefono', 'burbuja');
+      put('camino', 640, 315, 216);
+      put('man', 406, 485, 89, { dx: 299, dy: -221, scale: 0.44 });
+      put('estrella', 840, 115, 50, { chakra: 3 });
       break;
     case 44:
-      pair('foto', 'woman');
+      pair('lira', 'templo', ['Las artes', 'Los cimientos']);
       break;
     case 45:
     case 51:
@@ -289,7 +326,7 @@ export function stage(i, motif, start, end) {
       pair('camino', 'man');
       break;
     case 47:
-      pair('foto', 'neuron');
+      pair('estrella', 'neuron');
       break;
     case 48:
       pair('ship', 'spiral');
@@ -302,7 +339,7 @@ export function stage(i, motif, start, end) {
       pair('ship', 'estrella', ['', 'Alfa Centauri']);
       break;
     case 52:
-      pair('burbuja', 'book', ['Diálogo', 'Versos y comentario']);
+      pair('wave', 'book', ['Diálogo', 'Versos y comentario']);
       break;
     case 53:
       pair('galaxy', 'circle');

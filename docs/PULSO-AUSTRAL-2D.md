@@ -16,3 +16,9 @@
 El [validador](../public/relato/episodio.mjs) se usa en composición, reproducción del episodio 02 y preparación de su render. La CI ejecuta [las pruebas](../scripts/check-timeline.mjs) antes de publicar Pages. Cada episodio nuevo en public/relato debe superar el contrato, tener revisión visual y probar su correspondencia con la voz. No agregar excepciones para eludir esos controles.
 
 Examinar la apertura, las transiciones, una vista conjunta de todos los planos y el cierre. Probar el mismo instante cambiando las bandas de entrada y comprobar movimiento del contorno, legibilidad y sincronía. El control automático no acredita por sí solo calidad artística ni fidelidad narrativa. Guardar revisión de Git, guion, audio y procedencia de las formas. La aprobación editorial y la exportación final son pasos separados.
+
+## Fidelidad al libro · Regla editorial obligatoria
+
+Para cada episodio, priorizar las imágenes, escenas, términos y ejemplos del texto fuente. Ante un concepto difícil, recuperar primero los pasajes que lo explican. No sustituirlos por historias inventadas ni trasladarlos a situaciones modernas ajenas al libro. Revisar también símbolos, rótulos y transiciones. Una analogía excepcional debe ser breve, necesaria, identificada como editorial y compatible con el tono de la obra. Nunca convertirla en una trama paralela.
+
+Registrar la procedencia por bloque. Separar texto, comentarios del autor y lectura editorial. Al conectar libros, indicar qué pasaje respalda cada lado y evitar atribuirles una historia compartida sin evidencia. Si el tomo consultado solo anticipa un tema, explicitar ese límite antes de ampliarlo.

@@ -10,3 +10,15 @@ Para cada video nuevo o revisado, antes de publicar o exportar:
 3. Repetir un objeto solo con propósito narrativo explícito, por continuidad de una acción, comparación o retorno a una imagen anterior. Evitar parejas de símbolos genéricos y movimientos sin relación con la voz.
 4. Verificar en el reproductor el fotograma inicial en pausa, el inicio de la reproducción, el cierre y los saltos de capítulo. Revisar una hoja de contacto de todas las escenas y cotejar con el audio cuándo aparecen las acciones importantes. Corregir repeticiones y contradicciones antes de aprobar.
 5. Añadir pruebas para los motivos esenciales y ejecutar node --test scripts/check-timeline.mjs, npm test y npm run build. El registro y las pruebas no sustituyen el visionado. Una publicación para revisión no autoriza exportar el video final.
+
+## Fidelidad al libro · Regla editorial obligatoria
+
+Para cada episodio, priorizar las imágenes, escenas, términos y ejemplos del texto fuente. Ante un concepto difícil, recuperar primero los pasajes que lo explican. No sustituirlos por historias inventadas ni trasladarlos a situaciones modernas ajenas al libro. Revisar también símbolos, rótulos y transiciones. Una analogía excepcional debe ser breve, necesaria, identificada como editorial y compatible con el tono de la obra. Nunca convertirla en una trama paralela.
+
+Registrar la procedencia por bloque. Separar texto, comentarios del autor y lectura editorial. Al conectar libros, indicar qué pasaje respalda cada lado y evitar atribuirles una historia compartida sin evidencia. Si el tomo consultado solo anticipa un tema, explicitar ese límite antes de ampliarlo.
+
+## Preferencia de narración y revisión
+
+Cuando el titular pida reeditar un episodio de ReactiveAvatar y dejarlo disponible para revisar, su preferencia es conservar la voz argentina de Tomás (es-AR-TomasNeural), sintetizar con Microsoft Edge TTS solo las líneas de locución nuevas o modificadas y publicar la revisión sincronizada en GitHub Pages del mismo repositorio. Recordar esta elección entre revisiones y evitar reconfirmaciones rutinarias dentro de ese alcance.
+
+Enviar exclusivamente el texto narrable del episodio destinado a publicación. Mantener locales los libros, el corpus, las notas privadas y las credenciales. Respetar cambios de decisión y los controles de autorización del entorno. La preferencia no incluye otros proveedores, otros proyectos, exportación final ni publicación en YouTube.

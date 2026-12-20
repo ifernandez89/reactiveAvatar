@@ -4,10 +4,10 @@ export const plates = [
   'círculo|hoja|línea|interior|raíz|papel|identidad',
   'agua|vibración|rayo|huevo|germen|átomo|poema',
   'voz|pausa|manvantara|pralaya|globo|panadería|ritmos',
-  'rondas|razas raíz|quinta|calendario|jerarquía|dignidad|impulsos',
-  'mensaje|pantalla|Kama|mente|deseo|amistad|enviar',
-  'captura|borrar|causas|cadena|vidas|daño|llamar',
-  'mañana|conversación|recuerdos|destellos|peregrinación|memoria|origen',
+  'rondas|razas raíz|quinta|calendario|jerarquía|dignidad|viajeros',
+  'estancia|rayo|cuenta|luna|chispa|piedra|Manu',
+  'Constructores|Pitris|sombra|globos|etérea|contemplación|Sabiduría',
+  'umbral|peregrinos|civilizaciones|destellos|peregrinación|memoria|origen',
   'viajeros|Alfa Centauri|colores|versos|creador|segundo círculo|puntos',
 ].flatMap((row) => row.split('|'));
 

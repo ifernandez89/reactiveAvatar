@@ -365,3 +365,13 @@ test('el círculo inicial de Pulso Austral mantiene su forma y responde a las ba
   }
   assert.notDeepEqual(trace(Array(32).fill(0)),trace(Array(32).fill(1)));
 });
+
+test('Episodio 02 mantiene la lectura de Dzyan y los antepasados lunares sin la trama del celular', () => {
+  const { cues, entities } = JSON.parse(readFileSync(new URL('../public/relato/ep2-pulso.json', import.meta.url)));
+  const narration = cues.map(c => c.text).join(' ');
+  for (const term of ['Dzyan', 'Fohat', 'Pitris', 'Hijos de la Sabiduría', 'Iniciador']) {
+    assert.ok(narration.includes(term), term);
+  }
+  assert.doesNotMatch(narration, /celular|captura de pantalla|mensaje al grupo|pulgar|teléfono/i);
+  assert.ok(entities.every(e => !['telefono', 'captura', 'enviar', 'llamada'].includes(e.symbol)));
+});

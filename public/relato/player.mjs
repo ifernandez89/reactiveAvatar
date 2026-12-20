@@ -301,7 +301,7 @@ async function init() {
       play.disabled = true;
       status('Cargando narración de Tomás…');
       try {
-        const response = await fetch('./ep2-pulso.mp3');
+        const response = await fetch('./ep2-pulso.mp3', {cache:'no-cache'});
         if (!response.ok) throw Error('No se pudo cargar la narración.');
         const blob = await response.blob();
         if (current === script && request === storyRequest) {
