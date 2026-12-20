@@ -1,3 +1,4 @@
+import { illustrate, plates } from './doctrina.mjs';
 import { frame } from './timeline.mjs';
 import { drawPulse, drawCosmos } from './pulso.mjs';
 
@@ -510,6 +511,26 @@ function drawV2(c, script, t, levels, options) {
 
   c.save();
   c.scale(c.canvas.width / 1280, c.canvas.height / 720);
+
+  const plate = script.entities[index];
+  if (plate?.type === 'doctrina' && plate.cue === index && plates[index] === plate.motif) {
+    const start = script.cues[index].at;
+    const end = script.cues[index + 1]?.at ?? script.duration;
+    c.save();
+    if (!full) {
+      c.fillStyle = '#070f22';
+      c.fillRect(0, 0, 1280, height);
+      c.translate(640 * (1 - height / 720), 0);
+      c.scale(height / 720, height / 720);
+    }
+    illustrate(c, index, time - start, end - start);
+    c.restore();
+    if (!full) {
+      drawSubtitleBand(c, script, index, time);
+    }
+    c.restore();
+    return index;
+  }
 
   // Sky gradient (o fondo cósmico oscuro para el Pulso Austral)
   if (cosmos) {

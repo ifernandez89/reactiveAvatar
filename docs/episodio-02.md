@@ -21,7 +21,7 @@ El punto de partida fue el borrador de Qwen 3 8B y la selección local de pasaje
 
 ## Regenerar la revisión
 
-1. Usar Node 24, Python con edge-tts, FFmpeg y el repositorio hermano productos_crud_bkd. Editar el TXT en ocho bloques, cada uno con título y siete líneas de locución. Ajustar los planos en scripts/ep2-revision.mjs.
+1. Usar Node 24, Python con edge-tts, FFmpeg y el repositorio hermano productos_crud_bkd. Editar el TXT en ocho bloques, cada uno con título y siete líneas de locución. Ajustar los motivos y planos en public/relato/doctrina.mjs y actualizar la [revisión visual](revision-visual.json) según la [regla de producción](../AGENTS.md).
 2. Con permiso para enviar la locución a Microsoft Edge TTS, ejecutar `node scripts/narrate-ep2.mjs`. La caché local se guarda en exports/ep2-revision. Los pasajes originales de exports/ep2 quedan fuera de Git.
 3. Ejecutar `node scripts/compose-ep2.mjs` para montar el MP3 y el JSON y después `node --test scripts/check-timeline.mjs`, `npm test` y `npm run build`. Pages reproduce el MP3 con Canvas. No hace falta renderizar un MP4.
 4. Antes de exportar, escuchar en especial la pausa de la escena 15, los términos en las escenas 17 y 31 y los nombres de las escenas 50 y 51. Confirmar el ritmo del cierre y la correspondencia de la voz con el texto.

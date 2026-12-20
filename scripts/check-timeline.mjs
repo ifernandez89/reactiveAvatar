@@ -292,20 +292,52 @@ test('v2: valida entidades y tolera tipos desconocidos para fallback seguro a s�
   assert.equal(frame(custom, 5).entities[0].type, 'compass');
 });
 
-test('Episodio 02 conserva la narración y el movimiento de cada escena', () => {
+test('Episodio 02 conserva la narración y el motivo visual de cada escena', () => {
   const story = validate(JSON.parse(readFileSync(new URL('../public/relato/ep2-pulso.json', import.meta.url))));
   assert.equal(story.cues.length, 56);
   assert.deepEqual(story.cues.map(c => c.text), blocks.flatMap(b => b.lines));
   assert.deepEqual(story.cues.map(c => c.label), blocks.flatMap(b => b.lines.map(() => b.topic)));
   assert.ok(story.duration >= 720 && story.duration <= 900);
   assert.ok(readFileSync(new URL('../public/relato/ep2-pulso.mp3', import.meta.url)).length > 0);
-  for (const cue of story.cues) {
+  assert.equal(story.entities.length, story.cues.length);
+  for (const [i, cue] of story.cues.entries()) {
     assert.ok(prepareSpokenText(cue).length <= 450);
-    const visible = t => frame(story, cue.at + t).entities.filter(e => e.opacity > 0.5);
-    const first = visible(1), later = visible(3);
-    assert.equal(first.length, 2);
-    assert.deepEqual(first.map(e => e.id), later.map(e => e.id));
-    assert.notEqual(first[0].shape, first[1].shape);
-    assert.notDeepEqual(first.map(e => [e.x, e.y]), later.map(e => [e.x, e.y]));
+    const plate = story.entities[i];
+    assert.equal(plate.type, 'doctrina');
+    assert.equal(plate.cue, i);
+    assert.equal(plate.motif, blocks.flatMap(b => b.shots)[i]);
+    assert.ok(cue.text.toLowerCase().includes(plate.motif.toLowerCase()), plate.motif);
+  }
+});
+
+test('cada relato nuevo documenta la comparación, el reúso y el arte nuevo', async () => {
+  const { readdirSync } = await import('node:fs');
+  const files = readdirSync(new URL('../public/relato/', import.meta.url));
+  const previous = new Set(['el-ser-uno-libro-1.json', 'guion.json', 'la-doctrina-secreta-ep2.json',
+    'pulso-geometrias.json', 'viaje-montana.json']);
+  const reviews = JSON.parse(readFileSync(new URL('../docs/revision-visual.json', import.meta.url)));
+  for (const file of files.filter(f => f.endsWith('.json') && !previous.has(f))) {
+    const review = reviews[file];
+    assert.ok(review?.comparacion?.trim() && review.reutilizacion?.trim(), 'Falta revisión visual de ' + file);
+    assert.ok(Array.isArray(review.nuevos) && review.nuevos.length && review.nuevos.every(s => s.trim()),
+      'Registrar las ilustraciones nuevas de ' + file);
+  }
+});
+
+test('el primer plano muestra una circunferencia completa sin deformación y luego marca el centro', async () => {
+  const { draw } = await import('../public/relato/scene.mjs');
+  const story = validate(JSON.parse(readFileSync(new URL('../public/relato/ep2-pulso.json', import.meta.url))));
+  const ellipses = [];
+  const ctx = new Proxy({
+    canvas: {width:1280,height:720},
+    createLinearGradient: () => ({addColorStop(){}}),
+    ellipse: (...args) => ellipses.push(args),
+  }, {get: (target, key) => target[key] ?? (() => {})});
+  for (const t of [0, 1, story.cues[1].at * .5]) {
+    ellipses.length = 0;
+    draw(ctx, story, t, {bass:1,mid:1,treble:1}, {subtitles:false});
+    const large = ellipses.filter(e => e[2] > 100);
+    assert.deepEqual(large, [[640,360,188,188,0,0,Math.PI*2]]);
+    assert.equal(ellipses.some(([x,y,r]) => x === 640 && y === 360 && r === 8), t > 1);
   }
 });

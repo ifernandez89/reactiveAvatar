@@ -1,5 +1,5 @@
 import { prepareSpokenText, validate } from './timeline.mjs';
-import { draw } from './scene.mjs';
+import { draw } from './scene.mjs?arte=2';
 import { narrationVoice } from './voice.mjs';
 import { assemble } from './producer.mjs';
 
@@ -94,7 +94,7 @@ async function init() {
 
   function paint() {
     if (!script) return;
-    const preview = script.fullCanvas && !running && t === 0;
+    const preview = script.fullCanvas && script.entities[0]?.type !== 'doctrina' && !running && t === 0;
     const i = draw(ctx, script, preview ? 1 : t, audioLevels(), { subtitles: !script.fullCanvas });
     seek.value = t;
     $('time').textContent = clock((t / script.duration) * duration()) + ' / ' + clock(duration());
@@ -285,7 +285,7 @@ async function init() {
   async function loadBuiltInStory(url) {
     const request = ++storyRequest;
     status('Cargando guion…');
-    const response = await fetch(url);
+    const response = await fetch(url, {cache:'no-cache'});
     if (!response.ok) {
       throw Error(`No se pudo abrir el guion (${response.status}).`);
     }
