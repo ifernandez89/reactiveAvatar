@@ -498,10 +498,12 @@ function drawEntity(c, ent, time, levels) {
   c.restore();
 }
 
-function drawV2(c, script, t, levels) {
+function drawV2(c, script, t, levels, options) {
   const { index, time, entities, backdrop } = frame(script, t);
   const bg = script.backdrop || {};
   const cosmos = bg.style === 'cosmos';
+  const full = cosmos && options?.subtitles === false;
+  const height = full ? 720 : 578;
   const skyPalette = Array.isArray(bg.sky) && bg.sky.length >= 3 ? bg.sky : ['#132444', '#385d8a', '#d89b78'];
   const groundY = Number.isFinite(bg.groundY) ? bg.groundY : 448;
   const groundColor = bg.ground || '#1a2d2b';
@@ -511,7 +513,7 @@ function drawV2(c, script, t, levels) {
 
   // Sky gradient (o fondo cósmico oscuro para el Pulso Austral)
   if (cosmos) {
-    drawCosmos(c, time, levels);
+    drawCosmos(c, time, levels, 1280, height);
   } else {
     const grad = c.createLinearGradient(0, 0, 0, groundY + 40);
     grad.addColorStop(0, skyPalette[0]);
@@ -536,11 +538,11 @@ function drawV2(c, script, t, levels) {
   // Optional warm / dusk atmospheric tint
   if (backdrop.warmth > 0) {
     c.fillStyle = `rgba(255, 184, 112, ${backdrop.warmth * 0.24})`;
-    c.fillRect(0, 0, 1280, 578);
+    c.fillRect(0, 0, 1280, height);
   }
   if (backdrop.dusk > 0) {
     c.fillStyle = `rgba(10, 18, 42, ${backdrop.dusk * 0.38})`;
-    c.fillRect(0, 0, 1280, 578);
+    c.fillRect(0, 0, 1280, height);
   }
 
   // Ground plane
@@ -554,18 +556,19 @@ function drawV2(c, script, t, levels) {
   }
 
   // Draw all declarative entities in z-order
+  if (full) c.translate(0, (height - 578) / 2);
   for (const ent of entities) {
     drawEntity(c, ent, time, levels);
   }
 
-  drawSubtitleBand(c, script, index, time);
+  if (!full) drawSubtitleBand(c, script, index, time);
   c.restore();
   return index;
 }
 
-export function draw(c, script, t, levels = null) {
+export function draw(c, script, t, levels = null, options) {
   if (script.version === 2) {
-    return drawV2(c, script, t, levels);
+    return drawV2(c, script, t, levels, options);
   }
   return drawV1(c, script, t);
 }

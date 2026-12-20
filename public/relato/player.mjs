@@ -94,7 +94,8 @@ async function init() {
 
   function paint() {
     if (!script) return;
-    const i = draw(ctx, script, t, audioLevels());
+    const preview = script.fullCanvas && !running && t === 0;
+    const i = draw(ctx, script, preview ? 1 : t, audioLevels(), { subtitles: !script.fullCanvas });
     seek.value = t;
     $('time').textContent = clock((t / script.duration) * duration()) + ' / ' + clock(duration());
     if (i === last) return;
@@ -245,6 +246,8 @@ async function init() {
       return row;
     }));
     script = validated;
+    $('#ep2-review').hidden = !script.fullCanvas;
+    canvas.setAttribute('aria-label', script.title);
 
     const series = (script.series || (script.version === 1 ? 'VISLUMBRE' : 'RELATO')).toUpperCase();
     $('#series-badge').textContent = `${series}  /  v${script.version}`;
@@ -278,19 +281,45 @@ async function init() {
     }
   }
 
+  let storyRequest = 0;
   async function loadBuiltInStory(url) {
+    const request = ++storyRequest;
     status('Cargando guion…');
     const response = await fetch(url);
     if (!response.ok) {
       throw Error(`No se pudo abrir el guion (${response.status}).`);
     }
     const data = await response.json();
+    if (request !== storyRequest) return;
+    const narrated = url === './ep2-pulso.json';
+    if (narrated) data.fullCanvas = true;
     applyScript(data, data.title || url);
     $('#readings').hidden = !url.endsWith('el-ser-uno-libro-1.json');
+    if (narrated) {
+      const current = script;
+      play.disabled = true;
+      status('Cargando narración de Tomás…');
+      try {
+        const response = await fetch('./ep2-pulso.mp3');
+        if (!response.ok) throw Error('No se pudo cargar la narración.');
+        const blob = await response.blob();
+        if (current === script && request === storyRequest) {
+          loadAudio(new File([blob], 'Tomás · Episodio 02.mp3', {type:'audio/mpeg'}));
+        }
+      } catch (error) {
+        if (current === script) {
+          play.disabled = false;
+          status('Narración no disponible. Podés usar la voz del navegador.');
+        }
+      }
+    }
   }
 
   for (const button of document.querySelectorAll('#readings button')) {
     button.onclick = () => jump(Number(button.dataset.at));
+  }
+  for (const button of document.querySelectorAll('#ep2-review button')) {
+    button.onclick = () => jump(script.cues[Number(button.dataset.cue) - 1].at);
   }
 
   play.onclick = () => (running ? stop() : begin());

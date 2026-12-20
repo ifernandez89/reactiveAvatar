@@ -290,3 +290,19 @@ test('v2: valida entidades y tolera tipos desconocidos para fallback seguro a sÃ
   });
   assert.equal(frame(custom, 5).entities[0].type, 'compass');
 });
+
+test('Episodio 02 conserva la narraciÃ³n y el movimiento de cada escena', () => {
+  const story = validate(JSON.parse(readFileSync(new URL('../public/relato/ep2-pulso.json', import.meta.url))));
+  assert.equal(story.cues.length, 56);
+  assert.ok(story.duration >= 720 && story.duration <= 900);
+  assert.ok(readFileSync(new URL('../public/relato/ep2-pulso.mp3', import.meta.url)).length > 0);
+  for (const cue of story.cues) {
+    assert.ok(prepareSpokenText(cue).length <= 450);
+    const visible = t => frame(story, cue.at + t).entities.filter(e => e.opacity > 0.5);
+    const first = visible(1), later = visible(3);
+    assert.equal(first.length, 2);
+    assert.deepEqual(first.map(e => e.id), later.map(e => e.id));
+    assert.notEqual(first[0].shape, first[1].shape);
+    assert.notDeepEqual(first.map(e => [e.x, e.y]), later.map(e => [e.x, e.y]));
+  }
+});
