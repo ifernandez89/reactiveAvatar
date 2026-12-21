@@ -17,6 +17,8 @@ El [validador](../public/relato/episodio.mjs) se usa en composición, reproducci
 
 Examinar la apertura, las transiciones, una vista conjunta de todos los planos y el cierre. Probar el mismo instante cambiando las bandas de entrada y comprobar movimiento del contorno, legibilidad y sincronía. El control automático no acredita por sí solo calidad artística ni fidelidad narrativa. Guardar revisión de Git, guion, audio y procedencia de las formas. La aprobación editorial y la exportación final son pasos separados.
 
+**Paquete obligatorio para YouTube Studio (regla a fuego):** Al exportar un episodio o cargar sus metadatos en YouTube Studio, generar SIEMPRE el archivo de **subtítulos sincronizados (`.srt`, codificación ANSI / Windows-1252)** junto al MP4 y subirlo a YouTube Studio en el mismo paso junto con el título (con autor), la descripción con capítulos exactos y derechos de autor, las etiquetas, el idioma y la categoría.
+
 ## Fidelidad al libro · Regla editorial obligatoria
 
 Para cada episodio, priorizar las imágenes, escenas, términos y ejemplos del texto fuente. Ante un concepto difícil, recuperar primero los pasajes que lo explican. No sustituirlos por historias inventadas ni trasladarlos a situaciones modernas ajenas al libro. Revisar también símbolos, rótulos y transiciones. Una analogía excepcional debe ser breve, necesaria, identificada como editorial y compatible con el tono de la obra. Nunca convertirla en una trama paralela.

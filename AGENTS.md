@@ -22,3 +22,11 @@ Registrar la procedencia por bloque. Separar texto, comentarios del autor y lect
 Cuando el titular pida reeditar un episodio de ReactiveAvatar y dejarlo disponible para revisar, su preferencia es conservar la voz argentina de Tomás (es-AR-TomasNeural), sintetizar con Microsoft Edge TTS solo las líneas de locución nuevas o modificadas y publicar la revisión sincronizada en GitHub Pages del mismo repositorio. Recordar esta elección entre revisiones y evitar reconfirmaciones rutinarias dentro de ese alcance.
 
 Enviar exclusivamente el texto narrable del episodio destinado a publicación. Mantener locales los libros, el corpus, las notas privadas y las credenciales. Respetar cambios de decisión y los controles de autorización del entorno. La preferencia no incluye otros proveedores, otros proyectos, exportación final ni publicación en YouTube.
+
+## Publicación en YouTube Studio · Regla obligatoria a fuego (Subtítulos + Metadatos completos)
+
+Cuando el titular pida completar metadatos de un episodio en YouTube Studio (título, descripción, etiquetas, categoría, etc.), es **ESTRICTAMENTE OBLIGATORIO** incluir SIEMPRE el paquete completo sin omitir los subtítulos:
+
+1. **Generar el archivo `.srt` sincronizado** a partir del JSON oficial del episodio (`node scripts/generate-srt.mjs <json> <salida.srt>`), en **codificación ANSI (Windows-1252 / `latin1`)**, limpiando caracteres Unicode conflictivos (`—`, `…`, comillas curvas).
+2. **Completar Título (incluyendo el autor), Descripción (con `⏱️ Capítulos del episodio:` y timestamps exactos + nota editorial + aviso de derechos de autor), Etiquetas, Audiencia, Idioma y Categoría.**
+3. **Subir y guardar los subtítulos `.srt` con marcas de tiempo en YouTube Studio** (sección *Subtítulos* / *Elementos del video*) en el mismo paso, para que queden disponibles de inmediato al revisar o publicar el episodio. Nunca entregar un episodio en YouTube Studio sin subtítulos cargados.
