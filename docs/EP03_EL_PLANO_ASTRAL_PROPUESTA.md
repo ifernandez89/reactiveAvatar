@@ -107,4 +107,148 @@ Distinguir el paralelo literario de una corroboración independiente. Llevar la 
 5. Crear un JSON propio para el episodio. El selector ya muestra *El camino a la montaña* con el número 03. Conservar ese relato y diferenciarlo como demostración al integrar el nuevo episodio.
 6. Probar carga, sincronía, subtítulos, legibilidad de las cifras y continuidad visual del último plano del episodio 02 al primero del 03. Ejecutar las pruebas de línea de tiempo y la compilación.
 
-**Posible continuidad de la serie** · *Formas del pensamiento* de Besant y Leadbeater, luego *Dreams* de Leadbeater y una lectura de *El hombre y sus símbolos* de Jung y colaboradores para contrastar interpretaciones de la experiencia onírica. Más adelante, *El Kybalión* y el mentalismo.
+---
+
+## Primera temporada · Los misterios de la conciencia
+
+Título de temporada provisional. El episodio 03 abre la segunda parte del recorrido. El orden de las seis obras ya está acordado como orientación editorial; los títulos, duraciones y escenas de los episodios 04 a 06 se definirán al leer sus fuentes y escribir los guiones.
+
+### Hilo conceptual de la temporada
+
+**Pregunta transversal** — ¿Qué es la conciencia, cómo se relaciona con el mundo que experimentamos y qué puede cambiar o permanecer en ella a lo largo de nuestra existencia?
+
+| Ep. | Obra y autor | Pregunta que orienta el relato | Concepto que entrega al episodio siguiente |
+|---|---|---|---|
+| 01 | *El Ser Uno: Los arcanos de Thoth* — Franca Rosa Canonico de Schramm | ¿Puede el universo conocerse a sí mismo? | La unidad primordial, el pensamiento y el problema de la identidad. |
+| 02 | *La doctrina secreta* — Helena P. Blavatsky | ¿Cómo surge la multiplicidad de una unidad primordial? | La manifestación, la diferenciación y la chispa que atraviesa distintas formas. |
+| 03 | *El plano astral* — Charles W. Leadbeater | ¿Hasta dónde se extiende nuestra conciencia y cómo distinguimos lo que percibimos de lo que imaginamos? | Los límites de la percepción, las formas del pensamiento y la continuidad de la experiencia. |
+| 04 | *La teoría sintérgica* — Jacobo Grinberg-Zylberbaum | ¿Cómo se configura la realidad que experimentamos? | El papel del observador y la relación entre percepción y mundo. |
+| 05 | *Las enseñanzas de don Juan: una forma yaqui de conocimiento* — Carlos Castaneda | ¿Podemos aprender a percibir y vivir el mundo de otra manera? | El aprendizaje, la transformación personal y la relación con lo desconocido. |
+| 06 | *Muchas vidas, muchos maestros* — Brian L. Weiss | ¿Qué permanece de nuestra identidad a través del tiempo, el sufrimiento y la muerte? | La memoria, la identidad, los vínculos y el regreso a la pregunta por el origen. |
+
+```mermaid
+flowchart TD
+    A["01 · Origen"] --> B["02 · Manifestación"]
+    B --> C["03 · Percepción y mundo astral"]
+    C --> D["04 · Construcción de la experiencia"]
+    D --> E["05 · Aprendizaje y transformación"]
+    E --> F["06 · Identidad y trascendencia"]
+    F -->|"¿Qué permanece?"| A
+```
+
+Esta secuencia es una lectura editorial propia de Pulso Austral. Cada obra conserva su contexto, su vocabulario y su manera de justificar sus afirmaciones. El arco de la temporada se construye mediante preguntas compartidas y diferencias significativas entre autores. La coincidencia de imágenes o ideas entre libros permite comparaciones filosóficas, pero no confirma su validez empírica.
+
+### Matriz de temas que atraviesan los seis episodios
+
+| Eje | Desarrollo durante la temporada |
+|---|---|
+| Unidad y diversidad | EP01 y EP02 exploran el paso de un principio común a una multiplicidad de formas. EP04 permite volver sobre la relación entre una estructura propuesta del espacio y la diversidad de lo percibido. |
+| Conciencia e identidad | La memoria perdida de los viajeros del EP01 y la chispa del EP02 llevan a la continuidad de conciencia del EP03 y al problema de la identidad autobiográfica del EP06. |
+| Pensamiento y percepción | Los seres-pensamientos del EP01 y las formas mentales del EP03 abren la pregunta sobre la construcción de experiencia del EP04 y los cambios de perspectiva del EP05. |
+| Aprendizaje y discernimiento | La dificultad de reconocer lo que se percibe en el EP03 conduce al examen de las hipótesis del EP04 y a la relación maestro-aprendiz del EP05. En el EP06 reaparece como interrogación sobre la memoria. |
+| Ética y transformación | ¿Qué cambia en nuestra manera de actuar cuando cambia nuestra interpretación de la vida? Los efectos del pensamiento, la responsabilidad ante el conocimiento y el cuidado de los vínculos permiten llevar las seis obras a situaciones cotidianas. |
+| Límites del conocimiento | Mantener presente cómo sabemos lo que creemos saber. Distinguir relatos, interpretaciones, propuestas teóricas, resultados experimentales y conclusiones respaldadas. |
+
+## Episodio 04 · La teoría sintérgica — ¿Quién construye la realidad?
+
+**Obra base** · *La teoría sintérgica*, Jacobo Grinberg-Zylberbaum.
+
+**Función en la temporada** · Pasar de la descripción teosófica de un territorio invisible a una propuesta sobre cómo emerge la propia experiencia perceptiva. El cambio de marco es importante. Leadbeater atribuye ciertas experiencias a planos astrales; Grinberg propone una interacción entre el campo neuronal y una estructura fundamental del espacio que denomina *lattice*. El episodio debe examinar esa propuesta en sus propios términos.
+
+### Recorrido para investigar y escribir
+
+1. Partir de un objeto sencillo. Una silueta contempla una esfera. Plantear la diferencia entre el objeto y la experiencia que tenemos de él.
+2. Introducir el problema de la percepción y explicar, a partir del libro, qué entiende Grinberg por *lattice*, campo neuronal y teoría sintérgica.
+3. Representar visualmente la interacción que propone el autor y el surgimiento de la experiencia. Aclarar que la retícula es una ilustración conceptual.
+4. Explorar la relación entre el observador, el espacio y los estados de conciencia. Distinguir el modelo de Grinberg de resultados establecidos sobre procesamiento sensorial y actividad cerebral.
+5. Si el material lo permite, examinar el experimento del potencial transferido de 1994. Explicar su diseño general, sus resultados reportados y qué evidencia adicional haría falta para sostener una interpretación de comunicación no local o entrelazamiento cuántico entre cerebros.
+6. Cerrar con la pregunta por la posibilidad de aprender a percibir de otro modo.
+
+**Propuesta visual** · Recuperar la esfera luminosa del final del EP03. La esfera se encuentra dentro de una retícula. Cuando aparece el observador, la retícula se deforma en una representación de la hipótesis de Grinberg y surgen contornos de un paisaje. Distinguir visualmente cuando estamos ilustrando una hipótesis de cuando mostramos una observación.
+
+**Pregunta de transición desde Leadbeater.**
+
+> Anoche nos preguntábamos si lo que veíamos pertenecía a un mundo invisible o había nacido en nuestra propia mente. Esta vez vamos a abrir los ojos. ¿Cómo llega a aparecer ante nosotros aquello que llamamos realidad?
+
+**Pregunta hacia Castaneda.**
+
+> Si nuestra manera de experimentar el mundo puede cambiar, ¿qué tendríamos que aprender para volver a mirarlo?
+
+**Referencias de partida para consultar** · La obra original y el artículo de Grinberg-Zylberbaum y colaboradores de 1994, [The Einstein–Podolsky–Rosen Paradox in the Brain: The Transferred Potential](https://doi.org/10.4006/1.3029159). Evaluar por separado la calidad metodológica y la evidencia independiente. El artículo se incorporará solo después de revisar el texto completo.
+
+## Episodio 05 · Las enseñanzas de don Juan — El camino del conocimiento
+
+**Obra base** · *Las enseñanzas de don Juan: una forma yaqui de conocimiento*, Carlos Castaneda.
+
+**Función en la temporada** · Dar forma narrativa a la pregunta por el aprendizaje y la transformación de la percepción. El espectador acompaña a un aprendiz que descubre otras maneras de interpretar su experiencia. La tensión entre maestro, aprendiz, miedo y conocimiento aporta un ritmo distinto al de los episodios teóricos.
+
+### Recorrido para investigar y escribir
+
+1. Presentar al narrador y su encuentro con don Juan dentro del relato. Situar la obra en su contexto literario y antropológico.
+2. Explorar cómo Castaneda describe la realidad ordinaria y no ordinaria, y cómo el aprendiz intenta comprender lo que vive.
+3. Desarrollar los cuatro enemigos del hombre de conocimiento como núcleo dramático del episodio.
+
+| Enemigo | Pregunta para el espectador | Imagen narrativa |
+|---|---|---|
+| Miedo | ¿Qué hacemos cuando lo desconocido nos paraliza? | Una silueta ante un sendero oscuro que todavía no conoce. |
+| Claridad | ¿En qué momento nuestra certeza empieza a cegarnos? | Una luz intensa oculta detalles del paisaje. |
+| Poder | ¿Cómo actuamos cuando sentimos que dominamos una situación? | La figura experimenta una expansión de energía y debe decidir cómo orientarla. |
+| Vejez | ¿Cómo encontrar sentido ante los límites del tiempo? | El recorrido del sol y la lentitud progresiva de la silueta. |
+
+4. Desarrollar la elección de un camino con corazón y el valor de la disciplina y el discernimiento. Cotejar cada concepto con el primer libro y dejar para futuras lecturas las enseñanzas introducidas en otros tomos.
+5. Reflexionar sobre el aprendizaje y la responsabilidad del maestro. Tratar las experiencias con plantas psicoactivas en el contexto de la obra, sin instrucciones de uso ni invitaciones a reproducirlas.
+6. Abrir la pregunta por la muerte y la memoria después del recorrido de los cuatro enemigos.
+
+**Propuesta visual** · La retícula del EP04 adquiere la forma de un sendero bajo un cielo geométrico. Dos siluetas recorren un desierto; las mismas formas del paisaje se reinterpretan durante los encuentros con los cuatro enemigos. Las representaciones son originales y no pretenden reproducir ceremonias indígenas.
+
+**Criterio editorial** · La autenticidad etnográfica de los relatos de Castaneda fue seriamente cuestionada. Presentar a don Juan como figura del relato y evitar atribuir a toda la cultura yaqui las ideas de sus libros. Véase Andrei A. Znamenski, [Anthropology, Castaneda's Healing Fiction, and Neo-shamanism Print Culture](https://doi.org/10.1093/acprof:oso/9780195172317.003.0006), para contextualizar la recepción de la obra.
+
+**Pregunta hacia Weiss.**
+
+> Durante el camino, el aprendiz tuvo que enfrentarse al miedo, a su propia certeza, al poder y, finalmente, al paso del tiempo. ¿Qué queda de todo lo aprendido cuando termina nuestra historia?
+
+## Episodio 06 · Muchas vidas, muchos maestros — La memoria del alma
+
+**Obra base** · *Muchas vidas, muchos maestros*, Brian L. Weiss.
+
+**Función en la temporada** · Recuperar el problema de la continuidad de conciencia del EP03 desde la memoria autobiográfica, el sufrimiento, los vínculos y el sentido de la vida. El caso de Catherine, tal como lo relata Weiss, proporciona el eje narrativo.
+
+### Recorrido para investigar y escribir
+
+1. Presentar la relación terapéutica entre Weiss y Catherine, sus motivos de consulta y las experiencias que el autor relata bajo hipnosis. Mantener claros los cambios entre voz narrativa, testimonio e interpretación.
+2. Explorar la sucesión de escenas atribuidas a distintas vidas y los mensajes que el autor asocia a los maestros. Tratar la idea de reencarnación como creencia e interpretación de esos testimonios.
+3. Preguntar qué distingue un recuerdo autobiográfico de una experiencia imaginada o de un relato que se siente auténtico.
+4. Incorporar la investigación sobre memoria reconstructiva y sugestión hipnótica. Una experiencia puede vivirse con intensidad y tener importancia personal aunque su origen histórico sea incierto.
+5. Retomar el miedo a la muerte, el aprendizaje y la memoria de los episodios anteriores. Explorar el sentido ético y afectivo que Weiss atribuye a la experiencia.
+6. Volver a la pregunta inaugural de la temporada. ¿Qué es lo que mantiene unida la historia de una persona? Dejar abierta la cuestión de la supervivencia de la conciencia.
+
+**Propuesta visual** · Una misma silueta atraviesa varios paisajes y épocas representados por geometrías. Un hilo luminoso vincula las escenas como símbolo de una posible continuidad, sin presentarla como un hecho demostrado. Al final, el hilo se repliega y vuelve a aparecer el círculo con un punto del EP02.
+
+**Criterio editorial** · Las experiencias descritas por Weiss no prueban la reencarnación ni establecen la eficacia de las regresiones como tratamiento. Evitar promesas terapéuticas, ejercicios de regresión o sugestiones dirigidas a recuperar supuestas vidas pasadas. Tratar el sufrimiento y el duelo con sensibilidad. Consultar [Does Hypnosis Aid Memory Retrieval?: A Review of Steven Jay Lynn's Research (2025)](https://pubmed.ncbi.nlm.nih.gov/40574575/) para el contexto sobre sugestión y exactitud del recuerdo.
+
+**Cierre de temporada para desarrollar.**
+
+> Empezamos imaginando una conciencia universal y terminamos preguntándonos por la nuestra. Atravesamos cosmologías, sueños, formas de pensamiento, modelos de percepción, viajes de aprendizaje y recuerdos. ¿Qué podemos conocer de aquello que somos? ¿Y cómo cambia nuestra manera de vivir mientras buscamos esa respuesta?
+
+## Continuidad visual y sonora entre episodios
+
+| Transición | Elemento visual que reaparece | Función |
+|---|---|---|
+| 01 → 02 | Los viajeros, la chispa y la vibración | Pasar del origen a la diferenciación. |
+| 02 → 03 | La hoja con dos círculos | Introducir el cambio de perspectiva y la interpenetración. Esta transición ya integra la apertura del EP03. |
+| 03 → 04 | La esfera luminosa del cierre y la retícula | De la pregunta por lo percibido al problema de cómo aparece una experiencia. Preservar el cierre original del EP03. |
+| 04 → 05 | La retícula que se transforma en sendero | Del modelo perceptivo al relato de aprendizaje. |
+| 05 → 06 | El sendero, el paso del tiempo y un hilo luminoso | De la transformación personal a la continuidad de la identidad. |
+| 06 → 01/02 | El hilo, la chispa y el círculo original | Cerrar el ciclo y recuperar las preguntas por la unidad y el origen. |
+
+Mantener cada episodio comprensible por separado. Usar una breve evocación de lo anterior cuando aporte una idea necesaria. Conservar motivos sonoros y pausas reconocibles, dejando que cada obra tenga su propia atmósfera. Todo motivo nuevo seguirá el formato declarativo y las primitivas de Pulso Austral 2D.
+
+## Desarrollo futuro y uso con JarBees
+
+- Completar EP03 según su propuesta y revisión documental. El itinerario de temporada informa sus conexiones; no requiere alterar su estructura de diez capítulos.
+- Antes de producir EP04, EP05 y EP06, incorporar las ediciones de trabajo a la biblioteca de JarBees y preparar un esquema sustentado en pasajes verificables. Las propuestas de esta hoja orientan la investigación.
+- Para cada episodio, producir una ficha de conceptos con fuente, página, interpretación editorial, dudas abiertas y motivo visual. Registrar qué idea proviene de la obra y qué analogía fue creada para el guion.
+- Revisar el hilo de toda la temporada al aprobar cada nuevo guion. Mantener las preguntas recurrentes, sin forzar equivalencias entre doctrinas ni repetir definiciones innecesariamente.
+- Presentar después cada guion, audio y JSON como piezas revisables por separado. Los episodios 04–06 quedan planificados; todavía no tienen guion ni animación definitivos.
+
+**Lecturas complementarias para una etapa posterior** · *Formas del pensamiento* de Annie Besant y Leadbeater; *Dreams* de Leadbeater; *El hombre y sus símbolos* de Jung y colaboradores; una selección de obras de Mario Javier Sabán sobre Cábala; y *El Kybalión* para abordar el mentalismo. Estas lecturas pueden ampliar el diálogo con la psicología, las tradiciones espirituales y la filosofía sin modificar el orden de los seis episodios de esta primera temporada.
