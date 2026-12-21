@@ -1,6 +1,8 @@
 import { validateEpisode } from '../public/relato/episodio.mjs';
 import { stage } from './pulso-ep2.mjs';
 import { blocks } from './ep2-revision.mjs';
+import { stage as stageEp3 } from './pulso-ep3.mjs';
+import { blocks as blocksEp3 } from './ep3-revision.mjs';
 import test from 'node:test';
 import { assemble } from '../public/relato/producer.mjs';
 
@@ -374,4 +376,36 @@ test('Episodio 02 mantiene la lectura de Dzyan y los antepasados lunares sin la 
   }
   assert.doesNotMatch(narration, /celular|captura de pantalla|mensaje al grupo|pulgar|teléfono/i);
   assert.ok(entities.every(e => !['telefono', 'captura', 'enviar', 'llamada'].includes(e.symbol)));
+});
+
+test('Episodio 03 conserva la narración, continuidad EP02→EP03, cifras legibles y cierre hacia EP04', () => {
+  const story = validateEpisode(
+    JSON.parse(readFileSync(new URL('../public/relato/ep3-pulso.json', import.meta.url), 'utf8')),
+  );
+  assert.equal(story.cues.length, 70);
+  assert.deepEqual(story.cues.map((c) => c.text), blocksEp3.flatMap((b) => b.lines));
+  assert.deepEqual(story.cues.map((c) => c.label), blocksEp3.flatMap((b) => b.lines.map(() => b.topic)));
+  assert.ok(story.duration >= 650 && story.duration <= 1500);
+  assert.ok(readFileSync(new URL('../public/relato/ep3-pulso.mp3', import.meta.url)).length > 0);
+  for (const [i, cue] of story.cues.entries()) {
+    assert.ok(prepareSpokenText(cue).length <= 450, 'longitud excesiva en cue ' + i);
+    const motif = blocksEp3.flatMap((b) => b.shots)[i];
+    assert.ok(cue.text.toLowerCase().includes(motif.toLowerCase()), motif);
+    const end = story.cues[i + 1]?.at ?? story.duration;
+    const expected = stageEp3(i, motif, cue.at, end);
+    assert.deepEqual(story.entities.filter((e) => e.cue === i), JSON.parse(JSON.stringify(expected)));
+    assert.ok(frame(story, (cue.at + end) / 2).entities.some((e) => e.cue === i && e.opacity > 0.5));
+  }
+  // Continuidad exacta con el plano 55 del EP02 (hoja + dos círculos con centros en 475 y 805)
+  const first = frame(story, 0).entities.filter((e) => e.opacity > 0);
+  assert.deepEqual(first.map((e) => e.symbol), ['hoja', 'circle', 'circle', 'circle', 'circle']);
+  assert.deepEqual(first.filter((e) => e.size === 134).map((e) => e.x), [475, 805]);
+  // Cifras 139 y 931 presentes y con onda contenida para mantener legibilidad
+  const num139 = story.entities.filter((e) => e.symbol === 'num139');
+  const num931 = story.entities.filter((e) => e.symbol === 'num931');
+  assert.ok(num139.length >= 3 && num931.length >= 4);
+  for (const e of [...num139, ...num931]) assert.ok(e.wave > 0 && e.wave <= 0.05, e.id);
+  // Cierre en esfera luminosa pulsante persistente (puente a EP04)
+  const closing = frame(story, story.duration).entities.filter((e) => e.opacity > 0.9);
+  assert.deepEqual(closing.map((e) => e.shape), ['sphere']);
 });

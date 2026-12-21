@@ -247,7 +247,8 @@ async function init() {
       return row;
     }));
     script = validated;
-    $('#ep2-review').hidden = !script.fullCanvas;
+    $('#ep2-review').hidden = script.reviewPanel !== '#ep2-review';
+    $('#ep3-review').hidden = script.reviewPanel !== '#ep3-review';
     canvas.setAttribute('aria-label', script.title);
 
     const series = (script.series || (script.version === 1 ? 'VISLUMBRE' : 'RELATO')).toUpperCase();
@@ -282,6 +283,10 @@ async function init() {
     }
   }
 
+  const NARRATED_EPISODES = {
+    './ep2-pulso.json': { mp3: './ep2-pulso.mp3', fileName: 'Tomás · Episodio 02.mp3', panel: '#ep2-review' },
+    './ep3-pulso.json': { mp3: './ep3-pulso.mp3', fileName: 'Tomás · Episodio 03.mp3', panel: '#ep3-review' },
+  };
   let storyRequest = 0;
   async function loadBuiltInStory(url) {
     const request = ++storyRequest;
@@ -292,8 +297,11 @@ async function init() {
     }
     const data = await response.json();
     if (request !== storyRequest) return;
-    const narrated = url === './ep2-pulso.json';
-    if (narrated) data.fullCanvas = true;
+    const narrated = NARRATED_EPISODES[url] || null;
+    if (narrated) {
+      data.fullCanvas = true;
+      data.reviewPanel = narrated.panel;
+    }
     applyScript(data, data.title || url);
     $('#readings').hidden = !url.endsWith('el-ser-uno-libro-1.json');
     if (narrated) {
@@ -301,11 +309,11 @@ async function init() {
       play.disabled = true;
       status('Cargando narración de Tomás…');
       try {
-        const response = await fetch('./ep2-pulso.mp3', {cache:'no-cache'});
+        const response = await fetch(narrated.mp3, {cache:'no-cache'});
         if (!response.ok) throw Error('No se pudo cargar la narración.');
         const blob = await response.blob();
         if (current === script && request === storyRequest) {
-          loadAudio(new File([blob], 'Tomás · Episodio 02.mp3', {type:'audio/mpeg'}));
+          loadAudio(new File([blob], narrated.fileName, {type:'audio/mpeg'}));
         }
       } catch (error) {
         if (current === script) {
@@ -319,7 +327,7 @@ async function init() {
   for (const button of document.querySelectorAll('#readings button')) {
     button.onclick = () => jump(Number(button.dataset.at));
   }
-  for (const button of document.querySelectorAll('#ep2-review button')) {
+  for (const button of document.querySelectorAll('#ep2-review button, #ep3-review button')) {
     button.onclick = () => jump(script.cues[Number(button.dataset.cue) - 1].at);
   }
 
