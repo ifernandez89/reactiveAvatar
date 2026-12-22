@@ -3,6 +3,8 @@ import { stage } from './pulso-ep2.mjs';
 import { blocks } from './ep2-revision.mjs';
 import { stage as stageEp3 } from './pulso-ep3.mjs';
 import { blocks as blocksEp3 } from './ep3-revision.mjs';
+import { stage as stageEp4 } from './pulso-ep4.mjs';
+import { blocks as blocksEp4 } from './ep4-revision.mjs';
 import test from 'node:test';
 import { assemble } from '../public/relato/producer.mjs';
 
@@ -408,4 +410,37 @@ test('Episodio 03 conserva la narración, continuidad EP02→EP03, cifras legibl
   // Cierre en esfera luminosa pulsante persistente (puente a EP04)
   const closing = frame(story, story.duration).entities.filter((e) => e.opacity > 0.9);
   assert.deepEqual(closing.map((e) => e.shape), ['sphere']);
+});
+
+test('Episodio 04 conserva la narración de Steiner, continuidad EP03→EP04, flores de loto y punto final hacia EP05', () => {
+  const story = validateEpisode(
+    JSON.parse(readFileSync(new URL('../public/relato/ep4-pulso.json', import.meta.url), 'utf8')),
+  );
+  assert.equal(story.cues.length, 70);
+  assert.deepEqual(story.cues.map((c) => c.text), blocksEp4.flatMap((b) => b.lines));
+  assert.deepEqual(story.cues.map((c) => c.label), blocksEp4.flatMap((b) => b.lines.map(() => b.topic)));
+  assert.ok(story.duration >= 700 && story.duration <= 1500);
+  assert.ok(readFileSync(new URL('../public/relato/ep4-pulso.mp3', import.meta.url)).length > 0);
+  for (const [i, cue] of story.cues.entries()) {
+    assert.ok(prepareSpokenText(cue).length <= 450, 'longitud excesiva en cue ' + i);
+    const motif = blocksEp4.flatMap((b) => b.shots)[i];
+    assert.ok(cue.text.toLowerCase().includes(motif.toLowerCase()), motif);
+    const end = story.cues[i + 1]?.at ?? story.duration;
+    const expected = stageEp4(i, motif, cue.at, end);
+    assert.deepEqual(story.entities.filter((e) => e.cue === i), JSON.parse(JSON.stringify(expected)));
+    assert.ok(frame(story, (cue.at + end) / 2).entities.some((e) => e.cue === i && e.opacity > 0.5));
+  }
+  // Continuidad exacta con el plano 69 del EP03 (esfera luminosa en 640,289 size 135)
+  const first = frame(story, 0).entities.filter((e) => e.opacity > 0);
+  assert.equal(first[0].shape, 'sphere');
+  assert.equal(first[0].size, 135);
+  // Cuatro flores de loto radiales presentes con onda controlada
+  for (const lotus of ['loto16', 'loto12', 'loto10', 'loto6']) {
+    assert.ok(story.entities.some((e) => e.symbol === lotus && e.wave > 0), lotus);
+  }
+  // Dos umbrales (Guardián Menor y Mayor) y cierre en punto luminoso persistente (puente a EP05)
+  assert.ok(story.entities.some((e) => e.symbol === 'umbral_menor'));
+  assert.ok(story.entities.some((e) => e.symbol === 'umbral_mayor'));
+  const closing = frame(story, story.duration).entities.filter((e) => e.opacity > 0.5);
+  assert.ok(closing.some((e) => e.shape === 'circle' && e.size === 18 && e.opacity > 0.95));
 });

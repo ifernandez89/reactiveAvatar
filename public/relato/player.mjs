@@ -249,6 +249,7 @@ async function init() {
     script = validated;
     $('#ep2-review').hidden = script.reviewPanel !== '#ep2-review';
     $('#ep3-review').hidden = script.reviewPanel !== '#ep3-review';
+    $('#ep4-review').hidden = script.reviewPanel !== '#ep4-review';
     canvas.setAttribute('aria-label', script.title);
 
     const series = (script.series || (script.version === 1 ? 'VISLUMBRE' : 'RELATO')).toUpperCase();
@@ -286,6 +287,7 @@ async function init() {
   const NARRATED_EPISODES = {
     './ep2-pulso.json': { mp3: './ep2-pulso.mp3', fileName: 'Tomás · Episodio 02.mp3', panel: '#ep2-review' },
     './ep3-pulso.json': { mp3: './ep3-pulso.mp3', fileName: 'Tomás · Episodio 03.mp3', panel: '#ep3-review' },
+    './ep4-pulso.json': { mp3: './ep4-pulso.mp3', fileName: 'Tomás · Episodio 04.mp3', panel: '#ep4-review' },
   };
   let storyRequest = 0;
   async function loadBuiltInStory(url) {
@@ -327,7 +329,7 @@ async function init() {
   for (const button of document.querySelectorAll('#readings button')) {
     button.onclick = () => jump(Number(button.dataset.at));
   }
-  for (const button of document.querySelectorAll('#ep2-review button, #ep3-review button')) {
+  for (const button of document.querySelectorAll('#ep2-review button, #ep3-review button, #ep4-review button')) {
     button.onclick = () => jump(script.cues[Number(button.dataset.cue) - 1].at);
   }
 

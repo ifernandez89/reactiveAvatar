@@ -9,8 +9,16 @@ Aprobaciones editoriales confirmadas el 20 de diciembre de 2026. La duración co
 | 01 | [El Ser Uno · Libro I — Los Arcanos de Thoth](public/relato/el-ser-uno-libro-1.json) | Aprobado | 13:55 | 55 | [7a312c0](https://github.com/ifernandez89/reactiveAvatar/commit/7a312c0) |
 | 02 | [La doctrina secreta · Estancia VII de Dzyan y los antepasados lunares](public/relato/ep2-pulso.json) | Aprobado | 14:10 | 56 | [bb73c7b](https://github.com/ifernandez89/reactiveAvatar/commit/bb73c7b) |
 | 03 | [El plano astral — Más allá de los sentidos](public/relato/ep3-pulso.json) | Aprobado | 13:42 | 70 | [07657e1](https://github.com/ifernandez89/reactiveAvatar/commit/07657e1) |
+| 04 | [Cómo conocer los mundos superiores — El camino del umbral](public/relato/ep4-pulso.json) | En revisión (Pages) | 13:59 | 70 | Pendiente de aprobación |
 
 El 20 de diciembre de 2026 se exportó y verificó el episodio 02 en `exports/La-Doctrina-Secreta-v1.mp4` (H.264, 1920 × 1080, 24 fps, audio AAC a 48 kHz). El 21 de diciembre de 2026 se aprobó, exportó y verificó el episodio 03 en `exports/El-Plano-Astral-v1.mp4` (H.264 NVENC, 1920 × 1080, 24 fps, audio AAC a 48 kHz, 13:42, 19.728 fotogramas). Los archivos MP4 se conservan localmente fuera de Git.
+
+## 2026-12-22 · Episodio 04 · Cómo conocer los mundos superiores — El camino del umbral (en revisión en Pages)
+
+- Guion completo de 10 capítulos y 70 escenas ([docs/ep4-locucion.txt](docs/ep4-locucion.txt)) cotejado contra *Cómo conocer los mundos superiores* (GA 10) de Rudolf Steiner en `jarbees_data` (`id=120`, ficha de fuentes por bloque en [docs/ep4-fuentes.md](docs/ep4-fuentes.md)).
+- Narración sintetizada con voz argentina de Tomás (`es-AR-TomasNeural`, Microsoft Edge TTS) y sincronizada en `public/relato/ep4-pulso.mp3` + `public/relato/ep4-pulso.json` (`13:59`, 70 escenas, 162 entidades `pulse`, 68 motivos). Subtítulos ANSI de respaldo generados en `exports/Como-Conocer-los-Mundos-Superiores-v1.srt` (`180` bloques).
+- Dirección visual exclusiva en Pulso Austral 2D ([scripts/pulso-ep4.mjs](scripts/pulso-ep4.mjs)) con continuidad exacta desde la esfera del EP03 hacia la puerta del Acto II, reloj de 5 minutos, brote/planta marchita, piedra/animal, pruebas de fuego/agua/aire, cuatro flores de loto radiales (`16`, `12`, `10` y `6` pétalos), tríada escindida, Guardián Menor y Guardián Mayor con bifurcación y punto luminoso final hacia Grinberg (EP05). Revisión visual registrada en [docs/revision-visual.json](docs/revision-visual.json).
+- Integrado en Pages ([public/relato/index.html](public/relato/index.html), [public/relato/player.mjs](public/relato/player.mjs)) con panel de 10 capítulos y pruebas en [scripts/check-timeline.mjs](scripts/check-timeline.mjs) (`22/22` PASS, Vitest `9/9` PASS, `npm run build` OK). Sin exportación de video final hasta aprobación editorial.
 
 ## 2026-12-21 · Episodio 03 · El plano astral — Más allá de los sentidos (aprobado y exportado)
 
