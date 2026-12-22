@@ -5,6 +5,8 @@ import { stage as stageEp3 } from './pulso-ep3.mjs';
 import { blocks as blocksEp3 } from './ep3-revision.mjs';
 import { stage as stageEp4 } from './pulso-ep4.mjs';
 import { blocks as blocksEp4 } from './ep4-revision.mjs';
+import { stage as stageEp5 } from './pulso-ep5.mjs';
+import { blocks as blocksEp5 } from './ep5-revision.mjs';
 import test from 'node:test';
 import { assemble } from '../public/relato/producer.mjs';
 
@@ -443,4 +445,61 @@ test('Episodio 04 conserva la narración de Steiner, continuidad EP03→EP04, fl
   assert.ok(story.entities.some((e) => e.symbol === 'umbral_mayor'));
   const closing = frame(story, story.duration).entities.filter((e) => e.opacity > 0.5);
   assert.ok(closing.some((e) => e.shape === 'circle' && e.size === 18 && e.opacity > 0.95));
+});
+
+test('Episodio 05 conserva la narración didáctica de Grinberg, continuidad EP04→EP05, diagramas clave y cero spoilers futuros', () => {
+  const story = validateEpisode(
+    JSON.parse(readFileSync(new URL('../public/relato/ep5-pulso.json', import.meta.url), 'utf8')),
+  );
+  assert.equal(story.cues.length, 70);
+  assert.deepEqual(story.cues.map((c) => c.text), blocksEp5.flatMap((b) => b.lines));
+  assert.deepEqual(story.cues.map((c) => c.label), blocksEp5.flatMap((b) => b.lines.map(() => b.topic)));
+  assert.ok(story.duration >= 700 && story.duration <= 1500);
+  assert.ok(readFileSync(new URL('../public/relato/ep5-pulso.mp3', import.meta.url)).length > 0);
+  for (const [i, cue] of story.cues.entries()) {
+    assert.ok(prepareSpokenText(cue).length <= 450, 'longitud excesiva en cue ' + i);
+    const motif = blocksEp5.flatMap((b) => b.shots)[i];
+    assert.ok(cue.text.toLowerCase().includes(motif.toLowerCase()), motif);
+    const end = story.cues[i + 1]?.at ?? story.duration;
+    const expected = stageEp5(i, motif, cue.at, end);
+    assert.deepEqual(story.entities.filter((e) => e.cue === i), JSON.parse(JSON.stringify(expected)));
+    assert.ok(frame(story, (cue.at + end) / 2).entities.some((e) => e.cue === i && e.opacity > 0.5));
+  }
+  // Continuidad exacta con el plano 69 del EP04 (punto luminoso size=18 + halo size=54 en 640,289)
+  const first = frame(story, 0).entities.filter((e) => e.opacity > 0);
+  assert.equal(first[0].shape, 'circle');
+  assert.equal(first[0].size, 18);
+  assert.equal(first[1].shape, 'circle');
+  assert.equal(first[1].size, 54);
+  // Diagramas didácticos esenciales presentes con onda calibrada para legibilidad
+  for (const sym of [
+    'reticula',
+    'reticula_curva',
+    'embudo_retina',
+    'interferencia_estanque',
+    'orbitales',
+    'haz_enfoque',
+    'jaula_faraday',
+    'traza_eeg',
+    'curva_ruido',
+    'sendero_horizonte',
+  ]) {
+    const found = story.entities.filter((e) => e.symbol === sym);
+    assert.ok(found.length > 0, 'Falta diagrama ' + sym);
+    for (const e of found) assert.ok(e.wave > 0 && e.wave <= 0.12, e.id);
+  }
+  // Cierre persistente en horizonte abierto sin spoilers de episodios posteriores (Regla en piedra)
+  const closing = frame(story, story.duration).entities.filter((e) => e.opacity > 0.5);
+  assert.ok(closing.some((e) => e.symbol === 'sendero_horizonte' && e.opacity > 0.95));
+  const fullTextAndLabels =
+    story.cues.map((c) => c.text + ' ' + c.label).join(' ') +
+    ' ' +
+    story.entities.map((e) => e.text || '').join(' ');
+  assert.doesNotMatch(
+    fullTextAndLabels,
+    /\b(Castaneda|don Juan|Jung|Freud|Weiss|Sabán|Saban|EP06|próximo episodio|siguiente episodio)\b/i,
+    'Regla en piedra: prohibido spoilear episodios futuros',
+  );
+  // Verificación de pronunciación limpia para términos técnicos
+  assert.match(prepareSpokenText('La lattice de Grinberg-Zylberbaum en cámaras de Faraday y Physics Essays'), /látis.*Silberbáum.*Fáraday.*Físics Éseis/);
 });

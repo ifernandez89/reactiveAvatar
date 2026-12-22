@@ -10,6 +10,8 @@ El primer destino es YouTube. Para comenzar, apuntamos a episodios de 15 a 30 mi
 
 Cada propuesta debería incluir un título tentativo, una pregunta de apertura, las ideas centrales en orden narrativo, una escena sugerida por idea y una reflexión final. Conservar aparte las referencias al capítulo o bloque de origen para revisar la fidelidad del resumen. Distinguir las afirmaciones del autor, los comentarios personales y las imágenes inventadas para explicar una idea.
 
+**Prohibición absoluta de spoilers de episodios futuros (regla en piedra):** En ningún guion de locución, subtítulo ni rótulo en pantalla de un episodio se puede nombrar, anticipar ni adelantar el título, el autor ni la obra de episodios posteriores de la temporada. Conservar siempre la sorpresa: cerrar con una pregunta abierta y una transición visual sugerente sin revelar qué viene después.
+
 El producto principal es el video guionado para redes. La lectura íntegra ilustrada queda como posibilidad secundaria. JarBees aporta procesamiento y voz. Quedan fuera del objetivo darle un cuerpo a JarBees o vincularlo con Auren. Un presentador virtual es opcional.
 
 ## Qué significa que la animación sea reactiva

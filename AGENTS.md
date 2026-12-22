@@ -17,6 +17,10 @@ Para cada episodio, priorizar las imágenes, escenas, términos y ejemplos del t
 
 Registrar la procedencia por bloque. Separar texto, comentarios del autor y lectura editorial. Al conectar libros, indicar qué pasaje respalda cada lado y evitar atribuirles una historia compartida sin evidencia. Si el tomo consultado solo anticipa un tema, explicitar ese límite antes de ampliarlo.
 
+## Prohibición absoluta de spoilers de episodios futuros · Regla en piedra (Fundamental)
+
+**REGLA FUNDAMENTAL E INQUEBRANTABLE.** En ningún guion de locución, subtítulo ni rótulo en pantalla de un episodio se puede mencionar, nombrar ni anticipar el título, el autor ni la obra de **episodios que vendrán después** en la temporada (por ejemplo, nunca decir «en el próximo episodio veremos a...», ni adelantar nombres de autores o libros futuros). El cierre debe dejar la **sorpresa intacta**: formular una pregunta abierta, íntima o filosófica y una transición visual sugerente sin revelar qué obra ni qué autor sigue. Sí se permite aludir brevemente a episodios *ya emitidos* cuando suma continuidad, pero JAMÁS anticipar los que vendrán.
+
 ## Preferencia de narración y revisión
 
 Cuando el titular pida reeditar un episodio de ReactiveAvatar y dejarlo disponible para revisar, su preferencia es conservar la voz argentina de Tomás (es-AR-TomasNeural), sintetizar con Microsoft Edge TTS solo las líneas de locución nuevas o modificadas y publicar la revisión sincronizada en GitHub Pages del mismo repositorio. Recordar esta elección entre revisiones y evitar reconfirmaciones rutinarias dentro de ese alcance.

@@ -24,3 +24,7 @@ Examinar la apertura, las transiciones, una vista conjunta de todos los planos y
 Para cada episodio, priorizar las imágenes, escenas, términos y ejemplos del texto fuente. Ante un concepto difícil, recuperar primero los pasajes que lo explican. No sustituirlos por historias inventadas ni trasladarlos a situaciones modernas ajenas al libro. Revisar también símbolos, rótulos y transiciones. Una analogía excepcional debe ser breve, necesaria, identificada como editorial y compatible con el tono de la obra. Nunca convertirla en una trama paralela.
 
 Registrar la procedencia por bloque. Separar texto, comentarios del autor y lectura editorial. Al conectar libros, indicar qué pasaje respalda cada lado y evitar atribuirles una historia compartida sin evidencia. Si el tomo consultado solo anticipa un tema, explicitar ese límite antes de ampliarlo.
+
+## Prohibición absoluta de spoilers de episodios futuros · Regla en piedra (Fundamental)
+
+**REGLA FUNDAMENTAL.** En los guiones, subtítulos y rótulos visuales de un episodio está estrictamente prohibido mencionar el título, el autor o el tema explícito de episodios posteriores de la temporada. Conservar siempre la **sorpresa** de qué obra viene después: cerrar únicamente con una pregunta abierta y un motivo visual puente, sin nombrar ni anticipar el próximo episodio.

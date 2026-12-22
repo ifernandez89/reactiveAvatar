@@ -208,6 +208,15 @@ export function prepareSpokenText(cue) {
     .replace(/\bKryon\b/g, 'Krión')
     .replace(/\bCyrius\b/g, 'Sirius')
     .replace(/\bEin Sof\b/gi, 'Éin Sóf')
+    .replace(/\blattice\b/gi, 'látis')
+    .replace(/\bZylberbaum\b/g, 'Silberbáum')
+    .replace(/\bFaraday\b/g, 'Fáraday')
+    .replace(/\bSunyata\b/g, 'Shuniáta')
+    .replace(/\bPhysics Essays\b/g, 'Físics Éseis')
+    .replace(/\bLeah Bella Attie\b/g, 'Lea Bela Atíe')
+    .replace(/\bAttie\b/g, 'Atíe')
+    .replace(/\bDelaflor\b/g, 'De la Flor')
+    .replace(/\bEEG\b/g, 'electroencefalograma')
     .replace(/\s{2,}/g, ' ')
     .trim();
 }
