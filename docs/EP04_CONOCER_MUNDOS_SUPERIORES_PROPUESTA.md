@@ -56,7 +56,7 @@ Los tiempos son estimaciones iniciales. Al pulir el guion en casa, ajustar la du
 **4. Los dos Guardianes del Umbral.** Clímax narrativo en dos tiempos:
 - **Guardián Menor:** la propia personalidad y el karma aparecen como una figura independiente que obliga a mirarse sin excusas y a asumir la orientación que antes sostenían los vínculos colectivos.
 - **Guardián Mayor:** plantea la disyuntiva ética definitiva entre una liberación personal aislada y poner las capacidades adquiridas al servicio de toda la humanidad.
-- **Puentes de temporada (sin forzar equivalencias):** recordar brevemente el motivo del umbral del EP02 y dejar sembrada la pregunta que luego retomarán, desde marcos distintos, los desafíos del aprendiz en Castaneda (EP06) y el encuentro con la sombra en Jung (EP09).
+- **Puentes de temporada (sin forzar equivalencias):** recordar brevemente el motivo del umbral del EP02 y dejar sembrada la pregunta que luego retomarán, desde marcos distintos, los desafíos del aprendiz en Castaneda (EP06) y el encuentro con la sombra en Jung (EP07).
 
 ## Criterio editorial y puntos a pulir en casa
 

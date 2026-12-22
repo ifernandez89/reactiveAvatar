@@ -121,7 +121,7 @@ Título de temporada provisional. El orden de las diez obras está acordado como
 |---|---|---|
 | I · El misterio de la existencia | 01–03 | Origen, manifestación y mundos invisibles. |
 | II · El camino del conocimiento | 04–06 | Iniciación, construcción de la experiencia y aprendizaje. |
-| III · El misterio del ser humano | 07–10 | Memoria y trascendencia, inconsciente, individuación e integración espiritual. |
+| III · El misterio del ser humano | 07–10 | Arquetipos e inconsciente colectivo, hipnosis y conflicto psíquico, memoria y trascendencia, e integración espiritual. |
 
 | Ep. | Obra y autor | Pregunta que orienta el relato | Concepto que entrega al episodio siguiente |
 |---|---|---|---|
@@ -131,9 +131,9 @@ Título de temporada provisional. El orden de las diez obras está acordado como
 | 04 | *Cómo conocer los mundos superiores* — Rudolf Steiner | ¿Qué transformación interior requiere el camino al conocimiento espiritual que propone el autor? | La preparación, la disciplina, el discernimiento y la responsabilidad. |
 | 05 | *La teoría sintérgica* — Jacobo Grinberg-Zylberbaum | ¿Cómo se configura la realidad que experimentamos? | El papel del observador y la relación entre percepción y mundo. |
 | 06 | *Las enseñanzas de don Juan: una forma yaqui de conocimiento* — Carlos Castaneda | ¿Podemos aprender a percibir y vivir el mundo de otra manera? | El aprendizaje, la transformación personal y la relación con lo desconocido. |
-| 07 | *Muchas vidas, muchos maestros* — Brian L. Weiss | ¿Qué permanece de nuestra identidad a través del tiempo, el sufrimiento y la muerte? | Los vínculos, la memoria autobiográfica y la incertidumbre sobre el origen de una experiencia. |
-| 08 | *La interpretación de los sueños* — Sigmund Freud | ¿Qué procesos inconscientes intervienen en las imágenes que soñamos? | El conflicto psíquico, el significado personal y la interpretación. |
-| 09 | *El hombre y sus símbolos* — Carl G. Jung y colaboradores | ¿Cómo contribuyen los símbolos a conocernos e integrar nuestra vida psíquica? | La sombra, los arquetipos, el sí-mismo y la individuación. |
+| 07 | *Arquetipos e inconsciente colectivo* — Carl Gustav Jung | ¿Por qué ciertas figuras, umbrales y símbolos se repiten en los mitos y en nuestra vida psíquica? | Los arquetipos, la sombra, el sí-mismo y la individuación. |
+| 08 | *Un caso de curación hipnótica* — Sigmund Freud | ¿Qué fuerzas inconscientes actúan cuando nuestra propia voluntad parece jugar en nuestra contra? | La sugestión hipnótica, la contravoluntad y el conflicto psíquico. |
+| 09 | *Muchas vidas, muchos maestros* — Brian L. Weiss | ¿Qué permanece de nuestra identidad a través del tiempo, el sufrimiento y la muerte? | Los vínculos, la memoria bajo hipnosis y la incertidumbre sobre el origen de una experiencia. |
 | 10 | *La cábala: La psicología del misticismo judío* — Mario Javier Sabán | ¿Cómo podemos pensar el sentido de la existencia y la responsabilidad de vivir desde el simbolismo cabalístico? | La reparación, el equilibrio, los vínculos y el regreso a la pregunta por la unidad y el origen. |
 
 Esta secuencia es una lectura editorial propia de Pulso Austral. Cada obra conserva su contexto, su vocabulario y su manera de justificar sus afirmaciones. Las coincidencias simbólicas permiten comparaciones filosóficas y no constituyen por sí mismas confirmación empírica. Distinguir los relatos esotéricos, las interpretaciones, los modelos psicológicos históricos y los resultados científicos.
@@ -143,15 +143,15 @@ Esta secuencia es una lectura editorial propia de Pulso Austral. Cada obra conse
 | Eje | Desarrollo durante la temporada |
 |---|---|
 | Unidad y diversidad | EP01 y EP02 exploran el paso de un principio común a una multiplicidad de formas. EP05 vuelve sobre una estructura propuesta del espacio y la diversidad de lo percibido. EP10 retorna a la relación entre lo infinito y lo finito desde el misticismo judío. |
-| Conciencia e identidad | La memoria perdida de EP01 y la chispa de EP02 llevan a la continuidad de conciencia de EP03–04, la identidad autobiográfica de EP07 y el sí-mismo de EP09. |
-| Pensamiento y percepción | Los seres-pensamientos de EP01 y las formas mentales de EP03 abren la pregunta por la formación interior de EP04, la experiencia perceptiva de EP05 y el aprendizaje de EP06. EP08 introduce una lectura del mundo onírico desde el psicoanálisis. |
-| Discernimiento y transformación | Los límites de la percepción de EP03 conducen a la disciplina de EP04, al examen de hipótesis de EP05 y a los desafíos del aprendiz del EP06. EP07–09 vuelven sobre los límites de la memoria, el conflicto psíquico y la individuación. |
+| Conciencia e identidad | La memoria perdida de EP01 y la chispa de EP02 llevan a la continuidad de conciencia de EP03–04, el sí-mismo de EP07, la voluntad dividida de EP08 y la identidad autobiográfica de EP09. |
+| Pensamiento y percepción | Los seres-pensamientos de EP01 y las formas mentales de EP03 abren la pregunta por la formación interior de EP04, la experiencia perceptiva de EP05 y el aprendizaje de EP06. EP07–09 examinan símbolos arquetípicos, sugestión hipnótica y reconstrucción de la memoria. |
+| Discernimiento y transformación | Los límites de la percepción de EP03 conducen a la disciplina de EP04, al examen de hipótesis de EP05 y a los desafíos del aprendiz del EP06. EP07–09 vuelven sobre la individuación, el conflicto psíquico bajo hipnosis y los límites del recuerdo. |
 | Ética y sentido | ¿Qué cambia en nuestra manera de actuar cuando cambia nuestra interpretación de la vida? Conectar los efectos del pensamiento, la responsabilidad ante el conocimiento, el cuidado de los vínculos y el sentido de la reparación en EP10. |
 | Límites del conocimiento | ¿Qué permite sostener cada interpretación? Distinguir relatos, propuestas teóricas, resultados experimentales y conclusiones respaldadas. |
 
 ### Paralelos sobre el camino interior
 
-| Tema | Steiner (EP04) | Castaneda (EP06) | Jung (EP09) | Sabán (EP10) |
+| Tema | Steiner (EP04) | Castaneda (EP06) | Jung (EP07) | Sabán (EP10) |
 |---|---|---|---|---|
 | Camino interior | Iniciación | Camino del conocimiento | Individuación | Desarrollo espiritual |
 | Encuentro con dificultades | Guardianes del umbral | Cuatro enemigos | Encuentro con la sombra | Desequilibrios y reparación |
@@ -175,7 +175,7 @@ Estos paralelos son preguntas comparativas de la serie. Los guardianes de Steine
 6. Convertir el encuentro con los guardianes menor y mayor del umbral en el clímax del relato. Cotejar el significado específico de cada figura en el libro. Recordar el motivo del umbral del EP02 y anticipar los desafíos de Castaneda y el encuentro con la sombra en Jung, sin equiparar esos conceptos.
 7. Cerrar preguntando de qué manera se configura lo que percibimos. Esa pregunta abre la teoría sintérgica de Grinberg.
 
-**Propuesta visual** · Una puerta se dibuja alrededor de la esfera del EP03. La silueta se detiene ante ella mientras aparecen figuras que expresan las etapas del camino. Dos umbrales permiten representar los guardianes tratados por Steiner. Recuperar ese motivo en EP06 y EP09 con funciones distintas. Al cierre, queda un punto luminoso al otro lado de la puerta, que dará lugar a la retícula del EP05.
+**Propuesta visual** · Una puerta se dibuja alrededor de la esfera del EP03. La silueta se detiene ante ella mientras aparecen figuras que expresan las etapas del camino. Dos umbrales permiten representar los guardianes tratados por Steiner. Recuperar ese motivo en EP06 y EP07 con funciones distintas. Al cierre, queda un punto luminoso al otro lado de la puerta, que dará lugar a la retícula del EP05.
 
 **Transición desde Leadbeater.**
 
@@ -241,115 +241,113 @@ Estos paralelos son preguntas comparativas de la serie. Los guardianes de Steine
 
 4. Desarrollar la elección de un camino con corazón y el valor de la disciplina y el discernimiento. Cotejar cada concepto con el primer libro y dejar para futuras lecturas las enseñanzas introducidas en otros tomos.
 5. Reflexionar sobre el aprendizaje y la responsabilidad del maestro. Tratar las experiencias con plantas psicoactivas en el contexto de la obra, sin instrucciones de uso ni invitaciones a reproducirlas.
-6. Abrir la pregunta por la muerte y la memoria después del recorrido de los cuatro enemigos.
+6. Abrir la pregunta por los símbolos recurrentes del maestro, el umbral y las pruebas interiores después del recorrido de los cuatro enemigos.
 
 **Propuesta visual** · La retícula del EP05 adquiere la forma de un sendero bajo un cielo geométrico. Dos siluetas recorren un desierto; las mismas formas del paisaje se reinterpretan durante los encuentros con los cuatro enemigos. Las representaciones son originales y no pretenden reproducir ceremonias indígenas.
 
 **Criterio editorial** · La autenticidad etnográfica de los relatos de Castaneda fue seriamente cuestionada. Presentar a don Juan como figura del relato y evitar atribuir a toda la cultura yaqui las ideas de sus libros. Véase Andrei A. Znamenski, [Anthropology, Castaneda's Healing Fiction, and Neo-shamanism Print Culture](https://doi.org/10.1093/acprof:oso/9780195172317.003.0006), para contextualizar la recepción de la obra.
 
-**Pregunta hacia Weiss.**
+**Pregunta hacia Jung.**
 
-> Durante el camino, el aprendiz tuvo que enfrentarse al miedo, a su propia certeza, al poder y, finalmente, al paso del tiempo. ¿Qué queda de todo lo aprendido cuando termina nuestra historia?
+> En el camino del aprendiz volvieron a aparecer un maestro, un umbral y pruebas interiores que recuerdan a relatos de culturas muy distintas. ¿Por qué ciertas imágenes simbólicas parecen repetirse una y otra vez en la experiencia humana?
 
-## Episodio 07 · Muchas vidas, muchos maestros — La memoria del alma
+## Episodio 07 · Arquetipos e inconsciente colectivo — El mapa de los símbolos compartidos
 
-**Obra base** · *Muchas vidas, muchos maestros*, Brian L. Weiss.
+**Obra base** · *Arquetipos e inconsciente colectivo* (*Los arquetipos y lo inconsciente colectivo*, Obras Completas vol. 9/1), Carl Gustav Jung.
 
-**Función en la temporada** · Recuperar el problema de la continuidad de conciencia del EP03 desde la memoria autobiográfica, el sufrimiento, los vínculos y el sentido de la vida. El caso de Catherine, tal como lo relata Weiss, proporciona el eje narrativo.
+**Función en la temporada** · Abrir el tercer acto pasando directamente del simbolismo chamánico y narrativo de Castaneda (EP06) a la psicología analítica de Jung. Permite releer figuras de toda la temporada —el maestro, el umbral, el viaje, la sombra y el centro— desde la hipótesis del inconsciente colectivo y la individuación, antes de descender al terreno clínico concreto de Freud (EP08).
 
 ### Recorrido para investigar y escribir
 
-1. Presentar la relación terapéutica entre Weiss y Catherine, sus motivos de consulta y las experiencias que el autor relata bajo hipnosis. Mantener claros los cambios entre voz narrativa, testimonio e interpretación.
-2. Explorar la sucesión de escenas atribuidas a distintas vidas y los mensajes que el autor asocia a los maestros. Tratar la idea de reencarnación como creencia e interpretación de esos testimonios.
-3. Preguntar qué distingue un recuerdo autobiográfico de una experiencia imaginada o de un relato que se siente auténtico.
-4. Incorporar la investigación sobre memoria reconstructiva y sugestión hipnótica. Una experiencia puede vivirse con intensidad y tener importancia personal aunque su origen histórico sea incierto.
-5. Retomar el miedo a la muerte, el aprendizaje y la memoria de los episodios anteriores. Explorar el sentido ético y afectivo que Weiss atribuye a la experiencia.
-6. Volver a la pregunta inaugural de la temporada. ¿Qué es lo que mantiene unida la historia de una persona? Dejar abierta la cuestión de la supervivencia de la conciencia.
+1. Retomar las imágenes del maestro, los enemigos y el sendero del EP06 para plantear por qué ciertos motivos simbólicos reaparecen en mitos, cuentos y experiencias interiores de épocas diversas.
+2. Distinguir en los términos de Jung el inconsciente personal del inconsciente colectivo y aclarar qué entiende por **arquetipo** (disposición o patrón formal, no una imagen fija heredada).
+3. Explorar figuras clave de la obra: la **persona**, la **sombra**, el **ánima/ánimus**, el **viejo sabio** y la **madre**, contextualizando su formulación histórica.
+4. Recuperar el umbral del EP04 y los desafíos del EP06 como analogías editoriales para ilustrar el encuentro con la sombra y el proceso de **individuación**, marcando explícitamente las diferencias entre tradiciones.
+5. Presentar el **sí-mismo** y el motivo del **mandala** como símbolo de integración y totalidad psíquica.
+6. Preparar el giro hacia Freud preguntando qué ocurre cuando bajamos de las grandes estructuras colectivas a un conflicto concreto e íntimo en el que la propia voluntad se divide.
 
-**Propuesta visual** · Una misma silueta atraviesa varios paisajes y épocas representados por geometrías. Un hilo luminoso vincula las escenas como símbolo de una posible continuidad, sin presentarla como un hecho demostrado. Al final, el hilo se repliega y vuelve a aparecer el círculo con un punto del EP02.
+| Motivo recurrente | Lectura junguiana para explorar |
+|---|---|
+| Círculo y mandala | Totalidad psíquica y sí-mismo |
+| Maestro y umbral | Imágenes de orientación y confrontación (viejo sabio / paso iniciático) |
+| Oscuridad y reflejo | Encuentro con la sombra |
+| Viaje y pruebas | Proceso de individuación |
+| Chispa luminosa | Centro integrador de la psique |
 
-**Criterio editorial** · Las experiencias descritas por Weiss no prueban la reencarnación ni establecen la eficacia de las regresiones como tratamiento. Evitar promesas terapéuticas, ejercicios de regresión o sugestiones dirigidas a recuperar supuestas vidas pasadas. Tratar el sufrimiento y el duelo con sensibilidad. Consultar [Does Hypnosis Aid Memory Retrieval?: A Review of Steven Jay Lynn's Research (2025)](https://pubmed.ncbi.nlm.nih.gov/40574575/) para el contexto sobre sugestión y exactitud del recuerdo.
+**Propuesta visual** · El sendero del EP06 se curva hasta cerrarse en un círculo y vuelve a dibujar la puerta de Steiner, ahora en clave psicológica. Las figuras simbólicas de los episodios anteriores se ordenan gradualmente en una composición radial inspirada en el mandala; al cierre, el foco se estrecha hacia una sola silueta y una habitación íntima para abrir el caso clínico del EP08.
 
 **Pregunta hacia Freud.**
 
-> Una imagen puede emocionarnos como un recuerdo y aun así dejarnos dudas sobre su origen. ¿Qué pasaría si para comprenderla tuviéramos que explorar nuestra propia historia psíquica?
+> Si existen patrones simbólicos profundos que atraviesan nuestra vida psíquica, ¿qué sucede cuando nos acercamos a un caso concreto donde el cuerpo y la voluntad consciente parecen contradecirse entre sí?
 
-El círculo del cierre funciona como motivo recurrente. La pregunta por el origen y la continuidad queda abierta hasta el EP10.
+**Criterio editorial** · Los arquetipos, el inconsciente colectivo y la individuación pertenecen al marco teórico de la psicología analítica. Las asociaciones simbólicas dependen del contexto personal y cultural y no forman un diccionario universal. Diferenciar la sombra junguiana de los guardianes de Steiner y de los enemigos de Castaneda.
 
-## Episodio 08 · La interpretación de los sueños — El lenguaje oculto de los sueños
+**Lecturas complementarias** · *El hombre y sus símbolos*, *Psicología y alquimia* y *Recuerdos, sueños, pensamientos*. Quedan consideradas para retomar en una etapa posterior si se amplía la mirada sobre sueños y simbolismo.
 
-**Obra base** · *La interpretación de los sueños* (1900), Sigmund Freud.
+## Episodio 08 · Un caso de curación hipnótica — La sugestión y la voluntad dividida
 
-**Función en la temporada** · Volver a la habitación de Leadbeater y a los relatos de Weiss desde un marco psicoanalítico centrado en la vida psíquica, los deseos y la historia personal. La comparación permite explorar cómo una misma imagen puede adquirir interpretaciones diferentes.
+**Obra base** · *Un caso de curación hipnótica* (1892–1893; con observaciones sobre la génesis de síntomas histéricos por obra de la «voluntad contraria»), Sigmund Freud.
 
-### Recorrido para investigar y escribir
-
-1. Mostrar un breve sueño original de la serie y distinguir lo que la persona recuerda de él de las asociaciones que surgen al contarlo.
-2. Presentar el contexto del psicoanálisis freudiano, el inconsciente y la hipótesis del cumplimiento de deseo; examinar sus matices y las objeciones a su alcance.
-3. Explicar el contenido manifiesto y las ideas latentes del sueño, la asociación libre, la condensación y el desplazamiento.
-4. Recuperar el ejemplo del 139 y 931 de Leadbeater para distinguir problemas de percepción y memoria de los mecanismos que Freud propone para la elaboración onírica.
-5. Ilustrar cómo una figura imaginada puede asociarse a varias experiencias biográficas sin convertir el resultado en una interpretación universal.
-6. Preparar el paso a Jung mediante la pregunta por los símbolos que parecen repetirse en relatos, mitos y sueños.
-
-**Propuesta visual** · El hilo del EP07 regresa a la habitación del EP03. En lugar de recorrer épocas atribuidas a vidas anteriores, conecta escenas de una biografía ficticia con imágenes del sueño. En el ejemplo de condensación, distintos contornos se superponen en una figura; en el desplazamiento, un motivo cargado de tensión cede protagonismo a otro.
-
-**Pregunta hacia Jung.**
-
-> Si cada sueño se entrelaza con nuestra historia personal, ¿cómo podemos comprender esos símbolos que también aparecen en los mitos, en el arte y en relatos de otras épocas?
-
-**Criterio editorial** · Presentar a Freud en su contexto histórico. Sus conceptos son recursos para estudiar su teoría y reflexionar sobre sueños, sin asumir un significado fijo de cada símbolo, una aplicación clínica automática ni la validez universal de sus interpretaciones.
-
-**Referencias de partida** · [La elaboración onírica](https://www.freudedition.net/en/werke/vi-la-elaboracion-onirica/druckschrift) y la obra completa. *El yo y el ello* podrá utilizarse como lectura complementaria si se decide introducir el modelo estructural de la psique, identificando la fuente y su fecha posterior.
-
-## Episodio 09 · El hombre y sus símbolos — El viaje hacia el sí-mismo
-
-**Obra base** · *El hombre y sus símbolos* (1964), Carl Gustav Jung y colaboradores (Joseph L. Henderson, Marie-Louise von Franz, Aniela Jaffé y Jolande Jacobi en la edición completa).
-
-**Función en la temporada** · Explorar la lectura junguiana de los sueños, el simbolismo y la individuación. Recuperar imágenes de los episodios anteriores desde una perspectiva psicológica e identificar los puntos de encuentro y las diferencias con Freud. Verificar la autoría de cada capítulo.
+**Función en la temporada** · Bajar de la escala mítica y colectiva de Jung (EP07) a un caso clínico concreto de los orígenes del pensamiento freudiano. Al analizar la **sugestión hipnótica** y la **contravoluntad**, este episodio introduce con claridad las herramientas críticas sobre inconsciente, expectativa y sugestión con las que el espectador llegará al episodio siguiente sobre regresiones hipnóticas (Weiss, EP09).
 
 ### Recorrido para investigar y escribir
 
-1. Repetir una imagen onírica del EP08 y presentar la perspectiva de Jung sobre la función de los símbolos.
-2. Introducir el inconsciente personal y colectivo y los arquetipos en los términos de la psicología analítica.
-3. Explorar la persona, la sombra y, cuando corresponda al material elegido, ánima y ánimus, contextualizando su formulación histórica.
-4. Usar el umbral del EP04 y el viaje del EP06 para representar distintas fases de un encuentro con aspectos de uno mismo. Presentar estas escenas como analogías propias.
-5. Desarrollar el sí-mismo y la individuación. Recuperar el motivo del mandala y la unión de opuestos para pensar la integración psíquica.
-6. Abrir la cuestión del sentido, el equilibrio y la relación con el mundo para introducir el marco cabalístico de Sabán.
+1. Presentar el caso relatado por Freud en 1892–1893: una madre que desea genuinamente amamantar a su recién nacido, pero sufre un bloqueo físico y emocional que se lo impide cada vez que lo intenta.
+2. Explicar el concepto freudiano de **representación antitética penosa** y **contravoluntad histérica**: cómo el temor a fracasar puede volverse más fuerte que el propósito consciente y expresarse en el cuerpo.
+3. Describir la intervención de Freud mediante **sugestión hipnótica** (y su repetición años después en el siguiente parto), situando el texto en su contexto histórico: el Freud temprano, antes de abandonar la hipnosis por la asociación libre.
+4. Recuperar la tensión entre percepción, expectativa y sugestión (conectando con el 139/931 del EP03) para mostrar cuánto puede influir una idea o un estado de trance sobre la experiencia corporal y subjetiva.
+5. Examinar los límites del caso: un relato clínico de fines del siglo XIX ilumina el nacimiento de la teoría del inconsciente, pero no equivale a evidencia experimental moderna ni a una receta terapéutica.
+6. Abrir el paso directo a Brian L. Weiss preguntando qué ocurre cuando la hipnosis deja de usarse para aliviar un síntoma presente y empieza a producir relatos que parecen venir de otros tiempos.
 
-| Motivo recurrente | Lectura posible para explorar |
-|---|---|
-| Círculo y mandala | Totalidad psíquica |
-| Maestro y umbral | Imágenes de orientación y confrontación |
-| Oscuridad y reflejo | Encuentro con la sombra |
-| Viaje | Transformación e individuación |
-| Chispa luminosa | Representación simbólica del sí-mismo |
+**Propuesta visual** · El centro del mandala del EP07 se repliega en una habitación serena. Dos vectores opuestos sobre la misma silueta representan la intención consciente y la contravoluntad; una onda rítmica y concéntrica ilustra el estado hipnótico y la sugestión. Al final, esa onda se estira en un hilo luminoso que prepara el salto temporal del EP09.
 
-**Propuesta visual** · La silueta vuelve a cruzar la puerta de Steiner, esta vez en una interpretación psicológica. Las figuras del sueño del EP08 se organizan gradualmente alrededor de un círculo, con una composición inspirada en el motivo del mandala. Dejar espacio visual para que la figura final pueda transformarse en el Árbol de la Vida del EP10.
+**Pregunta hacia Weiss.**
+
+> Si bajo hipnosis una sugestión puede destrabar un conflicto que el cuerpo no lograba resolver por sí solo, ¿qué pasa cuando en ese mismo estado empiezan a surgir recuerdos vívidos que la persona siente como si pertenecieran a otra vida?
+
+**Criterio editorial** · Situar a Freud en su momento histórico prepsicoanalítico (1892–1893), aclarando que más tarde el propio autor abandonó la hipnosis como método principal. Evitar promesas terapéuticas o aplicaciones clínicas automáticas; tratar el síntoma y el sufrimiento con respeto.
+
+**Referencias de partida** · *Un caso de curación hipnótica* (1892–1893) en las Obras Completas de Sigmund Freud. *La interpretación de los sueños* y *El yo y el ello* quedan considerados como obras para retomar en una etapa posterior.
+
+## Episodio 09 · Muchas vidas, muchos maestros — La memoria del alma
+
+**Obra base** · *Muchas vidas, muchos maestros*, Brian L. Weiss.
+
+**Función en la temporada** · Retomar directamente la herramienta de la hipnosis presentada en el EP08 (Freud) y llevarla hacia el terreno de la memoria autobiográfica, el sufrimiento, los vínculos y la pregunta por la permanencia de la conciencia más allá de la muerte. El caso de Catherine, tal como lo relata Weiss, proporciona el eje narrativo.
+
+### Recorrido para investigar y escribir
+
+1. Presentar la relación terapéutica entre Weiss y Catherine, sus motivos de consulta y el giro inesperado bajo hipnosis, contrastándolo con el uso acotado de la sugestión visto en el EP08. Mantener claros los cambios entre voz narrativa, testimonio e interpretación.
+2. Explorar la sucesión de escenas atribuidas a distintas vidas y los mensajes que el autor asocia a los maestros. Tratar la idea de reencarnación como creencia e interpretación de esos testimonios.
+3. Preguntar qué distingue un recuerdo autobiográfico de una experiencia imaginada, un símbolo arquetípico (EP07) o un relato que se siente auténtico bajo sugestión (EP08).
+4. Incorporar la investigación sobre memoria reconstructiva y sugestión hipnótica. Una experiencia puede vivirse con intensidad y tener importancia personal aunque su origen histórico sea incierto.
+5. Retomar el miedo a la muerte, el aprendizaje y la memoria de los episodios anteriores. Explorar el sentido ético y afectivo que Weiss atribuye a la experiencia.
+6. Abrir el cierre de la temporada con la pregunta por el sentido de nuestra existencia y cómo articular la vida psíquica con una dimensión espiritual y ética en el presente.
+
+**Propuesta visual** · El hilo luminoso que quedó al final del EP08 enlaza a una misma silueta a través de varios paisajes y épocas representados por geometrías. El hilo simboliza una posible continuidad sin presentarla como un hecho demostrado. Al final, el hilo se repliega en un círculo luminoso con un punto central que prepara la geometría del Árbol de la Vida del EP10.
+
+**Criterio editorial** · Las experiencias descritas por Weiss no prueban la reencarnación ni establecen la eficacia de las regresiones como tratamiento. Evitar promesas terapéuticas, ejercicios de regresión o sugestiones dirigidas a recuperar supuestas vidas pasadas. Tratar el sufrimiento y el duelo con sensibilidad. Consultar [Does Hypnosis Aid Memory Retrieval?: A Review of Steven Jay Lynn's Research (2025)](https://pubmed.ncbi.nlm.nih.gov/40574575/) para el contexto sobre sugestión y exactitud del recuerdo.
 
 **Pregunta hacia Sabán.**
 
-> Si podemos aprender a reconocer e integrar dimensiones distintas de nuestra vida interior, ¿cómo se relaciona ese conocimiento con nuestra manera de vivir y con el sentido que elegimos darle a nuestra existencia?
-
-**Criterio editorial** · Los arquetipos y la individuación pertenecen al marco de la psicología analítica. Las asociaciones simbólicas dependen del contexto y no forman un diccionario universal de sueños. Diferenciar la sombra junguiana del guardián de Steiner y las figuras de otras tradiciones.
-
-**Lecturas complementarias** · *Psicología y alquimia*, especialmente los símbolos oníricos del proceso de individuación, y *Recuerdos, sueños, pensamientos*. Reservar una ampliación para otra temporada si excede el foco de este episodio.
+> Ya sea que esas imágenes vengan de la memoria, del inconsciente o de un misterio que todavía no sabemos nombrar, vuelven siempre a la misma urgencia: ¿cómo darle sentido a la vida que estamos viviendo hoy y asumir nuestra responsabilidad ante los demás?
 
 ## Episodio 10 · La cábala — El Árbol de la Vida y el sentido de nuestra existencia
 
 **Obra base** · *La cábala: La psicología del misticismo judío* (2016), Mario Javier Sabán. [Ficha editorial de Kairós](https://www.editorialkairos.com/catalogo/p/la-cabala).
 
-**Función en la temporada** · Cerrar el ciclo articulando las preguntas por la unidad, la conciencia, el desarrollo interior y la responsabilidad de vivir. Sabán establece un diálogo entre las dimensiones psicológicas y espirituales del ser humano y la tradición del misticismo judío. El episodio seguirá su lectura, identificando sus fuentes y evitando universalizar las correspondencias con otros autores.
+**Función en la temporada** · Cerrar el ciclo articulando las preguntas por la unidad, la conciencia, la psicología profunda, la memoria y la responsabilidad de vivir. Sabán establece un diálogo entre las dimensiones psicológicas y espirituales del ser humano y la tradición del misticismo judío. El episodio seguirá su lectura, identificando sus fuentes y evitando universalizar las correspondencias con otros autores.
 
 ### Recorrido para investigar y escribir
 
-1. Volver al círculo y al punto de los primeros episodios. Introducir el Ein Sof desde el marco cabalístico y recuperar la pregunta por la relación entre lo infinito y las formas finitas.
+1. Volver al círculo y al punto de los primeros episodios y al cierre del EP09. Introducir el Ein Sof desde el marco cabalístico y recuperar la pregunta por la relación entre lo infinito y las formas finitas.
 2. Presentar el Árbol de la Vida y las diez sefirot según la exposición de Sabán, aclarando su lugar dentro de la tradición.
 3. Explorar los niveles del alma y el equilibrio entre dimensiones humanas, según las distinciones de la obra.
 4. Relacionar el deseo, la conciencia, el discernimiento y la transformación personal con situaciones cotidianas.
 5. Desarrollar el tikún y la responsabilidad ética en el contexto de la lectura de Sabán. Recuperar lo aprendido sobre vínculos, límites y responsabilidad en episodios anteriores.
 6. Cerrar el arco con una reflexión que reúna las preguntas de la temporada y conserve abiertas sus incertidumbres.
 
-**Propuesta visual** · El mandala del EP09 deja paso gradualmente a la geometría del Árbol de la Vida. Las chispas, círculos, hilos y retículas de la serie reaparecen como motivos de memoria audiovisual. Representar las sefirot y sus conexiones siguiendo la fuente seleccionada, distinguiéndolas de los diagramas originales de la serie y de los chakras. La silueta de Pulso Austral aparece en el centro de la composición; el árbol se desvanece hasta quedar un único punto luminoso.
+**Propuesta visual** · El círculo y el hilo luminoso del EP09 se despliegan gradualmente hasta formar la geometría del Árbol de la Vida. Las chispas, círculos, umbrales, mandalas, hilos y retículas de la serie reaparecen como motivos de memoria audiovisual. Representar las sefirot y sus conexiones siguiendo la fuente seleccionada, distinguiéndolas de los diagramas originales de la serie y de los chakras. La silueta de Pulso Austral aparece en el centro de la composición; el árbol se desvanece hasta quedar un único punto luminoso.
 
 **Criterio editorial** · Distinguir el misticismo judío de la teosofía, la antroposofía y la psicología analítica. La afinidad entre imágenes permite dialogar con los primeros episodios, sin equiparar el Ein Sof con el Principio Único, las sefirot con arquetipos ni el tikún con un tratamiento psicológico.
 
@@ -361,7 +359,7 @@ El círculo del cierre funciona como motivo recurrente. La pregunta por el orige
 
 > Comenzamos nuestro viaje preguntándonos por el origen del universo.
 >
-> Atravesamos mundos invisibles, sueños, recuerdos y símbolos.
+> Atravesamos mundos invisibles, sueños, símbolos, conflictos ocultos y recuerdos.
 >
 > Buscamos comprender la naturaleza de la conciencia y descubrimos que todavía queda mucho por conocer de nosotros mismos.
 >
@@ -378,10 +376,10 @@ El círculo del cierre funciona como motivo recurrente. La pregunta por el orige
 | 03 → 04 | La esfera luminosa del cierre se convierte en un umbral | De los mundos invisibles al camino iniciático. Preservar el cierre original del EP03. |
 | 04 → 05 | El punto luminoso del umbral en una retícula | De las facultades propuestas por Steiner a la construcción de la experiencia. |
 | 05 → 06 | La retícula se convierte en sendero | Del modelo perceptivo al relato de aprendizaje. |
-| 06 → 07 | El sendero, el paso del tiempo y un hilo luminoso | De la transformación personal a la continuidad de la identidad. |
-| 07 → 08 | El hilo enlaza escenas y recuerdos dentro de una habitación | De la incertidumbre sobre la memoria a la elaboración onírica. |
-| 08 → 09 | Una imagen del sueño, el umbral y el círculo | De las asociaciones personales al problema de los símbolos y la individuación. |
-| 09 → 10 | Un mandala cede lugar a la imagen del Árbol de la Vida | De la integración psíquica a la reflexión cabalística sobre el sentido. |
+| 06 → 07 | El sendero se cierra en círculo y recupera el umbral | Del relato chamánico y sus figuras a los arquetipos y el mandala junguiano. |
+| 07 → 08 | El centro del mandala se repliega en una habitación | De las estructuras colectivas a un caso clínico concreto de hipnosis y contravoluntad. |
+| 08 → 09 | La onda hipnótica se extiende en un hilo luminoso | De la sugestión terapéutica en Freud a los relatos de memoria y regresiones en Weiss. |
+| 09 → 10 | El hilo y el círculo se despliegan en el Árbol de la Vida | De la pregunta por la permanencia y los vínculos a la integración ética y cabalística. |
 | 10 → 01/02 | La chispa y el círculo original | Cerrar el ciclo y recuperar las preguntas por la unidad y el origen. |
 
 Mantener cada episodio comprensible por separado. Usar una breve evocación de lo anterior cuando aporte una idea necesaria. Conservar motivos sonoros y pausas reconocibles, dejando que cada obra tenga su propia atmósfera. Todo motivo nuevo seguirá el formato declarativo y las primitivas de Pulso Austral 2D, mediante entidades `pulse` y `drawPulse`.
@@ -395,4 +393,4 @@ Mantener cada episodio comprensible por separado. Usar una breve evocación de l
 - Presentar después cada guion, audio y JSON como piezas revisables por separado. Los episodios 04–10 quedan planificados; todavía no tienen guion ni animación definitivos. EP03 conserva su estado previo de propuesta editorial.
 - Comprobar las transiciones y revisar el cierre de EP10 en relación con el motivo de apertura de EP01 antes de dar la temporada por terminada.
 
-**Lecturas complementarias para una etapa posterior** · *Formas del pensamiento* de Annie Besant y Leadbeater; *Dreams* de Leadbeater; *El yo y el ello* de Freud; *Psicología y alquimia* y *Recuerdos, sueños, pensamientos* de Jung; *Las estrategias del Satán* de Sabán; y *El Kybalión*. Permiten ampliar el diálogo con la psicología, las tradiciones espirituales y la filosofía sin modificar el orden acordado de los diez episodios.
+**Obras consideradas para retomar en una etapa posterior** · *La interpretación de los sueños* y *El yo y el ello* de Sigmund Freud; *El hombre y sus símbolos*, *Psicología y alquimia* y *Recuerdos, sueños, pensamientos* de Carl G. Jung; *Formas del pensamiento* de Annie Besant y Leadbeater; *Dreams* de Leadbeater; *Las estrategias del Satán* de Mario Javier Sabán; y *El Kybalión*. Quedan reservadas para futuros episodios o una segunda temporada sin alterar el arco acordado de los diez episodios.
