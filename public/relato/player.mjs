@@ -93,10 +93,24 @@ async function init() {
     return live;
   }
 
+  $('#cc').onchange = () => paint();
   function paint() {
     if (!script) return;
     const preview = script.fullCanvas && script.entities[0]?.type !== 'pulse' && !running && t === 0;
     const i = draw(ctx, script, preview ? 1 : t, audioLevels(), { subtitles: !script.fullCanvas });
+    if (script.reviewPanel === '#ep6-review' && $('#cc').checked) {
+      const caption = script.captions?.find(c => c.start <= t && t < c.end);
+      if (caption) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(3,9,22,.9)';
+        ctx.fillRect(80, 599, 1120, 104);
+        ctx.fillStyle = '#fff';
+        ctx.font = '32px system-ui';
+        ctx.textAlign = 'center';
+        caption.text.split(/\r?\n/).forEach((line, n) => ctx.fillText(line, 640, 642 + n * 40, 1080));
+        ctx.restore();
+      }
+    }
     seek.value = t;
     $('time').textContent = clock((t / script.duration) * duration()) + ' / ' + clock(duration());
     if (i === last) return;
@@ -251,6 +265,8 @@ async function init() {
     $('#ep3-review').hidden = script.reviewPanel !== '#ep3-review';
     $('#ep4-review').hidden = script.reviewPanel !== '#ep4-review';
     $('#ep5-review').hidden = script.reviewPanel !== '#ep5-review';
+    $('#ep6-review').hidden = script.reviewPanel !== '#ep6-review';
+    $('#ep6-cc').hidden = $('#ep6-review').hidden;
     canvas.setAttribute('aria-label', script.title);
 
     const series = (script.series || (script.version === 1 ? 'VISLUMBRE' : 'RELATO')).toUpperCase();
@@ -289,6 +305,7 @@ async function init() {
     './ep2-pulso.json': { mp3: './ep2-pulso.mp3', fileName: 'Tomás · Episodio 02.mp3', panel: '#ep2-review' },
     './ep3-pulso.json': { mp3: './ep3-pulso.mp3', fileName: 'Tomás · Episodio 03.mp3', panel: '#ep3-review' },
     './ep4-pulso.json': { mp3: './ep4-pulso.mp3', fileName: 'Tomás · Episodio 04.mp3', panel: '#ep4-review' },
+    './ep6-pulso.json': { mp3: './ep6-pulso.mp3', fileName: 'Tomás · Episodio 06.mp3', panel: '#ep6-review' },
     './ep5-pulso.json': { mp3: './ep5-pulso.mp3', fileName: 'Tomás · Episodio 05.mp3', panel: '#ep5-review' },
   };
   let storyRequest = 0;
@@ -331,7 +348,7 @@ async function init() {
   for (const button of document.querySelectorAll('#readings button')) {
     button.onclick = () => jump(Number(button.dataset.at));
   }
-  for (const button of document.querySelectorAll('#ep2-review button, #ep3-review button, #ep4-review button, #ep5-review button')) {
+  for (const button of document.querySelectorAll('#ep2-review button, #ep3-review button, #ep4-review button, #ep5-review button, #ep6-review button')) {
     button.onclick = () => jump(script.cues[Number(button.dataset.cue) - 1].at);
   }
 

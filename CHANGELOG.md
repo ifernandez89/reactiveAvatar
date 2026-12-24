@@ -1,5 +1,12 @@
 # Changelog
 
+## EP06 · El arquitecto de los sueños · En revisión
+
+- Freud y Jung en nueve capítulos, 63 escenas Pulso Austral y voz argentina de Tomás.
+- [Guion](docs/ep6-locucion.txt), [fuentes](docs/ep6-fuentes.md) y [subtítulos SRT](public/relato/ep6.srt) con opción de lectura en pantalla.
+- Acceso directo desde el selector y el panel de capítulos del reproductor.
+
+
 ## Registro de episodios aprobados
 
 Aprobaciones editoriales confirmadas el 20 de diciembre de 2026. La duración corresponde al guion sincronizado de cada revisión.

@@ -503,3 +503,29 @@ test('Episodio 05 conserva la narración didáctica de Grinberg, continuidad EP0
   // Verificación de pronunciación limpia para términos técnicos
   assert.match(prepareSpokenText('La lattice de Grinberg-Zylberbaum en cámaras de Faraday y Physics Essays'), /látis.*Silberbáum.*Fáraday.*Físics Éseis/);
 });
+
+test('EP06 conserva la casa, las dos calaveras, la voz y los subtítulos', async () => {
+  const {blocks} = await import('./ep6-revision.mjs');
+  const {stage} = await import('./pulso-ep6.mjs');
+  const asset = name => readFileSync(new URL('../public/relato/ep6' + name, import.meta.url));
+  const story = validateEpisode(JSON.parse(asset('-pulso.json')));
+  assert.equal(blocks.length, 9);
+  assert.deepEqual(story.cues.map(c => c.text), blocks.flatMap(b => b.lines));
+  assert.ok(asset('-pulso.mp3').length > 0);
+  for (const [i, cue] of story.cues.entries()) {
+    const end = story.cues[i+1]?.at ?? story.duration;
+    assert.deepEqual(story.entities.filter(e => e.cue === i), stage(i, cue.text, cue.at, end));
+    assert.ok(story.captions.some(c => c.start === cue.at && c.end <= end));
+  }
+  const motifs = i => story.entities.filter(e => e.cue === i).map(e => e.symbol);
+  assert.deepEqual(motifs(0), ['linterna','monte']);
+  assert.deepEqual(motifs(39), ['ladrillos','losa']);
+  assert.deepEqual(motifs(40), ['hueco','gruta']);
+  assert.deepEqual(motifs(41), ['craneo','craneo']);
+  assert.deepEqual(motifs(62), ['puerta','manija']);
+  const srt = asset('.srt').toString('latin1').replaceAll('\r','');
+  for (const [i, c] of story.captions.entries()) {
+    assert.ok(c.end > c.start && c.start >= (story.captions[i-1]?.end ?? 0));
+    assert.ok(srt.includes(c.text.replaceAll('\r','')));
+  }
+});

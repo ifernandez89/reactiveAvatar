@@ -130,6 +130,11 @@ mkdirSync(dirname(outSrtPath), { recursive: true });
 // Escritura estricta en ANSI / Windows-1252 (latin1) según regla del proyecto
 writeFileSync(outSrtPath, Buffer.from(srtContent, 'latin1'));
 
+if (process.argv.includes('--embed')) {
+  story.captions = srtEntries;
+  writeFileSync(jsonPath, JSON.stringify(story));
+}
+
 console.log(`SRT_OK entries=${srtEntries.length} encoding=latin1(ANSI) path=${outSrtPath}`);
 console.log('CHAPTERS:');
 for (const ch of chapters) {
